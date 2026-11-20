@@ -163,7 +163,7 @@
 
 	//Exchange Shop for exchanging coins for rewards
 	if(href_list["purchase"])
-		var/datum/data/extraction_cargo/product_datum = locate(href_list["purchase"]) in adventure_data.exchange_shop_list //The href_list returns the individual number code and only works if we have it in the first column. -IP
+		var/datum/data/purchase_data/product_datum = locate(href_list["purchase"]) in adventure_data.exchange_shop_list //The href_list returns the individual number code and only works if we have it in the first column. -IP
 		if(!product_datum)
 			to_chat(usr, span_warning("ERROR PRODUCT MISS"))
 			return FALSE

@@ -36,7 +36,7 @@
 	Override this section with a proc in order
 	to make it effect stuff outside the console.*/
 /datum/data/lc13research/proc/ItemUnlock(list/for_sale, product_name, product_path, product_cost)
-	var/list/product = list( new /datum/data/extraction_cargo(product_name, product_path, product_cost, corp) = 1)
+	var/list/product = list( new /datum/data/purchase_data(product_name, product_path, product_cost, corp) = 1)
 	LAZYADD(for_sale, product)
 
 //Utilize mobspawners in the ghost_role_spawners.dm file.

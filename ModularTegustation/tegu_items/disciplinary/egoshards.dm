@@ -14,6 +14,7 @@
 	var/white_bonus = 10
 	var/black_bonus = 0
 	var/pale_bonus = 10
+	custom_price = 200
 
 /obj/item/egoshard/examine(mob/user)
 	. = ..()
@@ -38,6 +39,7 @@
 	white_bonus = 40
 	black_bonus = 10
 	pale_bonus = 0
+	custom_price = 200
 
 /obj/item/egoshard/black
 	name = "cracked black egoshard"
@@ -47,6 +49,7 @@
 	white_bonus = 10
 	black_bonus = 40
 	pale_bonus = 10
+	custom_price = 200
 
 /obj/item/egoshard/bad
 	name = "chipped red egoshard"

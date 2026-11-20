@@ -385,6 +385,7 @@
 	inhand_icon_state = "militarywebbing"
 	worn_icon_state = "militarywebbing"
 	resistance_flags = FIRE_PROOF
+	custom_price = 150
 
 /obj/item/storage/belt/military/ComponentInitialize()
 	. = ..()
@@ -755,6 +756,7 @@
 	drop_sound = 'sound/items/handling/toolbelt_drop.ogg'
 	pickup_sound =  'sound/items/handling/toolbelt_pickup.ogg'
 	w_class = WEIGHT_CLASS_BULKY
+	custom_price = 50
 
 /obj/item/storage/belt/ego/ComponentInitialize()
 	. = ..()
