@@ -57,3 +57,4 @@
 	name = "l-corp announcement tablet"
 	desc = "A special tablet used by L-Corp Agent Captains to make rapid announcements during ongoing breaches and meltdowns."
 	icon_state = "tablet-brown"
+	custom_price = 400

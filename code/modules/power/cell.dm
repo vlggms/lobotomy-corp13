@@ -275,6 +275,7 @@
 	custom_materials = list(/datum/material/glass=300)
 	chargerate = 2000
 	rating = 3
+	custom_price = 100
 
 /obj/item/stock_parts/cell/super/empty/Initialize()
 	. = ..()
