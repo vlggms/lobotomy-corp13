@@ -120,7 +120,7 @@
 	block_duration = 3 SECONDS
 	block_cooldown = 3 SECONDS
 	block_sound_volume = 30
-	custom_price = 300
+	custom_price = 100
 	var/installed_shard
 	var/equipped
 	attribute_requirements = list( //They need to be listed for the attributes to increase

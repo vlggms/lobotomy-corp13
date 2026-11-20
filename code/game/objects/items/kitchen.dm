@@ -183,6 +183,7 @@
 	icon_state = "huntingknife"
 	force = 2
 	throwforce = 2
+	custom_price = 10
 
 /obj/item/kitchen/knife/hunting/set_butchering()
 	AddComponent(/datum/component/butchering, 80 - force, 100, force + 10)

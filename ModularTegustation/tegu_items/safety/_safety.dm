@@ -9,6 +9,7 @@
 	desc = "You shouldn't be seeing this, make a bug report."
 	list_reagents = list()
 	var/special
+	custom_price = 50
 
 /obj/item/reagent_containers/hypospray/medipen/safety/examine(mob/user)
 	. = ..()
