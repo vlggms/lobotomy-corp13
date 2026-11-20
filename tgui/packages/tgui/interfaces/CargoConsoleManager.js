@@ -5,11 +5,11 @@ import { useBackend, useLocalState } from '../backend';
 import { Box, Button, LabeledList, NoticeBox, Section, Tabs, Collapsible } from '../components';
 import { Window } from '../layouts';
 
-export const AuxiliaryManagerConsole = (props, context) => {
+export const CargoConsoleManager = (props, context) => {
   const [tab, setTab] = useLocalState(context, 'tab', 1);
 
   return (
-    <Window title="Auxiliary Managerial Console" width="850" height="600">
+    <Window title="Architecture Team Console" width="850" height="600">
       <Window.Content>
         <Tabs>
           <Tabs.Tab
@@ -24,27 +24,19 @@ export const AuxiliaryManagerConsole = (props, context) => {
             lineHeight="23px"
             selected={tab === 2}
             onClick={() => setTab(2)}>
-            Facility Upgrade System
+            Manager Specialization System
           </Tabs.Tab>
           <Tabs.Tab
             icon="list"
             lineHeight="23px"
             selected={tab === 3}
             onClick={() => setTab(3)}>
-            Higher-up Specialization Upgrade System
-          </Tabs.Tab>
-          <Tabs.Tab
-            icon="list"
-            lineHeight="23px"
-            selected={tab === 4}
-            onClick={() => setTab(4)}>
             Core Suppression system
           </Tabs.Tab>
         </Tabs>
         {tab === 1 && <BulletFacilityUpgrades />}
-        {tab === 2 && <FacilityUpgrades />}
-        {tab === 3 && <SpecialUpgrades />}
-        {tab === 4 && <CoreSuppressionSelector />}
+        {tab === 2 && <SpecialUpgrades />}
+        {tab === 3 && <CoreSuppressionSelector />}
       </Window.Content>
     </Window>
   );
@@ -55,7 +47,7 @@ const BulletFacilityUpgrades = (props, context) => {
   const { Upgrade_points, is_admin } = data;
 
   return (
-    <Section title="Master bullet upgrade system">
+    <Section title="Bullet upgrade system">
       {is_admin === 1 && (
         <NoticeBox danger bold textAlign="center">
           !! Due to being adminned,
@@ -150,112 +142,12 @@ const BulletFacilityUpgrades = (props, context) => {
   );
 };
 
-const FacilityUpgrades = (props, context) => {
-  const { act, data } = useBackend(context);
-  const { Upgrade_points, is_admin } = data;
-
-  return (
-    <Section title="Master facility upgrade system">
-      {is_admin === 1 && (
-        <NoticeBox danger bold textAlign="center">
-          !! Due to being adminned,
-          your proximity and living checks are bypassed !!
-        </NoticeBox>
-      )}
-      {is_admin === 1 && (
-        <Box mt="0.5em" backgroundColor="purple">
-          (ADMIN ONLY) Add/Subtract LOB points:
-          <Button
-            content={'-100'}
-            color={'red'}
-            onClick={() => act('Change LOB Points', {
-              LOB_amount: -100,
-            })}
-          />
-          <Button
-            content={'-10'}
-            color={'red'}
-            onClick={() => act('Change LOB Points', {
-              LOB_amount: -10,
-            })}
-          />
-          <Button
-            content={'-5'}
-            color={'red'}
-            onClick={() => act('Change LOB Points', {
-              LOB_amount: -5,
-            })}
-          />
-          <Button
-            content={'-1'}
-            color={'red'}
-            onClick={() => act('Change LOB Points', {
-              LOB_amount: -1,
-            })}
-          />
-          <Button
-            content={'+1'}
-            color={'green'}
-            onClick={() => act('Change LOB Points', {
-              LOB_amount: 1,
-            })}
-          />
-          <Button
-            content={'+5'}
-            color={'green'}
-            onClick={() => act('Change LOB Points', {
-              LOB_amount: 5,
-            })}
-          />
-          <Button
-            content={'+10'}
-            color={'green'}
-            onClick={() => act('Change LOB Points', {
-              LOB_amount: 10,
-            })}
-          />
-          <Button
-            content={'+100'}
-            color={'green'}
-            onClick={() => act('Change LOB Points', {
-              LOB_amount: 100,
-            })}
-          />
-        </Box>
-      )}
-      <LabeledList>
-        <LabeledList.Item
-          label="available LOB points"
-          buttons={
-            <Button
-              content={'Switch style to UI'}
-              color={'blue'}
-              onClick={() => act('Switch Style')}
-            />
-          }
-        >
-          {Upgrade_points}
-        </LabeledList.Item>
-      </LabeledList>
-
-      {/*
-      All of the upgrade parts are basically the same,
-      except they have different mapping variables so we can sort out categories
-      Surelly there's a better way to do this
-      */}
-      <AbnormalityUpgrades />
-
-      <MiscUpgrades />
-    </Section>
-  );
-};
-
 const SpecialUpgrades = (props, context) => {
   const { act, data } = useBackend(context);
   const { Upgrade_points, is_admin } = data;
 
   return (
-    <Section title="Master higher-up specialization upgrade system">
+    <Section title="Supervisor specialization system">
       {is_admin === 1 && (
         <NoticeBox danger bold textAlign="center">
           !! Due to being adminned,
@@ -338,13 +230,7 @@ const SpecialUpgrades = (props, context) => {
         </LabeledList.Item>
       </LabeledList>
 
-      {/*
-      All of the upgrade parts are basically the same,
-      except they have different mapping variables so we can sort out categories
-      Surelly there's a better way to do this
-      */}
       <Lvl1Upgrades />
-
       <Lvl2Upgrades />
     </Section>
   );
@@ -394,7 +280,7 @@ const CoreSuppressionSelector = (props, context) => {
   }
 
   return (
-    <Section title="Master core suppression systems">
+    <Section title="Core suppression options">
       {is_admin === 1 && (
         <NoticeBox danger bold textAlign="center">
           !! Due to being adminned,
@@ -631,7 +517,7 @@ const Lvl1Upgrades = (props, context) => {
   return (
     <>
       <Box textColor="blue" mt="1em" fontSize="20px" nowrap>
-        Available tier 1 higher-up specialization upgrades:
+        Available tier 1 manager specialization upgrades:
       </Box>
       <LabeledList>
         {lvl1_upgrades.map(lvl1_upgrades => (
@@ -678,7 +564,7 @@ const Lvl2Upgrades = (props, context) => {
   return (
     <>
       <Box textColor="blue" mt="1em" fontSize="20px" nowrap>
-        Available tier 2 higher-up specialization upgrades:
+        Available tier 2 manager specialization upgrades:
       </Box>
       <LabeledList>
         {lvl2_upgrades.map(lvl2_upgrades => (

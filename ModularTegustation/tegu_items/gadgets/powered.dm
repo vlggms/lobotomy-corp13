@@ -181,6 +181,7 @@
 	var/batterycost_stun = 3000
 	var/batterycost_slow = 1500
 	var/hit_message= null
+	custom_price = 300
 
 /obj/item/powered_gadget/handheld_taser/attack_self(mob/user)
 	if(!cell || cell.charge < batterycost_slow)
@@ -227,6 +228,7 @@
 	 //roundabout way of making update item easily changed. Used in updateicon proc.
 	default_icon = "gadgetmod"
 	force = 0
+	custom_price = 300
 
 /obj/item/powered_gadget/vitals_projector/Initialize()
 	. = ..()
@@ -348,6 +350,7 @@
 	default_icon = "e_injector"
 	batterycost = 5000
 	var/hit_message= null
+	custom_price = 200
 
 /obj/item/powered_gadget/enkephalin_injector/attack(mob/living/T, mob/user)
 	if(T.status_flags & GODMODE)

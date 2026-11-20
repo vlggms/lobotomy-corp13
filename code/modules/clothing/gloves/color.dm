@@ -197,6 +197,7 @@
 	inhand_icon_state = "nitrilegloves"
 	transfer_prints = FALSE
 	clothing_traits = list(TRAIT_QUICK_CARRY, TRAIT_FASTMED)
+	custom_price = 5
 
 /obj/item/clothing/gloves/color/infiltrator
 	name = "infiltrator gloves"

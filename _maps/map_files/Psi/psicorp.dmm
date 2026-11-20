@@ -8152,7 +8152,7 @@
 	color = "#3234B9";
 	dir = 8
 	},
-/obj/machinery/computer/abnormality_auxiliary,
+/obj/machinery/computer/abnormality_auxiliary/manager,
 /turf/open/floor/plasteel/sepia,
 /area/department_main/manager)
 "RR" = (

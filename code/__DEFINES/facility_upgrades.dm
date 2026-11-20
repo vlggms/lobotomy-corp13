@@ -26,7 +26,7 @@
 #define UPGRADE_ABNO_QUEUE_COUNT "Abnormality Extraction Amount"
 #define UPGRADE_ABNO_MELT_TIME "Abnormality Meltdown Bonus Duration"
 
-// Higher-Up Specialization upgrades
+// Officer Specializations
 #define UPGRADE_DISCIPLINARY_1 "Disciplinary Specialization  Level 1"
 #define UPGRADE_RECORDS_1 "Records Specialization  Level 1"
 #define UPGRADE_EXTRACTION_1 "Extraction Specialization  Level 1"

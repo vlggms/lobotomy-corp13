@@ -43,6 +43,7 @@
 	max_water = 30
 	sprite_name = "miniFE"
 	dog_fashion = null
+	custom_price = 40
 
 /obj/item/extinguisher/proc/refill()
 	if(!chem)

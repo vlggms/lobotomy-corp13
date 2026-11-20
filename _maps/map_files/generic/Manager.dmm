@@ -1131,7 +1131,7 @@
 /turf/open/floor/carpet/royalblack,
 /area/facility_hallway/manager)
 "rl" = (
-/obj/machinery/computer/abnormality_auxiliary{
+/obj/machinery/computer/abnormality_auxiliary/manager{
 	dir = 8
 	},
 /turf/open/floor/facility/dark,
