@@ -2305,3 +2305,61 @@
 		A.attackby(src,user)
 	playsound(src, 'sound/weapons/fixer/generic/dodge.ogg', 50, FALSE, 9)
 	to_chat(user, "<span class='warning'>You dash to [A]!")
+
+/obj/item/ego_weapon/holiday
+	name = "holiday"
+	desc = "This bag is heavy, like the burden of bringing joy to the world every night on Christmas Eve."
+	icon_state = "ultimate_christmas"
+	icon = 'ModularTegustation/Teguicons/joke_abnos/joke_weapons.dmi'
+	lefthand_file = 'icons/mob/inhands/64x64_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/64x64_righthand.dmi'
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	force = 32
+	attack_speed = 2
+	swingstyle = WEAPONSWING_LARGESWEEP
+	damtype = RED_DAMAGE
+	knockback = KNOCKBACK_LIGHT
+	attack_verb_continuous = list("bashes", "clubs")
+	attack_verb_simple = list("bashes", "clubs")
+	hitsound = 'sound/abnormalities/rudolta_buff/onrush1.ogg'
+	attribute_requirements = list(
+							FORTITUDE_ATTRIBUTE = 40
+							)
+
+/obj/item/ego_weapon/holiday/get_clamped_volume()
+	return 30
+
+/obj/item/ego_weapon/christmasnightmare
+	name = "christmas nightmare"
+	desc = "A wicked sickle, a thing that goes bump in the night.."
+	special = "This weapon deals 50% more damage when attacking in darkness."
+	icon_state = "christmas_nightmare"
+	force = 7
+	attack_speed = 0.5
+	swingstyle = WEAPONSWING_LARGESWEEP
+	damtype = WHITE_DAMAGE
+	attack_verb_continuous = list("slices", "slashes", "stabs")
+	attack_verb_simple = list("slice", "slash", "stab")
+	hitsound = 'sound/weapons/fixer/generic/knife3.ogg'
+	attribute_requirements = list(
+							TEMPERANCE_ATTRIBUTE = 40
+							)
+
+/obj/item/ego_weapon/christmasnightmare/proc/check_light_level()
+	var/turf/T = get_turf(src)
+	var/light_amount = T.get_lumcount()
+	if(light_amount > 0.2) // jaunt ends
+		return FALSE
+	return TRUE
+
+/obj/item/ego_weapon/christmasnightmare/attack(mob/living/target, mob/living/carbon/human/user)
+	if(check_light_level())
+		force *= 1.5
+		hitsound = 'sound/weapons/fixer/generic/sword4.ogg'
+	..()
+
+/obj/item/ego_weapon/christmasnightmare/afterattack(atom/target, mob/living/user, proximity_flag, clickparams)
+	..()
+	force = initial(force)
+	hitsound = initial(hitsound)

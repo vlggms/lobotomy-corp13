@@ -582,3 +582,17 @@
 		"When the work result was Normal, the Qliphoth Counter lowered with a normal probability.",
 		"When the work result was Bad, the Qliphoth Counter lowered.",
 		"When attachment work was completed, Der Fluschutze escaped its Containment Unit.",)
+
+//Cozy Bed
+/obj/item/paper/fluff/info/he/cozy_bed
+	abno_type = /mob/living/simple_animal/hostile/abnormality/cozy_bed
+	abno_code = "F-02-174"
+	abno_info = list(
+		"This abnormality has no mechanics implemented yet.")
+
+//Sandolph
+/obj/item/paper/fluff/info/he/sandolph
+	abno_type = /mob/living/simple_animal/hostile/abnormality/sandolph
+	abno_code = "F-01-175"
+	abno_info = list(
+		"This abnormality has no mechanics implemented yet.")
