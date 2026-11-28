@@ -413,6 +413,8 @@ SUBSYSTEM_DEF(lobotomy_corp)
 	SIGNAL_HANDLER
 	if(!(SSmaptype.maptype in list("standard", "skeld", "fishing", "wonderlabs")))
 		return FALSE
+	if(CONFIG_GET(number/can_game_over) <= 0)
+		return FALSE
 	if(!ishuman(L))
 		return FALSE
 	DoRestartCheck()
