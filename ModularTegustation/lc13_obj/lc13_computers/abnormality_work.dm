@@ -125,7 +125,7 @@
 		var/datum/suppression/information/I = GetCoreSuppression(/datum/suppression/information)
 		if(!tutorial && istype(I))
 			work_display = Gibberish(work_display, TRUE, I.gibberish_value)
-		if(HAS_TRAIT(user, TRAIT_WORK_KNOWLEDGE) || mechanical_upgrades["workrate"] || (wt in revealed_list))
+		if(!istype(I) && (HAS_TRAIT(user, TRAIT_WORK_KNOWLEDGE) || mechanical_upgrades["workrate"] || (wt in revealed_list)))
 			dat += "<A href='byond://?src=[REF(src)];do_work=[wt]'>[work_display] \[[floor(datum_reference.get_work_chance(wt, user))]%\]</A> <br>"
 		else
 			dat += "<A href='byond://?src=[REF(src)];do_work=[wt]'>[work_display]</A> <br>"
@@ -342,7 +342,7 @@
 	meltdown = melt_type
 	datum_reference.current.MeltdownStart()
 	update_icon()
-	if(linked_panel)
+	if(linked_panel && !(GetCoreSuppression(/datum/suppression/information)))
 		linked_panel.console_meltdown()
 	playsound(src, 'sound/machines/warning-buzzer.ogg', 75, FALSE, 3)
 	return TRUE

@@ -8,6 +8,12 @@
 
 /datum/suppression/safety/Run(run_white = FALSE, silent = FALSE)
 	. = ..()
+	for(var/mob/living/carbon/human/H in GLOB.human_list)
+		if(!H.ckey)
+			continue
+		H.adjustBruteLoss(-250)
+		H.adjustSanityLoss(-250)
+		to_chat(H, "<span class='notice'>You suddenly feel better!</span>")
 	RegisterSignal(SSdcs, COMSIG_GLOB_MELTDOWN_START, PROC_REF(OnMeltdown))
 	for(var/obj/machinery/regenerator/R in GLOB.lobotomy_devices)
 		R.reset_timer = INFINITY
