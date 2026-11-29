@@ -33,7 +33,7 @@
 	var/list/running_cores = list()
 	/// List of core names required for this suppression to be available for selection
 	var/list/required_cores = list()
-	var/current_melt = 0
+	var/current_progress = 0
 
 /datum/suppression/combination/New()
 	. = ..()
@@ -64,7 +64,8 @@
 
 /datum/suppression/combination/proc/OnMeltdown(datum/source, ordeal = FALSE)
 	if(ordeal)
-		current_melt ++
+		current_progress ++
+	to_chat(world, "Melt: [current_progress]")
 
 /datum/suppression/combination/End(silent = FALSE)
 	UnregisterSignal(SSdcs, COMSIG_GLOB_MELTDOWN_START)
@@ -109,7 +110,7 @@
 
 /datum/suppression/combination/keter_day47/OnMeltdown(datum/source, ordeal = FALSE)
 	. = ..()
-	switch(current_melt)
+	switch(current_progress)
 		if(1) //Dawn
 			priority_announce("The effects of the Info core suppression are now in effect.", name, sound='sound/machines/dun_don_alert.ogg')
 			// Less scuffed words in announcements
@@ -197,7 +198,7 @@
 
 /datum/suppression/combination/keter_day48/OnMeltdown(datum/source, ordeal = FALSE)
 	. = ..()
-	if(current_melt == 2) //Noon
+	if(current_progress == 2) //Noon
 		SSlobotomy_corp.is_boss_ready = TRUE
 	if(SSlobotomy_corp.is_boss_ready)
 		SSlobotomy_corp.is_boss_ready = FALSE
@@ -274,7 +275,7 @@
 
 /datum/suppression/combination/keter_day49/OnMeltdown(datum/source, ordeal = FALSE)
 	. = ..()
-	if(current_melt == 2) //Noon
+	if(current_progress == 2) //Noon
 		SSlobotomy_corp.is_boss_ready = TRUE
 	if(SSlobotomy_corp.is_boss_ready)
 		SSlobotomy_corp.is_boss_ready = FALSE
