@@ -115,6 +115,7 @@ GLOBAL_LIST_INIT(admin_verbs_fun, list(
 	/client/proc/admin_away,
 	/client/proc/AbnoRadio,
 	/client/proc/InitCoreSuppression,
+	/client/proc/InitOrdeal,
 	/client/proc/ConfigFood,
 	/client/proc/ExecutionBulletToggle,
 	/client/proc/distort_all,
