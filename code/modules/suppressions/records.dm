@@ -124,8 +124,6 @@
 		var/mob/living/simple_animal/hostile/abnormality/A = L
 		if(istype(A) && A.IsContained())
 			continue
-		if(L?:can_act == FALSE) // This should capture 99% of instances where something shouldn't teleport
-			continue
 		var/mob/living/carbon/human/H = L
 		if(istype(H) && H.is_working)
 			continue
