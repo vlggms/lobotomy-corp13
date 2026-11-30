@@ -320,7 +320,10 @@ SUBSYSTEM_DEF(lobotomy_corp)
 	for(var/obj/structure/sign/ordealmonitor/O in GLOB.lobotomy_devices)
 		O.update_icon()
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_MELTDOWN_START, ran_ordeal)
-	if(ran_ordeal || is_boss_ready)
+	if(ran_ordeal)
+		return
+	if(is_boss_ready)
+		is_boss_ready = FALSE
 		return
 
 	InitiateMeltdown(qliphoth_meltdown_amount, FALSE)

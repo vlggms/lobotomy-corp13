@@ -198,7 +198,6 @@
 		SSlobotomy_corp.is_boss_ready = TRUE
 		return
 	if(SSlobotomy_corp.is_boss_ready)
-		SSlobotomy_corp.is_boss_ready = FALSE
 		var/datum/suppression/welfare/W = GetCoreSuppression(/datum/suppression/welfare)
 		W.mod_count = 0//Just like in base LC, Welfare gets disabled during the red mist refight
 		W.selection_limit = 4//You can't pray for it not hitting red for claw!
@@ -277,7 +276,6 @@
 		SSlobotomy_corp.is_boss_ready = TRUE
 		return
 	if(SSlobotomy_corp.is_boss_ready)
-		SSlobotomy_corp.is_boss_ready = FALSE
 		var/turf/T = pick(GLOB.department_centers)
 		sound_to_playing_players_on_level('sound/magic/arbiter/repulse.ogg', 100, zlevel = T.z)
 		var/blurb_text = pick(
