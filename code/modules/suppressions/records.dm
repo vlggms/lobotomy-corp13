@@ -8,8 +8,8 @@
 	run_text = "The core suppression of Records department has begun. \n\
 			The abnormalities will switch positions every meltdown. \n\
 			All living creatures will teleport slightly at even intervals."
-	/// How many of abnormality cells will swap places on meltdown, in percent
-	var/abno_swap_percentage = 10
+	/// The amount of times abnormality cells will try to swap places on meltdown,
+	var/abno_swap_count = 2
 	/// How often teleportations happen
 	var/teleport_interval = 35 SECONDS
 	/// Minimum teleport distance for mobs
@@ -22,7 +22,7 @@
 	var/teleport_max_mob_count = 0.2
 
 	/// Scaling Variables
-	var/abno_swap_scale = 20
+	var/abno_swap_scale = 1.5
 	var/teleport_interval_scale = 10 SECONDS
 	var/teleport_min_distance_scale = 1
 	var/teleport_max_distance_scale = 2
@@ -57,8 +57,7 @@
 	sound_to_playing_players('sound/effects/hokma_meltdown.ogg', 50)
 	// Swap shit, wreck havoc
 	var/list/abnos = SSlobotomy_corp.all_abnormality_datums.Copy()
-	var/max_swap = floor(max(1, length(abnos) / abno_swap_percentage))
-	for(var/i in 1 to max_swap)
+	for(var/i in 1 to floor(abno_swap_count))
 		if(!length(abnos))
 			break
 		var/list/swap_list = list()
@@ -67,6 +66,8 @@
 				break
 
 			var/datum/abnormality/abno = pick_n_take(abnos)
+			if(!abno.current)
+				continue
 			if(istype(abno.current) && !abno.current.IsContained())
 				continue
 
@@ -88,7 +89,7 @@
 	if(!ordeal)
 		return
 
-	abno_swap_percentage = max(10, abno_swap_percentage + abno_swap_scale)
+	abno_swap_count = min(10, abno_swap_count + abno_swap_scale)
 	teleport_interval = max(5 SECONDS, teleport_interval - teleport_interval_scale)
 	teleport_min_mob_count = max(0.8, teleport_min_mob_count + teleport_min_mob_scale)
 	teleport_max_mob_count = max(1, teleport_max_mob_count + teleport_max_mob_scale)

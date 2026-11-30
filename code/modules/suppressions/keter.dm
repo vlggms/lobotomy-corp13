@@ -60,11 +60,12 @@
 
 /datum/suppression/combination/Run(run_white = FALSE, silent = FALSE)
 	. = ..()
+	if(SSlobotomy_corp.qliphoth_state == 0)
+		SSlobotomy_corp.qliphoth_state = 1
 	RegisterSignal(SSdcs, COMSIG_GLOB_MELTDOWN_START, PROC_REF(OnMeltdown))
 
 /datum/suppression/combination/proc/OnMeltdown(datum/source, ordeal = FALSE)
-	if(ordeal)
-		current_progress ++
+	current_progress ++
 	to_chat(world, "Melt: [current_progress]")
 
 /datum/suppression/combination/End(silent = FALSE)
@@ -111,7 +112,7 @@
 /datum/suppression/combination/keter_day47/OnMeltdown(datum/source, ordeal = FALSE)
 	. = ..()
 	switch(current_progress)
-		if(1) //Dawn
+		if(2) //Dawn
 			priority_announce("The effects of the Info core suppression are now in effect.", name, sound='sound/machines/dun_don_alert.ogg')
 			// Less scuffed words in announcements
 			var/datum/suppression/information/I = new
@@ -119,7 +120,7 @@
 			I.gibberish_value_increase = 0
 			running_cores += I
 			I.Run(FALSE, TRUE)
-		if(2) //Noon
+		if(4) //Noon
 			priority_announce("The effects of the Training core suppression are now in effect.", name, sound='sound/machines/dun_don_alert.ogg')
 			// Training Activates
 			var/datum/suppression/training/T = new
@@ -127,13 +128,11 @@
 			T.attribute_debuff_count = 0
 			running_cores += T
 			T.Run(FALSE, TRUE)
-		if(3) //Dusk with ho healing is a tad much
-			if(off_beat_melt)
-				off_beat_melt = FALSE
-				priority_announce("The effects of the Safety core suppression are now in effect.", name, sound='sound/machines/dun_don_alert.ogg')
-				var/datum/suppression/safety/S = new
-				running_cores += S
-				S.Run(FALSE, TRUE)
+		if(7) //Dusk with ho healing is a tad much
+			priority_announce("The effects of the Safety core suppression are now in effect.", name, sound='sound/machines/dun_don_alert.ogg')
+			var/datum/suppression/safety/S = new
+			running_cores += S
+			S.Run(FALSE, TRUE)
 
 	// As running all previous ones would set them as main core, we need to reset it
 	SSlobotomy_corp.core_suppression = src
@@ -183,9 +182,6 @@
 	running_cores += C
 	// Some damage types hurt more
 	var/datum/suppression/welfare/W = new
-	//Scales much less or else it and Central combined would be unbeatable after dusk
-	W.damage_mod = 1.5
-	W.mod_increase = 0.25 //Scales up to 2x
 	W.mod_count = 2
 	//Scales up to 4 types later on
 	W.selection_increase = 0
@@ -198,14 +194,17 @@
 
 /datum/suppression/combination/keter_day48/OnMeltdown(datum/source, ordeal = FALSE)
 	. = ..()
-	if(current_progress == 2) //Noon
+	if(current_progress == 4) //Noon
 		SSlobotomy_corp.is_boss_ready = TRUE
+		return
 	if(SSlobotomy_corp.is_boss_ready)
 		SSlobotomy_corp.is_boss_ready = FALSE
 		var/datum/suppression/welfare/W = GetCoreSuppression(/datum/suppression/welfare)
 		W.mod_count = 0//Just like in base LC, Welfare gets disabled during the red mist refight
 		W.selection_limit = 4//You can't pray for it not hitting red for claw!
 		W.selection_increase = 2//Needed to bounce back the scaling after setting it to 0
+		W.mod_increase = 0 // No more scaling
+		W.damage_mod = 2
 		W.OnMeltdown()
 		priority_announce("[SSlobotomy_corp.next_ordeal.name] will trigger on the next meltdown.", "Qliphoth Meltdown", sound='sound/effects/meltdownAlert.ogg')
 		/*var/turf/T = pick(GLOB.department_centers)
@@ -258,16 +257,15 @@
 	// More fucked up chaos
 	var/datum/suppression/records/R = new
 	// Make records less AIDS
-	R.abno_swap_percentage = 5
+	R.abno_swap_count = 4
 	R.teleport_min_distance = 1
 	R.teleport_max_distance = 2
-
-	R.abno_swap_scale = 10
+	R.abno_swap_scale = 2
 	R.teleport_interval_scale = 5 SECONDS
 	R.teleport_min_distance_scale = 1
 	R.teleport_max_distance_scale = 1
 	R.teleport_min_mob_scale = 0.1
-	R.teleport_max_mob_scale = 0.1
+	R.teleport_max_mob_scale = 0.15
 	running_cores += R
 	R.Run(FALSE, TRUE)
 
@@ -275,8 +273,9 @@
 
 /datum/suppression/combination/keter_day49/OnMeltdown(datum/source, ordeal = FALSE)
 	. = ..()
-	if(current_progress == 2) //Noon
+	if(current_progress == 4) //Noon
 		SSlobotomy_corp.is_boss_ready = TRUE
+		return
 	if(SSlobotomy_corp.is_boss_ready)
 		SSlobotomy_corp.is_boss_ready = FALSE
 		var/turf/T = pick(GLOB.department_centers)
