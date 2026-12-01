@@ -60,7 +60,7 @@ GLOBAL_LIST_INIT(head_departments, list(
 
 	var/department
 	if(M && M.client && M.client.prefs)
-		department = M.client.prefs.prefered_agent_department
+		department = M.client.prefs.prefered_employee_department
 	var/ears = null
 	var/accessory = null
 	var/head = null

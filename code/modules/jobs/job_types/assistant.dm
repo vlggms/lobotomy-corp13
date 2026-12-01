@@ -36,7 +36,7 @@ GLOBAL_LIST_EMPTY(spawned_clerks)
 
 //Cannot Gain stats.
 /datum/job/assistant/after_spawn(mob/living/carbon/human/outfit_owner, mob/M, latejoin = FALSE)
-	. = ..()
+	//. = ..()
 	outfit_owner.adjust_attribute_buff(TEMPERANCE_ATTRIBUTE, 10)
 	outfit_owner.adjust_attribute_buff(PRUDENCE_ATTRIBUTE, 10)
 
@@ -44,11 +44,36 @@ GLOBAL_LIST_EMPTY(spawned_clerks)
 		return
 	GLOB.spawned_clerks += outfit_owner.ckey
 	outfit_owner.equip_to_slot_or_del(new /obj/item/storage/belt/clerk(outfit_owner),ITEM_SLOT_HANDS, TRUE)
+	. = ..()
 
 /datum/outfit/job/assistant
 	name = "Clerk"
 	jobtype = /datum/job/assistant
-	uniform = /obj/item/clothing/under/suit/black
+	uniform = /obj/item/clothing/under/suit/lobotomy/control
 	l_pocket = /obj/item/sensor_device
 	implants = list(/obj/item/organ/cyberimp/eyes/hud/medical)
 	box = /obj/item/storage/box/survival/lobotomy
+
+/datum/outfit/job/assistant/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	var/department = "Control"
+	if(H && H.client && H.client.prefs)
+		department = H.client.prefs.prefered_employee_department
+	switch(department)
+		if("Information")
+			uniform = /obj/item/clothing/under/suit/lobotomy/information
+		if("Safety")
+			uniform = /obj/item/clothing/under/suit/lobotomy/safety
+		if("Training")
+			uniform = /obj/item/clothing/under/suit/lobotomy/training
+		if("Command")
+			uniform = /obj/item/clothing/under/suit/lobotomy/command
+		if("Disciplinary")
+			uniform = /obj/item/clothing/under/suit/lobotomy/discipline
+		if("Welfare")
+			uniform = /obj/item/clothing/under/suit/lobotomy/welfare
+		if("Extraction")
+			uniform = /obj/item/clothing/under/suit/lobotomy/extraction
+		if("Record")
+			uniform = /obj/item/clothing/under/suit/lobotomy/records
+		if("Architecture")
+			uniform = /obj/item/clothing/under/suit/lobotomy/architecture
