@@ -550,3 +550,14 @@
 	attribute_requirements = list(
 							JUSTICE_ATTRIBUTE = 40
 							)
+
+/obj/item/clothing/suit/armor/ego_gear/he/holiday
+	name = "holiday"
+	desc = "A snazzy outfit for bringing Christmas cheer to all the boys and girls."
+	icon = 'ModularTegustation/Teguicons/joke_abnos/joke_armor.dmi'
+	worn_icon = 'ModularTegustation/Teguicons/joke_abnos/joke_worn.dmi'
+	icon_state = "ultimate_christmas"
+	armor = list(RED_DAMAGE = 40, WHITE_DAMAGE = -10, BLACK_DAMAGE = 20, PALE_DAMAGE = 20, FIRE = -20) // 70
+	attribute_requirements = list(
+							FORTITUDE_ATTRIBUTE = 40
+							)
