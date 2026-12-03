@@ -193,5 +193,6 @@
 		mind.respawn_cooldown = world.time + CONFIG_GET(number/respawn_delay)
 	ghostize(1)
 	InitializeAIController()
-	SpreadPanic(FALSE)
+	if(!HAS_TRAIT(src, TRAIT_CLERK_PANIC))
+		SpreadPanic(FALSE)
 	return TRUE
