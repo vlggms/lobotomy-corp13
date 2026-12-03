@@ -174,6 +174,15 @@
 			ai_controller = /datum/ai_controller/insane/release
 			warning_text = "[src] laughs for a moment, as [p_they()] start[p_s()] approaching nearby containment zones."
 			status_effect_type = /datum/status_effect/panicked_type/release
+	if(HAS_TRAIT(src, TRAIT_CLERK_PANIC))
+		if(prob(50))
+			ai_controller = /datum/ai_controller/insane/suicide
+			warning_text = "[src] stops moving entirely, [p_they()] lost all hope..."
+			status_effect_type = /datum/status_effect/panicked_type/suicide
+		else
+			ai_controller = /datum/ai_controller/insane/wander
+			warning_text = "[src] twitches for a moment, [p_their()] eyes looking for [SSmaptype.maptype in SSmaptype.citymaps ? "a way out" : "an exit"]."
+			status_effect_type = /datum/status_effect/panicked_type/wander
 	apply_status_effect(status_effect_type)
 	visible_message(span_bolddanger("[warning_text]"), \
 					span_userdanger("You've been overwhelmed by what is going on in this place... There's no hope!"))

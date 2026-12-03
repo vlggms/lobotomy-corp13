@@ -9,16 +9,22 @@
 	var/ff_multiplier= 0.5
 	var/old_mult = 0
 
+/obj/projectile/ego_bullet/fire()
+	if(firer && ishuman(firer))
+		var/mob/living/carbon/human/user = firer
+		white_healing = !user.sanity_lost
+	. = ..()
+
 /obj/projectile/ego_bullet/process_hit(turf/T, atom/target, atom/bumped, hit_something = FALSE)
 	if(old_mult)
 		damage_multiplier = old_mult
 		old_mult = 0
-	if(ishuman(target) && ishuman(firer))
-		var/mob/living/carbon/human/H = target
-		var/mob/living/carbon/human/user = firer
-		if(!(user.sanity_lost || H.sanity_lost))
+	if(isliving(target) && isliving(firer))
+		var/mob/living/L = target
+		var/mob/living/user = firer
+		if(user.faction_check_mob(L))
 			if(ff_multiplier == 0)
-				impacted[H] = TRUE
+				impacted[L] = TRUE
 				return
 			old_mult = damage_multiplier
 			damage_multiplier *= ff_multiplier

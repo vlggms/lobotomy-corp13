@@ -19,7 +19,7 @@ GLOBAL_LIST_EMPTY(spawned_clerks)
 	minimal_access = list(ACCESS_ROBOTICS)
 	departments = DEPARTMENT_SERVICE
 
-	mind_traits = list(TRAIT_WORK_FORBIDDEN)
+	mind_traits = list(TRAIT_WORK_FORBIDDEN, TRAIT_CLERK_PANIC, TRAIT_ATTRIBUTES_VISION)
 	liver_traits = list(TRAIT_GREYTIDE_METABOLISM)
 
 	allow_bureaucratic_error = FALSE
@@ -31,15 +31,13 @@ GLOBAL_LIST_EMPTY(spawned_clerks)
 
 	job_abbreviation = "CLK"
 
-	job_attribute_limit = 0
-
+	job_attribute_limit = 20
+	roundstart_attributes = list(FORTITUDE_ATTRIBUTE, PRUDENCE_ATTRIBUTE, TEMPERANCE_ATTRIBUTE, JUSTICE_ATTRIBUTE)
+	normal_attribute_level = 20
 
 //Cannot Gain stats.
 /datum/job/assistant/after_spawn(mob/living/carbon/human/outfit_owner, mob/M, latejoin = FALSE)
 	. = ..()
-	outfit_owner.adjust_attribute_buff(TEMPERANCE_ATTRIBUTE, 10)
-	outfit_owner.adjust_attribute_buff(PRUDENCE_ATTRIBUTE, 10)
-
 	if(outfit_owner.ckey in GLOB.spawned_clerks)
 		return
 	GLOB.spawned_clerks += outfit_owner.ckey
