@@ -1616,9 +1616,11 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 
 	if(source && isliving(source))
 		var/mob/living/L = source
-		//We want it so
-		if(("neutral" in L.faction))
-			flags |= DAMAGE_WHITE_HEALABLE
+		//We want to make sure agents that share the guy's original faction can resane them
+		var/datum/status_effect/panicked_type/P = H.has_status_effect(/datum/status_effect/panicked_type)
+		if(P)
+			if(faction_check(P.saved_factions, L.faction))
+				flags |= DAMAGE_WHITE_HEALABLE
 		if(!(attack_type & (ATTACK_TYPE_ENVIRONMENT)))
 			damage_amount *= L.damage_mult
 			switch(damage_type)
