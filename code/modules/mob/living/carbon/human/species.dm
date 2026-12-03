@@ -1529,12 +1529,11 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 
 	var/justice_mod = get_attack_multiplier(user)
 	var/damage = I.force
-	if(!(SSmaptype.maptype in SSmaptype.citymaps))
-		damage *= justice_mod
+	damage *= justice_mod
 	if(istype(I, /obj/item/ego_weapon))
 		var/obj/item/ego_weapon/theweapon = I
 		damage *= theweapon.force_multiplier
-	apply_damage(H, (damage * weakness), I.damtype, source = user, flags = (DAMAGE_WHITE_HEALABLE), attack_type = (ATTACK_TYPE_MELEE), def_zone = def_zone, wound_bonus = Iwound_bonus, bare_wound_bonus = I.bare_wound_bonus, sharpness = I.get_sharpness())
+	apply_damage(H, (damage * weakness), I.damtype, source = user, attack_type = (ATTACK_TYPE_MELEE), def_zone = def_zone, wound_bonus = Iwound_bonus, bare_wound_bonus = I.bare_wound_bonus, sharpness = I.get_sharpness())
 	if(!I.force)
 		return FALSE //item force is zero
 
@@ -1615,18 +1614,22 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	if(signal_return & COMPONENT_MOB_DENY_DAMAGE)
 		return FALSE
 
-	if(source && isliving(source) && !(attack_type & (ATTACK_TYPE_ENVIRONMENT)))
+	if(source && isliving(source))
 		var/mob/living/L = source
-		damage_amount *= L.damage_mult
-		switch(damage_type)
-			if(RED_DAMAGE, FIRE)
-				damage_amount *= L.red_damage_mult
-			if(WHITE_DAMAGE)
-				damage_amount *= L.white_damage_mult
-			if(BLACK_DAMAGE)
-				damage_amount *= L.black_damage_mult
-			if(PALE_DAMAGE)
-				damage_amount *= L.pale_damage_mult
+		//We want it so
+		if(("neutral" in L.faction))
+			flags |= DAMAGE_WHITE_HEALABLE
+		if(!(attack_type & (ATTACK_TYPE_ENVIRONMENT)))
+			damage_amount *= L.damage_mult
+			switch(damage_type)
+				if(RED_DAMAGE, FIRE)
+					damage_amount *= L.red_damage_mult
+				if(WHITE_DAMAGE)
+					damage_amount *= L.white_damage_mult
+				if(BLACK_DAMAGE)
+					damage_amount *= L.black_damage_mult
+				if(PALE_DAMAGE)
+					damage_amount *= L.pale_damage_mult
 
 	var/hit_percent = (100-(blocked+armor))/100
 	hit_percent = (hit_percent * (100-H.physiology.damage_resistance))/100
