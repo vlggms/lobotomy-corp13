@@ -843,9 +843,9 @@
 /datum/ego_gifts/nixie
 	name = "Nixie Divergence"
 	icon_state = "nixie"
-	slot = HAND_1
 	fortitude_bonus  = 2
 	justice_bonus = 2
+	slot = HAND_1
 
 /datum/ego_gifts/oppression
 	name = "Oppression"
@@ -924,10 +924,10 @@
 	name = "Syrinx"
 	icon_state = "syrinx"
 	desc = "Provides the user with 5% resistance to white damage."
-	slot = HELMET
 	fortitude_bonus = -2
 	prudence_bonus = -2
 	justice_bonus = 6
+	slot = HELMET
 
 /datum/ego_gifts/syrinx/Initialize(mob/living/carbon/human/user) // grants resistance
 	. = ..()
@@ -964,16 +964,16 @@
 /datum/ego_gifts/uturn
 	name = "Milepost of Survival"
 	icon_state = "uturn"
-	slot = FACE
 	fortitude_bonus  = 2
 	justice_bonus = 2
+	slot = FACE
 
 /datum/ego_gifts/voodoo
 	name = "Voodoo Doll"
 	icon_state = "voodo"
-	slot = MOUTH_1
 	fortitude_bonus  = 2
 	justice_bonus = 2
+	slot = MOUTH_1
 
 /datum/ego_gifts/waltz // Locked to Champions only, wearing it carries a risk but it's powerful
 	name = "Flower Waltz"
@@ -1019,6 +1019,20 @@
 	fortitude_bonus = 3
 	temperance_bonus = 1
 	slot = FACE
+
+/datum/ego_gifts/holiday
+	name = "Holiday"
+	icon_state = "holiday"
+	fortitude_bonus = 8
+	prudence_bonus = -4
+	slot = HELMET
+
+/datum/ego_gifts/christmas_nightmare
+	name = "Christmas Nightmare"
+	icon_state = "christmasnightmare"
+	fortitude_bonus = 1
+	temperance_bonus = 3
+	slot = BROOCH
 
 /**
  * WAW EGO Gifts

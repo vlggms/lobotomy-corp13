@@ -488,3 +488,21 @@
 /datum/ego_datum/armor/fellbullet //the weapons are WAW
 	item_path = /obj/item/clothing/suit/armor/ego_gear/he/fellbullet
 	cost = 35
+
+// Sandolph - Holiday
+/datum/ego_datum/weapon/holiday
+	item_path = /obj/item/ego_weapon/holiday
+	cost = 35
+
+/datum/ego_datum/armor/holiday
+	item_path = /obj/item/clothing/suit/armor/ego_gear/he/holiday
+	cost = 35
+
+// Cozy Bed - Christmas Nightmare
+/datum/ego_datum/weapon/christmas_nightmare
+	item_path = /obj/item/ego_weapon/christmasnightmare
+	cost = 35
+
+/datum/ego_datum/armor/christmas_nightmare
+	item_path = /obj/item/clothing/suit/armor/ego_gear/he/christmasnightmare
+	cost = 35
