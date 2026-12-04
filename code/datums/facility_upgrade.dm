@@ -259,7 +259,7 @@
 	value = min(max_value, value + value_increase)
 	// Applies newly purchased bonus to all living agents
 	for(var/mob/living/carbon/human/H in AllLivingAgents(TRUE))
-		H.adjust_all_attribute_levels(value_increase)
+		H.adjust_all_attribute_levels(value_increase, silent = TRUE)
 		to_chat(H, span_notice("Facility upgrade increased your attributes by [value_increase] points!"))
 	. = ..()
 	value_increase += 5

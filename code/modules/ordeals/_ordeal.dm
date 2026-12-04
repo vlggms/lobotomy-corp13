@@ -79,7 +79,7 @@
 			SSlobotomy_corp.active_officers -= person
 			continue
 
-		person.adjust_all_attribute_levels(5)
+		person.adjust_all_attribute_levels(5, silent = TRUE)
 		to_chat(person, span_notice("You feel stronger than before."))
 	//Gives a medal to survivors.
 	RewardSurvivors()
