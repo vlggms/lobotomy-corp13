@@ -36,7 +36,7 @@
 	spawn_places = 2
 	spawn_amount = 1
 	spawn_type = /mob/living/simple_animal/hostile/ordeal/crimson_noon
-	place_player_multiplicator = 0.12
+	place_player_multiplicator = 0.15
 	spawn_player_multiplicator = 0.02
 	color = "#DC143C"
 
@@ -53,7 +53,7 @@
 	spawn_amount = 1
 	spawn_type = /mob/living/simple_animal/hostile/ordeal/crimson_noon/crimson_dusk
 	place_player_multiplicator = 0.05
-	spawn_player_multiplicator = 0
+	spawn_player_multiplicator = 0.02
 	color = "#DC143C"
 
 /datum/ordeal/simplespawn/crimson_midnight

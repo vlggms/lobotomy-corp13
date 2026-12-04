@@ -135,7 +135,7 @@
 	playsound(get_turf(src), 'sound/effects/ordeals/crimson/ball.ogg', 75, 0, 5)
 	for(var/turf/T in area_of_effect)
 		new /obj/effect/temp_visual/cult/sparks(T)
-	SLEEP_CHECK_DEATH(1.2 SECONDS)
+	SLEEP_CHECK_DEATH(1 SECONDS)
 	playsound(get_turf(src), 'sound/effects/ordeals/crimson/dusk_attack_alt.ogg', 75, 0, 5)
 	do_attack_animation(get_step(src, dir_to_target))
 	for(var/turf/T in area_of_effect)
