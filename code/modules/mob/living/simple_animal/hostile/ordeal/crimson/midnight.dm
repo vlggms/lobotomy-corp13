@@ -20,13 +20,14 @@
 
 	var/initial_spawn = FALSE
 	var/spawn_time
-	var/spawn_time_cooldown = 18 SECONDS
+	var/spawn_time_cooldown = 20 SECONDS
 	var/list/spawned_mobs = list()
 	var/list/weaker_spawned_mobs = list()
 	var/can_act = TRUE
 	var/bite_width = 1
 	var/bite_length = 3
-	var/bite_damage = 20
+	var/bite_damage = 25
+	var/can_be_gibbed = FALSE
 
 /mob/living/simple_animal/hostile/ordeal/crimson_tent/Initialize()
 	. = ..()
@@ -62,6 +63,9 @@
 			if(ordeal_reference)
 				nb.ordeal_reference = ordeal_reference
 				ordeal_reference.ordeal_mobs += nb
+			nb.patrol_select()
+			if(nb.patrol_path.len)
+				nb.patrol_move(nb.patrol_path[nb.patrol_path.len])
 		return
 
 	if(length(spawned_mobs) >= 6)
@@ -72,7 +76,7 @@
 		return
 	spawn_time = world.time + spawn_time_cooldown
 	visible_message(span_danger("\The [src] opens wide and another clown appears from inside!"))
-	adjustBruteLoss(-80)
+	adjustBruteLoss(-100)
 	playsound(get_turf(src), 'sound/effects/ordeals/crimson/midnight_spawn.ogg', 75, FALSE)
 	var/turf/T = get_step(get_turf(src), pick(0, EAST))
 	var/mob/living/simple_animal/hostile/ordeal/crimson_midnight/nb = new(T)
@@ -81,6 +85,9 @@
 	if(ordeal_reference)
 		nb.ordeal_reference = ordeal_reference
 		ordeal_reference.ordeal_mobs += nb
+	nb.patrol_select()
+	if(nb.patrol_path.len)
+		nb.patrol_move(nb.patrol_path[nb.patrol_path.len])
 
 /mob/living/simple_animal/hostile/ordeal/crimson_tent/death(gibbed)
 	playsound(get_turf(src), 'sound/effects/ordeals/crimson/midnight_dead.ogg', 30, 0)
@@ -100,7 +107,14 @@
 	for(var/mob/living/L in view(5, src))
 		if(!faction_check_mob(L))
 			L.deal_damage(200, RED_DAMAGE, attack_type = (ATTACK_TYPE_SPECIAL))
+	can_be_gibbed = TRUE
 	gib()
+
+
+/mob/living/simple_animal/hostile/ordeal/crimson_tent/gib()
+	if(!can_be_gibbed)
+		return
+	return ..()
 
 /mob/living/simple_animal/hostile/ordeal/crimson_tent/AttackingTarget(atom/attacked_target)
 	if(!can_act)
@@ -220,8 +234,8 @@
 	icon_living = "crimson_midnight"
 	icon_dead = "crimson_midnight"
 	faction = list("crimson_ordeal")
-	maxHealth = 650
-	health = 650
+	maxHealth = 700
+	health = 700
 	pixel_x = -16
 	base_pixel_x = -16
 	melee_damage_lower = 10
@@ -248,6 +262,14 @@
 	var/trample_time = 6 SECONDS
 	var/trample_damage = 10
 
+	var/aggro_cooldown
+	var/aggro_cooldown_time = 8 SECONDS
+
+/mob/living/simple_animal/hostile/ordeal/crimson_midnight/handle_automated_action()
+	if(AIStatus == AI_OFF || aggro_cooldown >= world.time)
+		return FALSE
+	return ..()
+
 /mob/living/simple_animal/hostile/ordeal/crimson_midnight/OpenFire(atom/A)
 	if(get_dist(src, target) >= 3 && trample_cooldown <= world.time && !is_trampling)
 		is_trampling = TRUE
@@ -258,7 +280,7 @@
 
 /mob/living/simple_animal/hostile/ordeal/crimson_midnight/Life()
 	. = ..()
-	if(!.) // Dead
+	if(!. || aggro_cooldown >= world.time) // Dead
 		return FALSE
 	if(trample_duration <= world.time && is_trampling)
 		is_trampling = FALSE
@@ -345,9 +367,10 @@
 	return ..()
 
 /mob/living/simple_animal/hostile/ordeal/crimson_midnight/Initialize()
+	aggro_cooldown = world.time + aggro_cooldown_time
 	. = ..()
-	animate(src, color = "#FF0000", time = 60 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(death), FALSE), 60 SECONDS)
+	animate(src, color = "#FF0000", time = 75 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(death), FALSE), 75 SECONDS)
 
 /mob/living/simple_animal/hostile/ordeal/crimson_midnight/proc/DeathExplosion(gibbed = FALSE)
 	if(QDELETED(src))
@@ -356,7 +379,7 @@
 	visible_message(span_danger("[src] suddenly explodes!"))
 	for(var/mob/living/L in view(3, src))
 		if(!faction_check_mob(L))
-			L.deal_damage(25, RED_DAMAGE, attack_type = (ATTACK_TYPE_SPECIAL))
+			L.deal_damage(20, RED_DAMAGE, attack_type = (ATTACK_TYPE_SPECIAL))
 	for(var/turf/L in view(2, src))
 		if(prob(20) && !(L.density) )
 			new /obj/item/food/meat/slab/crimson (get_turf(L))

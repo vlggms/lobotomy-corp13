@@ -44,7 +44,7 @@
 		var/dir_to_target = get_cardinal_dir(get_turf(src), get_turf(CP))
 		dir = dir_to_target
 		do_attack_animation(get_step(src, dir_to_target))
-		if(panel_attack_counter < 10)
+		if(panel_attack_counter < 8)
 			panel_attack_counter += 1
 			visible_message(span_warning("[src] hits at [CP]!"))
 			playsound(get_turf(CP), "sound/machines/terminal_button0[rand(1,8)].ogg", 75, 1)
