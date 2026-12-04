@@ -14,13 +14,13 @@
 	attack_verb_continuous = "bites"
 	attack_verb_simple = "bite"
 	attack_sound = 'sound/effects/ordeals/amber/dusk_attack.ogg'
-	damage_coeff = list(RED_DAMAGE = 0.4, WHITE_DAMAGE = 0.6, BLACK_DAMAGE = 0.6, PALE_DAMAGE = 1)
+	damage_coeff = list(RED_DAMAGE = 0.5, WHITE_DAMAGE = 0.7, BLACK_DAMAGE = 0.7, PALE_DAMAGE = 1)
 	butcher_results = list(/obj/item/food/meat/slab/crimson = 3)
 	guaranteed_butcher_results = list(/obj/item/food/meat/slab/crimson = 2)
 
 	var/initial_spawn = FALSE
 	var/spawn_time
-	var/spawn_time_cooldown = 20 SECONDS
+	var/spawn_time_cooldown = 25 SECONDS
 	var/list/spawned_mobs = list()
 	var/list/weaker_spawned_mobs = list()
 	var/can_act = TRUE
@@ -52,20 +52,11 @@
 
 	if(!initial_spawn)
 		initial_spawn = TRUE
-		spawn_time = world.time + spawn_time_cooldown
+		spawn_time = world.time + spawn_time_cooldown + rand(-5 SECONDS, 5 SECONDS)
 		visible_message(span_danger("\The [src] opens wide and clowns appear from inside!"))
 		playsound(get_turf(src), 'sound/effects/ordeals/crimson/midnight_spawn.ogg', 75, FALSE)
 		for(var/i = 1 to 2)
-			var/turf/T = get_step(get_turf(src), pick(0, EAST))
-			var/mob/living/simple_animal/hostile/ordeal/crimson_midnight/nb = new(T)
-			nb.tent = src
-			spawned_mobs += nb
-			if(ordeal_reference)
-				nb.ordeal_reference = ordeal_reference
-				ordeal_reference.ordeal_mobs += nb
-			nb.patrol_select()
-			if(nb.patrol_path.len)
-				nb.patrol_move(nb.patrol_path[nb.patrol_path.len])
+			spawn_clown()
 		return
 
 	if(length(spawned_mobs) >= 6)
@@ -74,11 +65,19 @@
 		return
 	if((spawn_time > world.time))
 		return
-	spawn_time = world.time + spawn_time_cooldown
-	visible_message(span_danger("\The [src] opens wide and another clown appears from inside!"))
-	adjustBruteLoss(-100)
+	spawn_time = world.time + spawn_time_cooldown + rand(-5 SECONDS, 5 SECONDS)
 	playsound(get_turf(src), 'sound/effects/ordeals/crimson/midnight_spawn.ogg', 75, FALSE)
-	var/turf/T = get_step(get_turf(src), pick(0, EAST))
+	if(prob(10))
+		visible_message(span_danger("\The [src] opens wide and clowns appear from inside!"))
+		for(var/i = 1 to 2)
+			spawn_clown()
+	else
+		visible_message(span_danger("\The [src] opens wide and another clown appears from inside!"))
+		spawn_clown()
+	adjustBruteLoss(-100)
+
+/mob/living/simple_animal/hostile/ordeal/crimson_tent/proc/spawn_clown()
+	var/turf/T = get_step(get_turf(src), pick(0, EAST, WEST))
 	var/mob/living/simple_animal/hostile/ordeal/crimson_midnight/nb = new(T)
 	nb.tent = src
 	spawned_mobs += nb
@@ -244,7 +243,7 @@
 	attack_verb_continuous = "punches"
 	attack_verb_simple = "punch"
 	attack_sound = 'sound/effects/ordeals/crimson/midnight_slam.ogg'
-	damage_coeff = list(RED_DAMAGE = 0.6, WHITE_DAMAGE = 0.8, BLACK_DAMAGE = 0.8, PALE_DAMAGE = 1.2)
+	damage_coeff = list(RED_DAMAGE = 0.7, WHITE_DAMAGE = 0.9, BLACK_DAMAGE = 0.9, PALE_DAMAGE = 1.2)
 	blood_volume = BLOOD_VOLUME_NORMAL
 	ordeal_remove_ondeath = FALSE
 	can_patrol = TRUE
@@ -263,7 +262,7 @@
 	var/trample_damage = 10
 
 	var/aggro_cooldown
-	var/aggro_cooldown_time = 8 SECONDS
+	var/aggro_cooldown_time = 10 SECONDS
 
 /mob/living/simple_animal/hostile/ordeal/crimson_midnight/handle_automated_action()
 	if(AIStatus == AI_OFF || aggro_cooldown >= world.time)
@@ -325,8 +324,8 @@
 		tackle = TRUE
 		attack_verb_continuous = "tackles"
 		attack_verb_simple = "tackle"
-		melee_damage_upper *= 1.5
-		melee_damage_lower *= 1.5
+		melee_damage_upper += 4
+		melee_damage_lower += 4
 	. = ..()
 	if(tackle)
 		attack_verb_continuous = initial(attack_verb_continuous)
@@ -369,8 +368,8 @@
 /mob/living/simple_animal/hostile/ordeal/crimson_midnight/Initialize()
 	aggro_cooldown = world.time + aggro_cooldown_time
 	. = ..()
-	animate(src, color = "#FF0000", time = 75 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(death), FALSE), 75 SECONDS)
+	animate(src, color = "#FF0000", time = 60 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(death), FALSE), 60 SECONDS)
 
 /mob/living/simple_animal/hostile/ordeal/crimson_midnight/proc/DeathExplosion(gibbed = FALSE)
 	if(QDELETED(src))
