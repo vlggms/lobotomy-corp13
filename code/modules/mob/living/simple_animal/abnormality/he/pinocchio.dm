@@ -154,7 +154,7 @@
 	remove_from_mob_list()
 	realboy.name = "Pinocchio the Liar"
 	realboy.real_name = "Pinocchio the Liar"
-	realboy.adjust_all_attribute_levels(100)
+	realboy.adjust_all_attribute_levels(100, FALSE)
 	realboy.adjust_attribute_bonus(FORTITUDE_ATTRIBUTE, 340) // 440 health
 	realboy.adjust_attribute_bonus(JUSTICE_ATTRIBUTE, -100)
 	realboy.health = realboy.maxHealth

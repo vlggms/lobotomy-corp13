@@ -49,10 +49,17 @@ GLOBAL_LIST_INIT(attribute_types, list(
 /datum/attribute/proc/on_update(mob/living/carbon/user)
 	return
 
-/datum/attribute/proc/adjust_level(mob/living/carbon/human/user, addition)
+/datum/attribute/proc/adjust_level(mob/living/carbon/human/user, addition, visuals = TRUE, silent = FALSE)
 	if(!istype(user))
 		return FALSE
+	var/old_level = level
 	level = clamp((level + addition), level_lower_limit, level_limit)
+	if(visuals)
+		var/amount = round(level - old_level)
+		if(amount >= 1)
+			user.AttributeEffect(amount, name)
+			if(!silent)
+				to_chat(user, span_notice("You've gained [amount] [name]!"))
 	on_update(user)
 	return TRUE
 
@@ -74,20 +81,20 @@ GLOBAL_LIST_INIT(attribute_types, list(
 
 // Levels
 
-/mob/living/carbon/human/proc/adjust_attribute_level(attribute, addition)
+/mob/living/carbon/human/proc/adjust_attribute_level(attribute, addition, visuals = TRUE, silent = FALSE)
 	if(!attribute)
 		return 0
 	var/datum/attribute/atr = attributes[attribute]
 	if(!istype(atr))
 		return 0
-	return atr.adjust_level(src, addition)
+	return atr.adjust_level(src, addition, visuals, silent)
 
-/mob/living/carbon/human/proc/adjust_all_attribute_levels(addition)
+/mob/living/carbon/human/proc/adjust_all_attribute_levels(addition, visuals = TRUE, silent = TRUE)
 	for(var/atr_type in attributes)
 		var/datum/attribute/atr = attributes[atr_type]
 		if(!istype(atr))
 			continue
-		atr.adjust_level(src, addition)
+		atr.adjust_level(src, addition, visuals, silent)
 	return TRUE
 
 //Getting level, which is level + buff
