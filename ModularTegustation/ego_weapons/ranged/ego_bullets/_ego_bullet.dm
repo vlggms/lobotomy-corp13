@@ -9,12 +9,6 @@
 	var/ff_multiplier= 0.5
 	var/old_mult = 0
 
-/obj/projectile/ego_bullet/fire()
-	if(firer && ishuman(firer))
-		var/mob/living/carbon/human/user = firer
-		white_healing = !user.sanity_lost
-	. = ..()
-
 /obj/projectile/ego_bullet/process_hit(turf/T, atom/target, atom/bumped, hit_something = FALSE)
 	if(old_mult)
 		damage_multiplier = old_mult
