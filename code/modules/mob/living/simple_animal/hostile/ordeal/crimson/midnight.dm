@@ -258,8 +258,8 @@
 	var/trample_cooldown
 	var/trample_cooldown_time = 10 SECONDS
 	var/trample_duration
-	var/trample_time = 6 SECONDS
-	var/trample_damage = 10
+	var/trample_time = 5 SECONDS
+	var/trample_damage = 8
 
 	var/aggro_cooldown
 	var/aggro_cooldown_time = 10 SECONDS
