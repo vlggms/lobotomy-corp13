@@ -31,7 +31,7 @@
 	UnregisterSignal(SSdcs, COMSIG_GLOB_CREWMEMBER_JOINED)
 	for(var/mob/living/carbon/human/H in affected_mobs)
 		H.adjust_all_attribute_buffs(-affected_mobs[H] + 5)
-		H.adjust_all_attribute_levels(20, silent = TRUE) // A tiny reward
+		H.adjust_all_attribute_levels(20) // A tiny reward
 		to_chat(H, "<span class='notice'>You feel much better than ever before!</span>")
 		UnregisterSignal(H, COMSIG_PARENT_QDELETING)
 	affected_mobs = null

@@ -53,7 +53,7 @@
 /obj/item/lc_debug/attribute_injector/attack(mob/living/carbon/human/target, mob/living/carbon/human/user)
 	to_chat(user, span_nicegreen("Attributes injected"))
 	to_chat(target, span_danger("You feel a tiny prick"))
-	target.adjust_all_attribute_levels(injection_amount, silent = TRUE)
+	target.adjust_all_attribute_levels(injection_amount)
 
 /obj/item/lc_debug/work_chance_injector
 	name = "Agent Work Chance Injector"
