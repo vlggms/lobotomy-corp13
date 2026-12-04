@@ -114,6 +114,7 @@
 	saved_intent = owner.a_intent
 	saved_factions = owner.faction.Copy()
 	owner.faction.Cut()
+	owner.faction += REF(owner)
 
 /datum/status_effect/panicked_type/on_remove()
 	. = ..()
