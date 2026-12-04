@@ -121,6 +121,7 @@
 /obj/structure/closet/crate/science/abnochem_startercrate
 	name = "Abnormality chemistry crate"
 	desc = "A crate containing abnormality chemistry materials."
+	custom_price = 250
 
 /obj/structure/closet/crate/science/abnochem_startercrate/PopulateContents()
 	new /obj/item/enkephalin_scanner(src)

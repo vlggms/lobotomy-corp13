@@ -34,6 +34,7 @@
 	name = "chemical extraction cell upgrade"
 	desc = "Attaches to the abnormality cell console of completely understood abnormalities and allows for the extraction of enkephalin-derived substances."
 	upgrade_slot = "abnochem"
+	custom_price = 150
 
 /obj/item/work_console_upgrade/chemical_extraction_attachment/UpgradeReq(obj/machinery/computer/abnormality/A, mob/living/installer)
 	. = ..()
