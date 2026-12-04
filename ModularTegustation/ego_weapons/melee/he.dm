@@ -2305,3 +2305,27 @@
 		A.attackby(src,user)
 	playsound(src, 'sound/weapons/fixer/generic/dodge.ogg', 50, FALSE, 9)
 	to_chat(user, "<span class='warning'>You dash to [A]!")
+
+/obj/item/ego_weapon/holiday
+	name = "holiday"
+	desc = "This bag is heavy, like the burden of bringing joy to the world every night on Christmas Eve."
+	icon_state = "ultimate_christmas"
+	icon = 'ModularTegustation/Teguicons/joke_abnos/joke_weapons.dmi'
+	lefthand_file = 'icons/mob/inhands/64x64_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/64x64_righthand.dmi'
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	force = 32
+	attack_speed = 2
+	swingstyle = WEAPONSWING_LARGESWEEP
+	damtype = RED_DAMAGE
+	knockback = KNOCKBACK_LIGHT
+	attack_verb_continuous = list("bashes", "clubs")
+	attack_verb_simple = list("bashes", "clubs")
+	hitsound = 'sound/abnormalities/rudolta_buff/onrush1.ogg'
+	attribute_requirements = list(
+							FORTITUDE_ATTRIBUTE = 40
+							)
+
+/obj/item/ego_weapon/holiday/get_clamped_volume()
+	return 30

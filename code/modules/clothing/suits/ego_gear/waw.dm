@@ -478,17 +478,6 @@
 							FORTITUDE_ATTRIBUTE = 80,
 							JUSTICE_ATTRIBUTE = 60)
 
-/obj/item/clothing/suit/armor/ego_gear/waw/holiday
-	name = "holiday"
-	desc = "A snazzy outfit for bringing Christmas cheer to all the boys and girls."
-	icon = 'ModularTegustation/Teguicons/joke_abnos/joke_armor.dmi'
-	worn_icon = 'ModularTegustation/Teguicons/joke_abnos/joke_worn.dmi'
-	icon_state = "ultimate_christmas"
-	armor = list(RED_DAMAGE = 60, WHITE_DAMAGE = 50, BLACK_DAMAGE = 10, PALE_DAMAGE = 20) // 140
-	attribute_requirements = list(
-							FORTITUDE_ATTRIBUTE = 80
-							)
-
 /obj/item/clothing/suit/armor/ego_gear/waw/sunyata
 	name = "ya sunyata tad rupam"
 	desc = "Karma shall find its way back to you, and rest atop your head."
