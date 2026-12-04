@@ -67,7 +67,7 @@
 		return
 	spawn_time = world.time + spawn_time_cooldown + rand(-5 SECONDS, 5 SECONDS)
 	playsound(get_turf(src), 'sound/effects/ordeals/crimson/midnight_spawn.ogg', 75, FALSE)
-	if(prob(10))
+	if(prob(15))
 		visible_message(span_danger("\The [src] opens wide and clowns appear from inside!"))
 		for(var/i = 1 to 2)
 			spawn_clown()
