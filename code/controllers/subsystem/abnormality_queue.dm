@@ -59,7 +59,7 @@ SUBSYSTEM_DEF(abnormality_queue)
 	if(world.time >= next_abno_spawn)
 		SpawnAbno()
 
-/datum/controller/subsystem/abnormality_queue/proc/SpawnAbno()
+/datum/controller/subsystem/abnormality_queue/proc/SpawnAbno(no_core = FALSE)
 	// Earlier in the game, abnormalities will spawn faster and then slow down a bit
 	previous_abno_spawn = world.time
 	next_abno_spawn = world.time + next_abno_spawn_time + ((min(16, spawned_abnos) - floor(rooms_start * 0.5)) * 8) SECONDS
@@ -69,7 +69,7 @@ SUBSYSTEM_DEF(abnormality_queue)
 
 	var/obj/effect/spawner/abnormality_room/choice = pick(GLOB.abnormality_room_spawners)
 	if(istype(choice) && ispath(queued_abnormality))
-		choice.SpawnRoom()
+		choice.SpawnRoom(no_core)
 
 	if(danger_rolled)
 		for(var/obj/machinery/computer/abnormality_queue/Q in GLOB.lobotomy_devices)

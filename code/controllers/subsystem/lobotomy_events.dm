@@ -199,7 +199,7 @@ SUBSYSTEM_DEF(lobotomy_events)
 
 	for(var/type in type_list) //Spawn the abnormalities
 		SSabnormality_queue.queued_abnormality = type
-		SSabnormality_queue.SpawnAbno()
+		SSabnormality_queue.SpawnAbno(TRUE)
 		sleep(1 SECONDS)
 
 	if(event_type == NIHIL) //Only nihil needs to breach - this is for the next bit of code

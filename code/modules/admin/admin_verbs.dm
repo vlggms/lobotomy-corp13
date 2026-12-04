@@ -115,6 +115,7 @@ GLOBAL_LIST_INIT(admin_verbs_fun, list(
 	/client/proc/admin_away,
 	/client/proc/AbnoRadio,
 	/client/proc/InitCoreSuppression,
+	/client/proc/InitOrdeal,
 	/client/proc/ConfigFood,
 	/client/proc/ExecutionBulletToggle,
 	/client/proc/distort_all,
@@ -812,7 +813,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	message_admins("[key_name(usr)] has spawned [SSabnormality_queue.queued_abnormality].")
 	SSblackbox.record_feedback("nested tally", "admin_spawn_abnormality", 1, list("Initiated Spawn Abnormality", "[SSabnormality_queue.queued_abnormality]")) //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-	SSabnormality_queue.SpawnAbno()
+	SSabnormality_queue.SpawnAbno(TRUE)
 
 // Suppresses all LC13 abnormalities
 /client/proc/ClearAbno()
