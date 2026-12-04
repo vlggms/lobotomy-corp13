@@ -341,7 +341,7 @@
 		if(attacked_target.anchored)
 			return
 		var/atom/throw_target = get_edge_target_turf(attacked_target, throw_dir)
-		attacked_target.safe_throw_at(throw_target, 5, 1, src, gentle = TRUE)
+		attacked_target.safe_throw_at(throw_target, 3, 1, src, gentle = TRUE)
 
 /mob/living/simple_animal/hostile/ordeal/crimson_midnight/death(gibbed)
 	if(exploding) // We dont want it to go boom with clowns if it trying to go boom already
