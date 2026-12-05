@@ -392,6 +392,8 @@ SUBSYSTEM_DEF(lobotomy_corp)
 /datum/controller/subsystem/lobotomy_corp/proc/DeathCheck()
 	if(SSmaptype.maptype == "skeld")
 		return FALSE
+	if(CONFIG_GET(number/can_game_over) <= 0)
+		return FALSE
 	var/agent_count = CheckForFighters()
 	if(agent_count > 0)
 		return FALSE
@@ -411,6 +413,8 @@ SUBSYSTEM_DEF(lobotomy_corp)
 
 /datum/controller/subsystem/lobotomy_corp/proc/CheckForRestart(datum/source, mob/living/L)
 	SIGNAL_HANDLER
+	if(CONFIG_GET(number/can_game_over) <= 0)
+		return FALSE
 	if(!(SSmaptype.maptype in list("standard", "skeld", "fishing", "wonderlabs")))
 		return FALSE
 	if(!ishuman(L))

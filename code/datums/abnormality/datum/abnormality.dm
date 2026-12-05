@@ -81,7 +81,7 @@
 	/// Are we displaying a core in the cell right now
 	var/obj/structure/abno_core/current_core
 
-/datum/abnormality/New(obj/effect/landmark/abnormality_spawn/new_landmark, mob/living/simple_animal/hostile/abnormality/new_type = null)
+/datum/abnormality/New(obj/effect/landmark/abnormality_spawn/new_landmark, mob/living/simple_animal/hostile/abnormality/new_type = null, no_core = FALSE)
 	if(!istype(new_landmark))
 		CRASH("Abnormality datum was created without reference to landmark.")
 	if(!ispath(new_type))
@@ -91,6 +91,10 @@
 	name = initial(abno_path.name)
 	desc = initial(abno_path.desc)
 	threat_level = initial(abno_path.threat_level)
+	if(no_core)
+		RespawnAbno()
+		PostSpawnAbno()
+		return
 	PreSpawnAbno()
 
 /datum/abnormality/Destroy()

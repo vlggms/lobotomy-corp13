@@ -562,3 +562,7 @@ VOTE_AUTOTRANSFER_INTERVAL 12000
 ## Time limit (in deciseconds) for core suppression availability
 ## If midnight has started before it has been reached - they will be available
 SUPPRESSION_TIME_LIMIT 36000
+
+## If set to 1, the game will reach a game over state if every agent/officer dies during an ordeal or a 2nd+ trumpet
+## Also disables respawning during an ordeal if set to 1
+CAN_GAME_OVER 0
