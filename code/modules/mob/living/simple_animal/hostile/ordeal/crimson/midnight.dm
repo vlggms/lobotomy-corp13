@@ -5,8 +5,8 @@
 	icon_state = "crimson_midnight"
 	icon_dead = "crimson_midnight"
 	faction = list("crimson_ordeal")
-	maxHealth = 3000
-	health = 3000
+	maxHealth = 3400
+	health = 3400
 	pixel_x = -16
 	base_pixel_x = -16
 	melee_damage_lower = 12
@@ -74,7 +74,7 @@
 	else
 		visible_message(span_danger("\The [src] opens wide and another clown appears from inside!"))
 		spawn_clown()
-	adjustBruteLoss(-100)
+	adjustBruteLoss(100)
 
 /mob/living/simple_animal/hostile/ordeal/crimson_tent/proc/spawn_clown()
 	var/turf/T = get_step(get_turf(src), pick(0, EAST, WEST))
