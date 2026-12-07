@@ -880,8 +880,8 @@
 	name = "worthless greed"
 	desc = "The magical girl, who was no longer a magical girl, ate many things. \
 	Authority, money, fame, and many other forms of pleasure. She ended up eating away anything in her sight."
-	special = "This weapon dashes to the target and deals its damage after a short windup. This weapon can prepair an attack from upto 3 tiles from the target.<br>\
-	Use in hand to prepair a powerful charge attack."
+	special = "This weapon dashes to the target and deals its damage after a short windup. This weapon can prepare an attack from upto 3 tiles from the target.<br>\
+	Use in hand to preform a charge attack."
 	hitsound = 'sound/abnormalities/kog/GreedHit2.ogg'
 	icon_state = "greed"
 	force = 50
@@ -900,7 +900,7 @@
 	var/charge_damage = 150
 	var/charge_wind_up = 0.5 SECONDS
 	var/can_charge = TRUE
-	var/prepair_charge = FALSE
+	var/prepare_charge = FALSE
 	var/charge_cooldown_time = 4.5 SECONDS
 
 /obj/item/ego_weapon/greed_nihil/attack(mob/living/target, mob/living/user)
@@ -912,10 +912,27 @@
 		if(!target.Adjacent(user))
 			playsound(src, 'sound/weapons/fwoosh.ogg', 300, FALSE, 9)
 			for(var/i in 2 to get_dist(user, target))
+				var/turf/T = get_step(get_turf(user), get_dir(user, target))
+				var/stop_charge = FALSE
+				if(T.density)
+					stop_charge = TRUE
+					break
+				for(var/obj/structure/window/W in T.contents)
+					stop_charge = TRUE
+					break
+				for(var/obj/machinery/door/MD in T.contents)
+					if(!MD.CanAStarPass(null))
+						stop_charge = TRUE
+						break
+					if(MD.density)
+						INVOKE_ASYNC(MD, TYPE_PROC_REF(/obj/machinery/door, open), 2)
+				if(stop_charge)
+					break
+
 				var/obj/effect/temp_visual/decoy/D = new /obj/effect/temp_visual/decoy(get_turf(user), user)
 				D.alpha = min(150 + (i-1)*15, 255)
 				animate(D, alpha = 0, time = 4 + (i-1))
-				step_towards(user,target)
+				user.forceMove(T)
 
 			if(!target.Adjacent(user))
 				to_chat(user, "<span class='spider'><b>Your attack was interrupted!</b></span>")
@@ -953,9 +970,9 @@
 	if(!can_charge)
 		to_chat(user,span_warning("You attacked too recently."))
 		return
-	prepair_charge = !prepair_charge
-	if(!prepair_charge)
-		to_chat(user,span_notice("You prepair to preform a dash."))
+	prepare_charge = !prepare_charge
+	if(!prepare_charge)
+		to_chat(user,span_notice("You prepare to preform a dash."))
 	else
 		to_chat(user,span_notice("You decide to not preform a dash."))
 	. = ..()
@@ -963,7 +980,7 @@
 /obj/item/ego_weapon/greed_nihil/afterattack(atom/A, mob/living/user, proximity_flag, params)
 	if(!CanUseEgo(user) || charging)
 		return
-	if(!prepair_charge)
+	if(!prepare_charge)
 		if(!isliving(A) || !(A in view(user, 3)))
 			return
 		if(!(A.Adjacent(user)) && attack_check(user, A))
@@ -973,75 +990,68 @@
 	if(!istype(target_turf))
 		return
 	..()
-	to_chat(user,span_notice("You start charging up a dash."))
-	prepair_charge = FALSE
+	to_chat(user,span_notice("You start charging."))
+	prepare_charge = FALSE
 	charging = TRUE
-	user.Immobilize(stuntime)
 	ADD_TRAIT(src, TRAIT_NODROP, STICKY_NODROP)
-	if(do_after(user, charge_wind_up, src))
+	can_charge = FALSE
+	var/list/been_hit = list()
+	var/turf/end_turf = get_ranged_target_turf_direct(user, target_turf, 12, 0)
+	var/list/turf_list = getline(user, end_turf)
+	for(var/turf/T in turf_list)
+		var/dir = get_dir(get_turf(src), T)
+		user.setDir(dir)
+		var/stop_charge = FALSE
+		if(T.density)
+			break
+		for(var/obj/structure/window/W in T.contents)
+			stop_charge = TRUE
+			break
+		for(var/obj/machinery/door/MD in T.contents)
+			if(!MD.CanAStarPass(null))
+				stop_charge = TRUE
+				break
+			if(MD.density)
+				INVOKE_ASYNC(MD, TYPE_PROC_REF(/obj/machinery/door, open), 2)
+		if(stop_charge)
+			break
 		if(QDELETED(user))
 			charge_reset_forced()
 			return
-		can_charge = FALSE
-		var/list/been_hit = list()
-		var/turf/end_turf = get_ranged_target_turf_direct(user, target_turf, 12, 0)
-		var/list/turf_list = getline(user, end_turf)
-		for(var/turf/T in turf_list)
-			var/dir = get_dir(get_turf(src), T)
-			user.setDir(dir)
-			var/stop_charge = FALSE
-			if(T.density)
-				break
-			for(var/obj/structure/window/W in T.contents)
-				stop_charge = TRUE
-				break
-			for(var/obj/machinery/door/MD in T.contents)
-				if(!MD.CanAStarPass(null))
-					stop_charge = TRUE
-					break
-				if(MD.density)
-					INVOKE_ASYNC(MD, TYPE_PROC_REF(/obj/machinery/door, open), 2)
-			if(stop_charge)
-				break
-			if(QDELETED(user))
-				charge_reset_forced()
-				return
-			user.loc = T
-			var/aoe = charge_damage
-			var/justicemod = get_attack_multiplier(user)
-			aoe *= justicemod
-			aoe *= force_multiplier
-			for(var/mob/living/L in range(1, user))
-				if(L == user)
-					continue
-				if(user.faction_check_mob(L))
-					continue
-				if(L in been_hit)
-					continue
-				if(L.stat == DEAD)
-					continue
-				been_hit += L
-				L.deal_damage(aoe, RED_DAMAGE, user, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
-				var/throw_target = get_edge_target_turf(L, dir)
-				var/whack_speed = (prob(60) ? 2 : 4)
-				L.throw_at(throw_target, rand(2, 4), whack_speed, user)
-				L.visible_message(span_danger("[user] tackles [L]!"))
-				playsound(T, 'sound/abnormalities/kog/GreedHit1.ogg', 40, 1)
-				playsound(T, 'sound/abnormalities/kog/GreedHit2.ogg', 30, 1)
-				if((L.stat == DEAD) && !(L.status_flags & GODMODE))
-					L.gib()
-					Greed_Check(user)
-			for(var/turf/open/R in range(1, T))
-				new /obj/effect/temp_visual/small_smoke/halfsecond(R)
+		user.forceMove(T)
+		var/aoe = charge_damage
+		var/justicemod = get_attack_multiplier(user)
+		aoe *= justicemod
+		aoe *= force_multiplier
+		for(var/mob/living/L in range(1, user))
+			if(L == user)
+				continue
+			if(user.faction_check_mob(L))
+				continue
+			if(L in been_hit)
+				continue
+			if(L.stat == DEAD)
+				continue
+			been_hit += L
+			L.deal_damage(aoe, RED_DAMAGE, user, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
+			var/throw_target = get_edge_target_turf(L, dir)
+			var/whack_speed = (prob(60) ? 2 : 4)
+			L.throw_at(throw_target, rand(2, 4), whack_speed, user)
+			L.visible_message(span_danger("[user] tackles [L]!"))
+			playsound(T, 'sound/abnormalities/kog/GreedHit1.ogg', 40, 1)
+			playsound(T, 'sound/abnormalities/kog/GreedHit2.ogg', 30, 1)
+			if((L.stat == DEAD) && !(L.status_flags & GODMODE))
+				L.gib()
+				Greed_Check(user)
+		for(var/turf/open/R in range(1, T))
+			new /obj/effect/temp_visual/small_smoke/halfsecond(R)
 			playsound(src,'sound/effects/bamf.ogg', 70, TRUE, 20)
-			user.setDir(dir)
-			user.Immobilize(0.3)
-			sleep(0.3)
-		REMOVE_TRAIT(src, TRAIT_NODROP, STICKY_NODROP)
-		addtimer(CALLBACK(src, PROC_REF(charge_reset)), charge_cooldown_time)
-		charging = FALSE
-	else
-		charge_reset_forced()
+		user.setDir(dir)
+		user.Immobilize(0.3)
+		sleep(0.3)
+	REMOVE_TRAIT(src, TRAIT_NODROP, STICKY_NODROP)
+	addtimer(CALLBACK(src, PROC_REF(charge_reset)), charge_cooldown_time)
+	charging = FALSE
 
 /obj/item/ego_weapon/greed_nihil/proc/charge_reset_forced()
 	REMOVE_TRAIT(src, TRAIT_NODROP, STICKY_NODROP)
@@ -1254,7 +1264,7 @@
 		if(PALE_DAMAGE)
 			damage_done *= source.physiology.pale_mod
 	//Since COMSIG_MOB_APPLY_DAMGE doesn't carry over the block var, there will be some jank with Puss in Boot's finisher but ehh who cares
-	current_holder.deal_damage(damage_done, damagetype, attacker, damage_flags, attack_type, def_zone = def_zone)
+	current_holder.deal_damage(damage_done, damagetype, attacker, damage_flags, attack_type, null, def_zone = def_zone)
 
 //We don't want any infinite loop nonsense if 2 people try to protect each other
 /datum/status_effect/despair_nihil

@@ -52,7 +52,7 @@
 /obj/item/clothing/suit/armor/ego_gear/despair_nihil
 	name = "meaningless despair"
 	desc = "As with sorrow, perhaps sharing the burden will blunt the edge."
-	special = "Wearing this armor impowers the respective weapon's parry, increasing its effectiveness the more humans are nearby while redirecting half the damage they take to the wearer."
+	special = "Wearing this armor empowers the respective weapon's parry, increasing its effectiveness the more humans are nearby while redirecting half the damage they take to the wearer."
 	icon_state = "despair_nihil"
 	armor = list(RED_DAMAGE = 50, WHITE_DAMAGE = 70, BLACK_DAMAGE = 60, PALE_DAMAGE = 80) // 260
 	attribute_requirements = list(
@@ -65,7 +65,7 @@
 /obj/item/clothing/suit/armor/ego_gear/hatred_nihil
 	name = "pointless hate"
 	desc = "She vowed to love everything in the world, but all that was left was a collapsing heart."
-	special = "Wearing this armor impowers the respective weapon, causing damage taken by the wearer to repleshish its ammo and temporarily increase its damage."
+	special = "Wearing this armor empowers the respective weapon, causing damage taken by the wearer to repleshish its ammo and temporarily increase its damage."
 	icon_state = "hate"
 	armor = list(RED_DAMAGE = 70, WHITE_DAMAGE = 50, BLACK_DAMAGE = 80, PALE_DAMAGE = 60) // 260
 	attribute_requirements = list(
@@ -78,7 +78,7 @@
 /obj/item/clothing/suit/armor/ego_gear/wrath_nihil
 	name = "senseless wrath"
 	desc = "The Servant was betrayed after abandoning her principles and ingenuously trusting someone with her whole heart."
-	special = "Wearing this armor impowers the respective weapon's AOE, causing it to no damage allies and inflict an armor weakening debuff."
+	special = "Wearing this armor empowers the respective weapon's AOE, causing it to no damage allies and inflict an armor weakening debuff."
 	icon_state = "wrath"
 	armor = list(RED_DAMAGE = 60, WHITE_DAMAGE = 80, BLACK_DAMAGE = 70, PALE_DAMAGE = 50) // 260
 	attribute_requirements = list(
@@ -91,7 +91,7 @@
 /obj/item/clothing/suit/armor/ego_gear/greed_nihil
 	name = "worthless greed"
 	desc = "Now, only visceral greed remains."
-	special = "Wearing this armor impowers the respective weapon, scoring a killing blow with the weapon grants a temporary damage boost and a small amount of HP."
+	special = "Wearing this armor empowers the respective weapon, scoring a killing blow with the weapon grants a temporary damage boost and a small amount of HP."
 	icon_state = "greed"
 	armor = list(RED_DAMAGE = 80, WHITE_DAMAGE = 60, BLACK_DAMAGE = 50, PALE_DAMAGE = 70) // 260
 	attribute_requirements = list(
