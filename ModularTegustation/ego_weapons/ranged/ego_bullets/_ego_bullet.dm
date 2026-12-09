@@ -13,12 +13,12 @@
 	if(old_mult)
 		damage_multiplier = old_mult
 		old_mult = 0
-	if(ishuman(target) && ishuman(firer))
-		var/mob/living/carbon/human/H = target
-		var/mob/living/carbon/human/user = firer
-		if(!(user.sanity_lost || H.sanity_lost))
+	if(isliving(target) && isliving(firer))
+		var/mob/living/L = target
+		var/mob/living/user = firer
+		if(user.faction_check_mob(L))
 			if(ff_multiplier == 0)
-				impacted[H] = TRUE
+				impacted[L] = TRUE
 				return
 			old_mult = damage_multiplier
 			damage_multiplier *= ff_multiplier
