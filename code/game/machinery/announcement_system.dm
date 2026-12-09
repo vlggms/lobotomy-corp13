@@ -93,6 +93,11 @@ GLOBAL_LIST_EMPTY(announcement_systems)
 	else if(message_type == "ARRIVALS_BROKEN")
 		message = "The arrivals shuttle has been damaged. Docking for repairs..."
 
+	// All your text is gone. Enjoy.
+	var/datum/suppression/information/I = GetCoreSuppression(/datum/suppression/information)
+	if(istype(I))
+		message = Gibberish(message, TRUE, I.gibberish_value)
+
 	if(channels.len == 0)
 		radio.talk_into(src, message, null)
 	else

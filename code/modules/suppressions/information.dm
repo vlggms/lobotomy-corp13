@@ -1,8 +1,8 @@
 // Most of its effects are applied elsewhere
 /datum/suppression/information
 	name = INFORMATION_CORE_SUPPRESSION
-	desc = "Assignments on the abnormality work consoles will be in random positions.\n\
-			Announcement systems and suit sensors will be negatively impacted."
+	desc = "Assignments on the abnormality work consoles will be in random positions and won't reveal work rates.\n\
+			Announcement systems will be negatively impacted."
 	reward_text = "Unique PE gained by working on abnormalities is increased by 25%."
 	run_text = "The core suppression of Information department has begun. The information and sensors will be distorted for its duration."
 	/// Used in Gibberish() proc as third argument in relevant places.
