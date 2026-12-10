@@ -34,8 +34,7 @@
 	// Assign department security
 	job_attribute_limit = 130		//Have to set because it's a datum and may be changed later
 	if(M && M.client && M.client.prefs)
-		if(!department)
-			department = M.client.prefs.prefered_agent_department
+		department = M.client.prefs.prefered_employee_department
 	var/ears = null
 	var/accessory = null
 	switch(department)

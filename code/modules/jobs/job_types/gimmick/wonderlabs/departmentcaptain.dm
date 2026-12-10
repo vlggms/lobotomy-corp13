@@ -59,7 +59,7 @@ GLOBAL_LIST_INIT(captain_departments, list(
 	// Assign department security
 	var/department
 	if(M && M.client && M.client.prefs)
-		department = M.client.prefs.prefered_agent_department
+		department = M.client.prefs.prefered_employee_department
 	var/ears = null
 	var/accessory = null
 	if(!(department in GLOB.captain_departments))

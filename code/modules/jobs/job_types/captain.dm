@@ -18,11 +18,13 @@
 	job_important = "You are an Agent Captain. As an experienced Agent, you are expected to disseminate important information and use your experience lead other Agents."
 
 	job_abbreviation = "CPT"
-	department = "Control"
 
 /datum/job/agent/captain/after_spawn(mob/living/carbon/human/outfit_owner, mob/M, latejoin = FALSE)
+	var/dept = M.client.prefs.prefered_employee_department
 	var/my_rank = M.client.prefs.alt_titles_preferences[title]
 	switch(my_rank)
+		if("Control Team Captain")
+			department = "Control"
 		if("Information Team Captain")
 			department = "Information"
 		if("Training Team Captain")
@@ -41,12 +43,14 @@
 			department = "Record"
 		if("Architecture Team Captain")
 			department = "Architecture"
+	M.client.prefs.prefered_employee_department = department//Agent captains are a subtype of agents, so we temporarily change the character sheet for their armband.
 	..()
 	var/datum/action/G = new /datum/action/cooldown/warbanner/captain
 	G.Grant(outfit_owner)
 
 	G = new /datum/action/cooldown/warcry/captain
 	G.Grant(outfit_owner)
+	M.client.prefs.prefered_employee_department = dept//After the armband is generated, change the pref back to its original state.
 
 /datum/outfit/job/agent/captain
 	name = "Agent Captain"
