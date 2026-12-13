@@ -47,61 +47,65 @@
 
 /obj/machinery/hatchery/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/bodypart/head))
-		to_chat(user, span_warning("You start placing [I] into the hatchery."))
-
-		if(!do_after(user, 4 SECONDS, target = I))
-			return.
 		var/obj/item/bodypart/head/newmob = I
 		if(!newmob.brainmob)
 			FailureResponse("ERROR: No signs of life.")
 			return
 		newmob.brainmob.notify_ghost_cloning("Your head is being placed in the hatchery!")
 		newmob.brainmob.grab_ghost()
-		RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client)
-	if(istype(I, /obj/item/organ/brain))
-		to_chat(user, span_warning("You start placing [I] into the hatchery."))
-
-		if(!do_after(user, 4 SECONDS, target = I))
-			return
+		if(RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client))
+			to_chat(user, span_warning("You start placing [I] into the hatchery."))
+			if(!do_after(user, 2 SECONDS, target = I))
+				return
+			newmob.brainmob.grab_ghost()
+			if(!RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client))
+				return
+			if(revive_body(newmob.brainmob.real_name, newmob.brainmob.ckey, TRUE))
+				qdel(I)
+	else if(istype(I, /obj/item/organ/brain))
 		var/obj/item/organ/brain/newmob = I
 		if(!newmob.brainmob)
 			FailureResponse("ERROR: No signs of life.")
 			return
 		newmob.brainmob.notify_ghost_cloning("Your brain is being placed in the hatchery!")
 		newmob.brainmob.grab_ghost()
-		RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client)
+		if(RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client))
+			to_chat(user, span_warning("You start placing [I] into the hatchery."))
+			if(!do_after(user, 2 SECONDS, target = I))
+				return
+			newmob.brainmob.grab_ghost()
+			if(!RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client))
+				return
+			if(revive_body(newmob.brainmob.real_name, newmob.brainmob.ckey, TRUE))
+				qdel(I)
+	else
+		FailureResponse("ERROR: Unknown error. Contact an administrator.")
 
 /obj/machinery/hatchery/proc/RevivePreCheck(obj/item/I, mob/living/carbon/human/H, realname, ckey, mind, client)
 	if(GetCoreSuppression(/datum/suppression/safety))
 		FailureResponse("ERROR: Machinery is stalled due to anomalous readings.")
-		return
+		return FALSE
 	if(!stored_bodies[realname])
 		FailureResponse("ERROR: No stored data for [realname].")
-		return
+		return FALSE
 	if(!ckey || !mind)
 		FailureResponse("ERROR: [realname] is totally unresponsive.")
-		return
+		return FALSE
 	if(!client)
 		FailureResponse("ERROR: [realname] is currently unresponsive, but may return.")
-		return
+		return FALSE
 
 	if(player_lives[ckey] != null)
 		if(player_lives[ckey] <= 0)
 			FailureResponse("ERROR : [realname] has been manually revived too many times! Please wait till an ordeal is over to try again!")
 			return FALSE
-	if(revive_body(realname, ckey, TRUE, H))
-		if(I)
-			qdel(I)
-		if(H)
-			playsound(src, 'sound/effects/blobattack.ogg', 60, TRUE)
-			qdel(H)
-	else
-		FailureResponse("ERROR: Unknown error. Contact an administrator.")
+	return TRUE
 
 
 /obj/machinery/hatchery/proc/RestoreLives()
 	for(var/ckey in player_lives)
 		player_lives[ckey] = 3
+	say("Agent lives have been restored.")
 
 /obj/machinery/hatchery/ui_interact(mob/user)
 	. = ..()
@@ -387,16 +391,21 @@
 		to_chat(user, span_warning("[M] is still alive!"))
 		return
 
-	to_chat(user, span_warning("You start pulling [M] into the hatchery."))
 
-	if(do_after(user, 4 SECONDS, target = M)) //If you're going to throw someone else, they have to be dead first.
-		if(M.stat != DEAD)
-			FailureResponse("ERROR: Subject not dead.")
-			return
-		var/mob/living/carbon/human/H = M
+	var/mob/living/carbon/human/H = M
+
+	if(RevivePreCheck(null, H, H.real_name, H.ckey, H.mind, H.client))
+		to_chat(user, span_warning("You start pulling [H] into the hatchery."))
 		H.notify_ghost_cloning("Your body is being placed in the hatchery!")
 		H.grab_ghost()
-		RevivePreCheck(null, H, H.real_name, H.ckey, H.mind, H.client)
+		if(!do_after(user, 4 SECONDS, target = H))
+			return
+		H.grab_ghost()
+		if(!RevivePreCheck(null, H, H.real_name, H.ckey, H.mind, H.client)) // Just to make sure
+			return
+		if(revive_body(H.real_name, H.ckey, TRUE, H))
+			playsound(src, 'sound/effects/blobattack.ogg', 60, TRUE)
+			qdel(H)
 
 /obj/machinery/hatchery/proc/FailureResponse(reason)
 	if(flick_cooldown >= world.time)
