@@ -958,7 +958,7 @@
 		return FALSE
 	if(QDELETED(target) || QDELETED(user))
 		return FALSE
-	if((get_dist(user, target) > 4) || (!(can_see(user, target, 4))))
+	if((get_dist(user, target) > 6) || (!(can_see(user, target, 6))))
 		return FALSE
 	if(target.stat == DEAD)
 		return FALSE
@@ -970,12 +970,20 @@
 	if(!can_charge)
 		to_chat(user,span_warning("You attacked too recently."))
 		return
-	prepare_charge = !prepare_charge
 	if(!prepare_charge)
+		prepare_charge = TRUE
 		to_chat(user,span_notice("You prepare to preform a dash."))
+		filters += filter(type="drop_shadow", x=0, y=0, size=5, offset=2, color=rgb(100, 100, 100))
 	else
+		prepare_charge = FALSE
 		to_chat(user,span_notice("You decide to not preform a dash."))
+		filters = null
 	. = ..()
+
+/obj/item/ego_weapon/greed_nihil/dropped(mob/user)
+	. = ..()
+	filters = null
+	prepare_charge = FALSE
 
 /obj/item/ego_weapon/greed_nihil/afterattack(atom/A, mob/living/user, proximity_flag, params)
 	if(!CanUseEgo(user) || charging)
@@ -991,6 +999,7 @@
 		return
 	..()
 	to_chat(user,span_notice("You start charging."))
+	filters = null
 	prepare_charge = FALSE
 	charging = TRUE
 	ADD_TRAIT(src, TRAIT_NODROP, STICKY_NODROP)
@@ -1131,12 +1140,7 @@
 	. = ..()
 	current_holder = null
 
-/obj/item/ego_weapon/shield/despair_nihil/Initialize()
-	. = ..()
-	START_PROCESSING(SSobj, src)
-
 /obj/item/ego_weapon/shield/despair_nihil/Destroy(mob/user)
-	STOP_PROCESSING(SSobj, src)
 	CleanUpProtection(user)
 	return ..()
 
