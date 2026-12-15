@@ -203,4 +203,4 @@
 		. += "<b>DEFLECT RATING</b>"
 		for(var/dam_type in resistances_list)
 			var/armor_value = 1 - round(resistances_list[dam_type], 10) / 100
-			. += "[dam_type]: [armor_value]"
+			. += span_notice("[dam_type]: [armor_value]")
