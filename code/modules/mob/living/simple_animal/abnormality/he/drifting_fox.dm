@@ -17,8 +17,8 @@
 	base_pixel_x = -24
 	base_pixel_y = -26
 	del_on_death = FALSE
-	maxHealth = 200
-	health = 200
+	maxHealth = 350
+	health = 350
 	rapid_melee = 2
 	move_to_delay = 7
 	damage_coeff = list( RED_DAMAGE = 0.9, WHITE_DAMAGE = 1.5, BLACK_DAMAGE = 0.5, PALE_DAMAGE = 1.5 )
@@ -71,6 +71,9 @@
 			Then, it smacked you with the umbrella in its mouth. <br.\
 			It seemed to reprimand your attitude of pursuing resolution without forethought."),
 	)
+
+	work_start_lines = list("When left alone, %ABNO occasionally cries, as if looking at the sky and howling.")
+	middle_work_lines = list("%PERSON imagines %ABNO sulking between alleyways in the backstreets.", "The umbrellas on %ABNO's back might have once been pristine, but are now useless and covered in grime.")
 
 	var/list/pet = list()
 	pet_bonus = "yips"
@@ -199,7 +202,7 @@
 /mob/living/simple_animal/hostile/aminion/umbrella/death(gibbed)
 	visible_message(span_notice("[src] falls to the ground as the umbrella closes in on itself!"))
 	if(friend)
-		friend.deal_damage(50, BLACK_DAMAGE)
+		friend.deal_damage(50, BLACK_DAMAGE, flags = (DAMAGE_UNTRACKABLE), attack_type = (ATTACK_TYPE_SPECIAL))
 		friend.move_to_delay = clamp(move_to_delay + 1, 3, 7) //Slowdown
 	animate(src, alpha = 0, time = 10 SECONDS)
 	QDEL_IN(src, 10 SECONDS)
@@ -238,7 +241,7 @@
 	SLEEP_CHECK_DEATH(6)
 	for(var/turf/T in view(1, target_turf))
 		new /obj/effect/temp_visual/small_smoke/halfsecond(T)
-		for(var/mob/living/carbon/human/H in HurtInTurf(T, list(), 5, BLACK_DAMAGE, null, TRUE, FALSE, TRUE, FALSE, TRUE, TRUE))
+		for(var/mob/living/carbon/human/H in HurtInTurf(T, list(), 5, BLACK_DAMAGE, null, TRUE, FALSE, TRUE, FALSE, TRUE, TRUE, attack_type = (ATTACK_TYPE_SPECIAL)))
 			H.apply_status_effect(STATUS_EFFECT_FALSEKIND)
 	playsound(target_turf, 'sound/abnormalities/drifting_fox/fox_umbrella.ogg', 25, TRUE, 4)
 	ranged_cooldown = world.time + ranged_cooldown_time

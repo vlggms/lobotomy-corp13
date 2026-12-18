@@ -9,8 +9,8 @@
 	del_on_death = FALSE
 	pixel_x = -8
 	base_pixel_x = -8
-	maxHealth = 400 //Tanky but hurts itself every now and then to make up for it
-	health = 400
+	maxHealth = 740 //Tanky but hurts itself every now and then to make up for it
+	health = 740
 	move_to_delay = 5
 	stop_automated_movement_when_pulled = TRUE
 	rapid_melee = 1
@@ -61,6 +61,11 @@
 			The skinless dog now stands above you, neither wolf nor dog. <br>\"You can't stop a wolf with a touch gentler than my master's. <br>I'm a wolf, vile and vicious, belonging to my master.\" <br>\
 			The faux-wolf eats you in one bite."),
 	)
+
+	work_start_lines = list("%ABNO waits for their master, be it their affectionate hand or the hand that leaves rudded welts - anything but to be ignored.")
+	early_work_lines = list("%ABNO is a sheepdog, but %ABNO's master wants a wolf, red and vicious.", "%PERSON tries to console %ABNO as it tries to shake off its skin.")
+	middle_work_lines = list("I'm waiting for my master, waiting, waiting.... I'm waiting for them.")
+	late_work_lines = list("My life for my master... left only red scars.", "You can't stop the wolf with a touch gentler than my master's.")
 
 	///The blue smocked shepherd linked to red buddy
 	var/datum/abnormality/master
@@ -148,7 +153,7 @@
 	if(lying_timer)
 		datum_reference.qliphoth_change(1)
 		deltimer(lying_timer)
-	return TRUE
+	return ..()
 
 //makes buddy scarred if his suffering is high enough
 /mob/living/simple_animal/hostile/abnormality/red_buddy/proc/UpdateScars()
@@ -228,7 +233,7 @@
 			continue
 		if(L == awakened_master)
 			awakened_master.adjustHealth(35) // Takes approximatively 8 howls to take shepherd down
-		L.deal_damage(10, WHITE_DAMAGE)
+		L.deal_damage(10, WHITE_DAMAGE, src, attack_type = (ATTACK_TYPE_SPECIAL))
 		heard_awoo = TRUE
 	if(health >= 75 && heard_awoo && !abused)
 		adjustHealth(75)

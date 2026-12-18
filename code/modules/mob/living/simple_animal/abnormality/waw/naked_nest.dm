@@ -10,8 +10,8 @@
 	portrait = "naked_nest"
 	pixel_x = -8
 	base_pixel_x = -8
-	maxHealth = 800
-	health = 800
+	maxHealth = 1200
+	health = 1200
 	threat_level = WAW_LEVEL //If Naked Nest escaped from the facility it would result in a mass infestation of several civilians. That is bad.
 	work_chances = list(
 		ABNORMALITY_WORK_INSTINCT = list(40, 45, 50, 50, 55),
@@ -53,6 +53,9 @@
 			it's hard to blame them for mistaking you for being the same as the fruit that has long been their home."),
 		"Cover your mouth" = list(FALSE, "They could infect you at any time through any orifice, you best leave in a hurry."),
 	)
+
+	work_start_lines = list("%ABNO appears to form a wet and sleek sphere. It is not unreasonable that it would mistake %PERSON's brain as a nest.")
+	middle_work_lines = list("If %PERSON's skin becomes a hideously green shade, it is already too late for them.")
 
 	var/serpentsnested = 4
 	var/origin_cooldown = 0
@@ -274,8 +277,8 @@
 	melee_damage_lower = 8
 	melee_damage_upper = 12
 	melee_damage_type = RED_DAMAGE
-	maxHealth = 200
-	health = 200
+	maxHealth = 300
+	health = 300
 	stat_attack = CONSCIOUS //When you are put into crit the nested will continue to transform into a nest. I thought about having the nested infest you if your in crit but that seemed a bit too cruel.
 	damage_coeff = list(RED_DAMAGE = 0.6, WHITE_DAMAGE = 0.8, BLACK_DAMAGE = 1.2, PALE_DAMAGE = 1.5)
 	mob_size = MOB_SIZE_HUMAN
@@ -314,8 +317,8 @@
 
 /mob/living/simple_animal/hostile/aminion/naked_nested/hour_nesting //for dungeon gamemodes
 	name = "festering naked nested"
-	maxHealth = 500
-	health = 500
+	maxHealth = 1200
+	health = 1200
 	wander = FALSE
 	nesting_time = 1 HOURS
 
@@ -406,7 +409,7 @@
 /obj/item/organ/naked_nest/proc/TransformOverride(mob/living/carbon/human/H)
 	if(H && H.has_status_effect(/datum/status_effect/display/melting_love_blessing))
 		to_chat(H, span_warning("Something in your head writhes as pink slime starts to pour out of your mouth."))
-		H.deal_damage(800, BLACK_DAMAGE)
+		H.deal_damage(270, BLACK_DAMAGE)
 		H.remove_status_effect(/datum/status_effect/display/melting_love_blessing)
 		if(!H || H.stat == DEAD)
 			return TRUE

@@ -5,8 +5,8 @@
 	icon_state = "cleaner"
 	icon_living = "cleaner"
 	portrait = "cleaner"
-	maxHealth = 150
-	health = 150
+	maxHealth = 220
+	health = 220
 	ranged = TRUE
 	attack_verb_continuous = "cleans"
 	attack_verb_simple = "cleans"
@@ -77,7 +77,7 @@
 		if(H.stat >= SOFT_CRIT)
 			continue
 		visible_message("[src] tosses [H] out of the way!")
-		H.deal_damage(bumpdamage, RED_DAMAGE)
+		H.deal_damage(bumpdamage, RED_DAMAGE, src)
 
 		var/rand_dir = pick(NORTH, SOUTH, EAST, WEST)
 		var/atom/throw_target = get_edge_target_turf(H, rand_dir)

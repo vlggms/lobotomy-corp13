@@ -4,11 +4,11 @@
 	height = 5
 	mappath = "_maps/templates/abnormality_containment.dmm"
 
-/datum/map_template/abnormality_room/load(turf/T, centered = FALSE)
+/datum/map_template/abnormality_room/load(turf/T, centered = FALSE, no_core = FALSE)
 	. = ..()
-	post_load(T, centered)
+	post_load(T, centered, no_core)
 
-/datum/map_template/abnormality_room/post_load(turf/T, centered = FALSE)
+/datum/map_template/abnormality_room/post_load(turf/T, centered = FALSE, no_core = FALSE)
 	var/list/list_o_turfs = get_affected_turfs(T, centered)
 	var/list/allObjects = list()
 	var/mob/living/simple_animal/hostile/abnormality/abno_path = SSabnormality_queue.queued_abnormality
@@ -21,7 +21,7 @@
 		for(var/obj/O in TF.contents)
 			allObjects += O
 	for(var/obj/effect/landmark/abnormality_spawn/AS in allObjects)
-		abno_datum = new(AS, abno_path)
+		abno_datum = new(AS, abno_path, no_core)
 		AS.datum_reference = abno_datum
 		break // There can be only one
 	for(var/obj/machinery/computer/abnormality/AC in allObjects)
@@ -74,8 +74,8 @@ GLOBAL_LIST_EMPTY(abnormality_room_spawners)
 		template = new(cache = TRUE)
 	GLOB.abnormality_room_spawners += src
 
-/obj/effect/spawner/abnormality_room/proc/SpawnRoom()
-	template.load(get_turf(src))
+/obj/effect/spawner/abnormality_room/proc/SpawnRoom(no_core = FALSE)
+	template.load(get_turf(src), no_core = no_core)
 	qdel(src)
 
 /obj/effect/spawner/abnormality_room/Destroy()

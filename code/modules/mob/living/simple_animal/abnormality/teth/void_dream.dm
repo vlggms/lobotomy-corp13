@@ -7,8 +7,8 @@
 	portrait = "void_dream"
 	del_on_death = TRUE
 	is_flying_animal = TRUE
-	maxHealth = 120
-	health = 120
+	maxHealth = 250
+	health = 250
 	rapid_melee = 2
 	move_to_delay = 6
 	damage_coeff = list(RED_DAMAGE = 1.5, WHITE_DAMAGE = 0.8, BLACK_DAMAGE = 1.2, PALE_DAMAGE = 2)
@@ -46,6 +46,11 @@
 		"You're a demon" = list(TRUE, "\"Don't say such scary, complicated things. <br>I just gave them the enrapturing dreams they wanted. <br>They're destined to come back to me.\""),
 		"Please, eat my dreams" = list(FALSE, "It's alright, dreams are harmless but unnecessary things. <br>So, just close your eyes and show me your most delectable dream..."),
 	)
+
+	work_start_lines = list("%ABNO is always asleep in the Containment Unit.")
+	early_work_lines = list("%ABNO's dream is sublime, showing everything.")
+	middle_work_lines = list("%ABNO grants sweet dreams to all; but in reality, this sweetness is unreachable and chips away at the hope of the dreamer.")
+	work_end_lines = list("\"I always wanted to sleep. I just want to have a happy dream.\"")
 
 	var/punched = FALSE
 	var/pulse_damage = 15
@@ -138,7 +143,7 @@
 			L.SetSleeping(0)
 			L.adjustSanityLoss(1000) //Die.
 			continue
-		L.deal_damage(pulse_damage, WHITE_DAMAGE)
+		L.deal_damage(pulse_damage, WHITE_DAMAGE, src, attack_type = (ATTACK_TYPE_SPECIAL))
 	for(var/i = 1 to 5)
 		var/obj/effect/temp_visual/screech/S = new(get_turf(src))
 		S.pixel_y = 16

@@ -126,7 +126,7 @@
 		if(get_open_turf_in_dir(target_turf, dir))
 			new /obj/effect/temp_visual/paradise_attack_large/right(get_step(target_turf,dir))
 	for(var/turf/open/T in range(target_turf, 1))
-		for(var/mob/living/L in user.HurtInTurf(T, been_hit, modified_damage, PALE_DAMAGE, hurt_mechs = TRUE))
+		for(var/mob/living/L in user.HurtInTurf(T, been_hit, modified_damage, PALE_DAMAGE, hurt_mechs = TRUE, attack_type = (ATTACK_TYPE_RANGED | ATTACK_TYPE_SPECIAL)))
 			been_hit += L
 			if((L.stat < DEAD) && !(L.status_flags & GODMODE))
 				healing_amount += healing
@@ -142,7 +142,7 @@
 		enemies += 1
 		if((L.stat < DEAD) && !(L.status_flags & GODMODE))
 			healing_amount += healing
-			L.apply_damage(modified_damage, PALE_DAMAGE, null, L.run_armor_check(null, PALE_DAMAGE), spread_damage = TRUE)
+			L.deal_damage(modified_damage, PALE_DAMAGE, user, attack_type = (ATTACK_TYPE_RANGED | ATTACK_TYPE_SPECIAL))
 			new /obj/effect/temp_visual/paradise_attack(get_turf(L))
 	if(healing_amount > 0)
 		var/mob/living/carbon/human/H = user
@@ -259,21 +259,14 @@
 	var/newdamage = (force * 1.2)
 	newdamage *= justicemod
 	newdamage *= force_multiplier
+	listclearnulls(candidates)
 	for(var/i = 1 to 3 * length(candidates))
 		var/atom/PT
 		PT = pick(candidates)
+		if(!PT || QDELETED(PT))
+			continue
 		var/turf/T = get_step(get_turf(PT), pick(GLOB.alldirs))
-		var/obj/projectile/ego_twilight/P = new(T)
-		P.damage = newdamage
-		P.starting = T
-		P.firer = user
-		P.fired_from = T
-		P.yo = PT.y - T.y
-		P.xo = PT.x - T.x
-		P.original = PT
-		P.preparePixelProjectile(PT, T)
-		P.set_homing_target(PT)
-		addtimer(CALLBACK (P, TYPE_PROC_REF(/obj/projectile, fire)), 0.5 SECONDS)
+		new /obj/effect/projectile_delayed(T, PT, user, /obj/projectile/ego_twilight, 5)
 	playsound(user, 'sound/abnormalities/apocalypse/fire.ogg', 50, FALSE, 12)
 
 /obj/projectile/ego_twilight
@@ -293,17 +286,17 @@
 /obj/item/ego_weapon/shield/distortion
 	name = "distortion"
 	desc = "The fragile human mind is fated to twist and distort."
-	special = "This weapon requires two hands to use and always blocks ranged attacks."
+	special = "This weapon requires two hands to use and always blocks ranged attacks. When blocking, the first attack successfully blocked results in 1 of 14 random effects. This does not apply to damage that is fully blocked."
 	icon_state = "distortion"
 	force = 20 //Twilight but lower in terms of damage
-	attack_speed = 1.8
+	attack_speed = 2
 	damtype = RED_DAMAGE
 	knockback = KNOCKBACK_MEDIUM
 	attack_verb_continuous = list("pulverizes", "bashes", "slams", "blockades")
 	attack_verb_simple = list("pulverize", "bash", "slam", "blockade")
 	hitsound = 'sound/abnormalities/distortedform/slam.ogg'
 	reductions = list(60, 60, 60, 60)
-	projectile_block_duration = 3 SECONDS
+	projectile_block_duration = 0 SECONDS
 	block_duration = 4.5 SECONDS
 	block_cooldown = 2.5 SECONDS
 	block_sound = 'sound/weapons/ego/heavy_guard.ogg'
@@ -315,6 +308,8 @@
 							)
 
 	attacking = TRUE //ALWAYS blocking ranged attacks
+	var/chaos = TRUE
+
 
 /obj/item/ego_weapon/shield/distortion/Initialize()
 	. = ..()
@@ -338,24 +333,112 @@
 		to_chat(user, span_notice("You cannot use [src] with only one hand!"))
 		return FALSE
 
-/obj/item/ego_weapon/shield/distortion/AnnounceBlock(mob/living/carbon/human/source, damage, damagetype, def_zone)
+/obj/item/ego_weapon/shield/distortion/AnnounceBlock(mob/living/carbon/human/source, damage, damagetype, def_zone, mob/attacker, damage_flags, attack_type)
 	if(src != source.get_active_held_item() || !CanUseEgo(source))
 		DisableBlock(source)
 		return
 	..()
+	if(damage <= 0 || source == attacker || !isliving(attacker) || (attack_type & (ATTACK_TYPE_COUNTER | ATTACK_TYPE_ENVIRONMENT | ATTACK_TYPE_STATUS)))
+		return
+	if(!(attacker in livinginview(8, source)))
+		return
+	if(!chaos)
+		return
+	chaos = FALSE
+	var/roll = rand(1,34)
+	INVOKE_ASYNC(src, PROC_REF(ChaosShield), source, attacker, roll)
+	if(roll == 13 || roll == 14)//Done here to nullify the damage taken
+		to_chat(source,span_nicegreen("Your [src] fully nullified the attack!"))
+		source.HealingEffect("no_dam")
+		return COMPONENT_MOB_DENY_DAMAGE
+
+
+/obj/item/ego_weapon/shield/distortion/proc/ChaosShield(mob/living/carbon/human/user, mob/living/attacker, roll)
+	playsound(get_turf(user), 'sound/weapons/black_silence/snap.ogg', 50)
+	switch(roll)
+		if(1, 2)
+			user.adjustBruteLoss(-8)
+		if(3, 4)
+			user.adjustSanityLoss(-8)
+		if(5, 6)
+			user.adjustBruteLoss(-5)
+			user.adjustSanityLoss(-5)
+		if(7, 8)
+			user.apply_status_effect(/datum/status_effect/interventionshield, 50, 15 SECONDS)
+		if(9, 10)
+			user.apply_status_effect(/datum/status_effect/interventionshield/white, 50, 15 SECONDS)
+		if(11, 12)
+			user.apply_status_effect(/datum/status_effect/interventionshield/black, 50, 15 SECONDS)
+		if(15, 16)
+			user.apply_status_effect(/datum/status_effect/interventionshield/pale, 50, 15 SECONDS)
+		if(17, 18)
+			var/turf/proj_turf = user.loc
+			if(!isturf(proj_turf))
+				return
+			var/obj/projectile/ego_bullet/swan/S = new /obj/projectile/ego_bullet/swan(proj_turf)
+			S.fired_from = src //for signal check
+			playsound(user, 'sound/weapons/resonator_blast.ogg', 30, TRUE)
+			S.firer = user
+			S.preparePixelProjectile(attacker, user)
+			S.fire()
+			S.damage *= force_multiplier * 2 * get_attack_multiplier(user)
+		if(19, 20)
+			user.visible_message(span_danger("[user]'s [src] screaches!"), \
+					span_userdanger("Your [src] screaches!"), vision_distance = COMBAT_MESSAGE_RANGE, ignored_mobs = user)
+			playsound(user, "sound/abnormalities/distortedform/screech4.ogg", 75, FALSE, 8)
+			new /obj/effect/temp_visual/fragment_song(get_turf(src))
+			for(var/mob/living/L in ohearers(8, src))
+				if(L.z != z || (L.status_flags & GODMODE))
+					continue
+				if(user.faction_check_mob(L, FALSE))
+					continue
+				if(L.stat == DEAD)
+					continue
+				L.deal_damage(30 * get_attack_multiplier(user), WHITE_DAMAGE, user, attack_type = (ATTACK_TYPE_SPECIAL))
+		if(21, 22)
+			user.visible_message(span_danger("[user]'s [src] explodes!"), \
+						span_userdanger("Your [src] explodes!"), ignored_mobs = user)
+			for(var/mob/living/L in view(1, user))
+				if(user.faction_check_mob(L))
+					continue
+				L.deal_damage(45 * get_attack_multiplier(user), RED_DAMAGE, user, attack_type = (ATTACK_TYPE_SPECIAL))
+			new /obj/effect/explosion(get_turf(user))
+		if(23)
+			to_chat(user,span_nicegreen("Your [src] creates some soothing music."))
+			playsound(user, 'sound/abnormalities/siren/sirenhappy.ogg', 100, FALSE, 10)
+			for(var/mob/living/carbon/human/H in orange(10, src))
+				if(user.faction_check_mob(H, FALSE))
+					if(H != user)
+						to_chat(H,span_nicegreen("You hear some soothing music."))
+					H.adjustSanityLoss(-12)
+		if(24)
+			playsound(get_turf(attacker), 'sound/abnormalities/thunderbird/tbird_bolt.ogg', 50, FALSE, -3)
+			for(var/mob/living/L in get_turf(attacker))
+				if(user.faction_check_mob(L, FALSE))
+					continue
+				if(L.stat == DEAD)
+					continue
+				L.deal_damage(150 * get_attack_multiplier(user), PALE_DAMAGE, attack_type = (ATTACK_TYPE_SPECIAL))
+			new /obj/effect/temp_visual/beam_in(get_turf(src))
+		if(25)
+			for(var/mob/living/carbon/human/L in livinginview(8, user))
+				if((!ishuman(L)) || L.stat == DEAD)
+					continue
+				L.apply_status_effect(/datum/status_effect/interventionshield/perfect, 100, 15 SECONDS)
 
 /obj/item/ego_weapon/shield/distortion/DisableBlock(mob/living/carbon/human/user)
 	if(!block)
 		return
 	..()
+	chaos = TRUE
 
 /obj/item/ego_weapon/shield/distortion/get_clamped_volume()
 	return 40
 
 /obj/item/ego_weapon/shield/distortion/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
 	if(!CanUseEgo(owner)) //No blocking with one hand
-		return
-	..()
+		return 0
+	return ..()
 
 /obj/item/ego_weapon/shield/distortion/DropStance() //ALWAYS blocking ranged attacks, NEVER drop your stance!
 	return
@@ -456,7 +539,7 @@
 		if("sword")
 			var/red = force
 			red*=justicemod
-			target.apply_damage(red * force_multiplier, RED_DAMAGE, null, target.run_armor_check(null, RED_DAMAGE), spread_damage = TRUE)
+			target.deal_damage(red * force_multiplier, RED_DAMAGE, user, attack_type = (ATTACK_TYPE_MELEE))
 
 		if("whip")
 			var/multihit = force
@@ -475,13 +558,11 @@
 				aoe*=justicemod
 				if(user.faction_check_mob(L))
 					continue
-				L.apply_damage(aoe * force_multiplier, BLACK_DAMAGE, null, L.run_armor_check(null, BLACK_DAMAGE), spread_damage = TRUE)
+				L.deal_damage(aoe * force_multiplier, BLACK_DAMAGE, user, attack_type = (ATTACK_TYPE_MELEE))
 				new /obj/effect/temp_visual/small_smoke/halfsecond(get_turf(L))
 				if(!ishuman(L))
-					if(!L.has_status_effect(/datum/status_effect/display/rend/black))
-						L.apply_status_effect(/datum/status_effect/display/rend/black)
-					if(!L.has_status_effect(/datum/status_effect/display/rend))
-						L.apply_status_effect(/datum/status_effect/display/rend)
+					L.apply_status_effect(/datum/status_effect/display/rend/black)
+					L.apply_status_effect(/datum/status_effect/display/rend)
 
 /obj/item/ego_weapon/oberon/melee_attack_chain(mob/user, atom/target, params)
 	..()
@@ -513,7 +594,7 @@
 			for(var/mob/living/L in T)
 				if(user.faction_check_mob(L))
 					continue
-				L.apply_damage(smash_damage * force_multiplier, BLACK_DAMAGE, null, L.run_armor_check(null, BLACK_DAMAGE), spread_damage = TRUE)
+				L.deal_damage(smash_damage * force_multiplier, BLACK_DAMAGE, user, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 		playsound(user, 'sound/abnormalities/fairy_longlegs/attack.ogg', 75, 0, 3)
 		sleep(0.5 SECONDS)
 	smashing = FALSE
@@ -874,7 +955,7 @@
 				if(L in been_hit)
 					continue
 				been_hit += L
-				L.apply_damage(aoe, RED_DAMAGE, null, L.run_armor_check(null, RED_DAMAGE), spread_damage = TRUE)
+				L.deal_damage(aoe, RED_DAMAGE, user, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 				var/throw_target = get_edge_target_turf(L, dir)
 				var/whack_speed = (prob(60) ? 2 : 4)
 				L.throw_at(throw_target, rand(2, 4), whack_speed, user)

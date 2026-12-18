@@ -10,8 +10,8 @@
 	pixel_x = -16
 	base_pixel_x = -16
 
-	maxHealth = 120
-	health = 120
+	maxHealth = 230
+	health = 230
 	move_to_delay = 5
 	melee_damage_upper = 1
 	melee_damage_type = BLACK_DAMAGE
@@ -40,6 +40,9 @@
 		"Yes" = list(TRUE, "\"That's no good, it's very important to have a smile on one's face! We need to be happy for our City!\""),
 		"No" = list(FALSE, "\"That's great to hear! Let's see the biggest smile you can put on to make those in the Outskirts jealous!\""),
 	)
+
+	work_start_lines = list("There's no sunlight to be found inside this facility, yet %ABNO delicately dries their own skin.")
+	middle_work_lines = list("The City encouraged %ABNO to keep smiling, but they who were too shy to reveal themself and instead chose to...")
 
 	var/chance_modifier = 1
 	var/previous_mood

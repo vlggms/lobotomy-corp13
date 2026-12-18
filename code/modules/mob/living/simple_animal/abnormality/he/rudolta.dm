@@ -8,8 +8,8 @@
 	icon_living = "rudolta"
 	icon_dead = "rudolta_dead"
 	portrait = "rudolta"
-	maxHealth = 250
-	health = 250
+	maxHealth = 450
+	health = 450
 	pixel_x = -16
 	base_pixel_x = -16
 	damage_coeff = list(RED_DAMAGE = 1.5, WHITE_DAMAGE = 0.5, BLACK_DAMAGE = 1, PALE_DAMAGE = 2, FIRE = 1.5)
@@ -54,6 +54,15 @@
 			Like Pandora's Box, it will never go back into the sack."),
 	)
 
+	work_start_lines = list("When the rusty sleigh bells are ajingle, Christmas begins.",
+	"With a displaced jaw and lifeless tongue, words are swallowed instead of sung.", "Where is Santa for those unhappy?")
+	early_work_lines = list("The colorful lights were as bright as Christmas, and as dark as every child's nightmare and grimace.",
+	"The sewing looks crude, but the effort put into making it was nothing but obsessively shrewd.")
+	middle_work_lines = list("Christmas, oh the hideous carnival. Every Christmas, I was filled with the urge to pluck out the tongues of those who sing carols.",
+	"With my infinite hatred, I give you this gift.")
+	late_work_lines = list("%ABNO shows no sign of life, yet it moves nonetheless. This may be due to the energy it produces.",
+	"%ABNO roams around without purpose. It wants to give away its pile of gifts.")
+
 	var/pulse_cooldown
 	var/pulse_cooldown_time = 1.8 SECONDS
 	var/pulse_damage = 5
@@ -89,6 +98,6 @@
 	for(var/mob/living/L in livinginview(8, src))
 		if(faction_check_mob(L))
 			continue
-		L.deal_damage(pulse_damage, WHITE_DAMAGE)
+		L.deal_damage(pulse_damage, WHITE_DAMAGE, src, attack_type = (ATTACK_TYPE_SPECIAL))
 		new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(L), pick(GLOB.alldirs))
 

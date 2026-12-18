@@ -9,8 +9,8 @@
 	icon_living = "firebird_active"
 	portrait = "fire_bird"
 	threat_level = WAW_LEVEL
-	maxHealth = 700
-	health = 700
+	maxHealth = 1500
+	health = 1500
 	max_boxes = 24
 	pixel_x = -32
 	base_pixel_x = -32
@@ -56,6 +56,10 @@
 		"Fire an arrow" = list(FALSE, "You fire an arrow at what you percieve to be the source of the light and miss entirely. <br>You return empty-handed like so many hunters before you."),
 	)
 
+	work_start_lines = list("A legend of %ABNO says that once upon a time, those who came across its feather were granted with both blessing and ordeal.")
+	middle_work_lines = list("At times, %ABNO heals wounded employees.")
+	work_end_lines = list("%ABNO may become happy if the employees act as though they are hunting for it.")
+
 	var/pulse_cooldown
 	var/pulse_cooldown_time = 1 SECONDS
 	var/pulse_damage = 2
@@ -63,7 +67,7 @@
 	var/dash_cooldown
 	var/dash_cooldown_time = 5 SECONDS
 	var/dash_max = 50
-	var/dash_damage = 50
+	var/dash_damage = 100
 	var/list/been_hit = list()
 
 //Initialize
@@ -153,8 +157,8 @@
 /mob/living/simple_animal/hostile/abnormality/fire_bird/proc/crispynugget()
 	pulse_cooldown = world.time + pulse_cooldown_time
 	for(var/mob/living/carbon/human/L in livinginview(48, src))
-		L.deal_damage(pulse_damage, RED_DAMAGE)
-		L.deal_damage(pulse_damage * 0.5, FIRE)
+		L.deal_damage(pulse_damage, RED_DAMAGE, src, attack_type = (ATTACK_TYPE_SPECIAL))
+		L.deal_damage(pulse_damage * 0.5, FIRE, src, attack_type = (ATTACK_TYPE_SPECIAL))
 
 /mob/living/simple_animal/hostile/abnormality/fire_bird/proc/retaliatedash()
 	if(dash_cooldown > world.time)
@@ -203,11 +207,11 @@
 			if(L in been_hit)
 				continue
 			visible_message(span_boldwarning("[src] blazes through [L]!"))
-			L.deal_damage(dash_damage, WHITE_DAMAGE)
-			L.deal_damage(dash_damage * 0.1, FIRE)
+			L.deal_damage(dash_damage, WHITE_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
+			L.deal_damage(dash_damage * 0.1, FIRE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 			new /obj/effect/temp_visual/cleave(get_turf(L))
 			if(L.sanity_lost) // TODO: TEMPORARY AS HELL
-				L.deal_damage(999, FIRE)
+				L.deal_damage(999, FIRE, src)
 			if(!(L in been_hit))
 				been_hit += L
 

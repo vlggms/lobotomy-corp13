@@ -8,8 +8,8 @@
 	icon_dead = "ebonyqueen_dead"
 	core_icon = "ebonyqueen_dead"
 	portrait = "ebony_queen"
-	maxHealth = 700
-	health = 700
+	maxHealth = 900
+	health = 900
 	pixel_x = -16
 	base_pixel_x = -16
 	blood_volume = 0
@@ -62,6 +62,16 @@
 			I shall find vengeance. <br>Bring me snow white..."),
 		"Rot into nothing" = list(FALSE, "An apple culminates when it shrivels up and attracts lesser creatures. <br>I'm just an apple, I can't change a thing."),
 	)
+
+	work_start_lines = list("\"Mirror, mirror on the wall - who now is the fairest of them all?\", asked the witch again, but the mirror's answer remained the same.",
+	"With her plan a failure, the witch's envy remains.")
+	early_work_lines = list("%ABNO never held eyes, for to see the world would only invite further enmity into its heart.",
+	"%ABNO's Containment Unit once had some foliage growing inside of it.",
+	"The sound of wind rustling through dead branches can be heard from %ABNO's Containment Unit.")
+	middle_work_lines = list("%ABNO was alone for a very long time. Not even the lowest creatures could bring themselves to consume %ABNO.",
+	"%ABNO thought of the princess and the witch that cursed her.")
+	late_work_lines = list("%ABNO was cursed inadvertenly by the witch, and the princess was to blame.", "Only futility remained.", "Bring me Snow White.")
+	work_end_lines = list("%ABNO grew, stewing in spiteful envy and distrust.")
 
 	var/barrier_cooldown
 	var/barrier_cooldown_time = 4 SECONDS
@@ -268,7 +278,7 @@
 	icon_state = "vines"
 	duration = 6
 	layer = RIPPLE_LAYER	//We want this HIGH. SUPER HIGH. We want it so that you can absolutely, guaranteed, see exactly what is about to hit you.
-	var/root_damage = 15 //Black Damage
+	var/root_damage = 20 //Black Damage
 	var/mob/living/caster //who made this, anyway
 
 /obj/effect/temp_visual/root/Initialize(mapload, new_caster)
@@ -285,7 +295,7 @@
 		return
 	playsound(target_turf, 'sound/abnormalities/ebonyqueen/attack.ogg', 40, 0, 8)
 	new /obj/effect/temp_visual/thornspike(target_turf)
-	var/list/hit = caster.HurtInTurf(target_turf, list(), damage = root_damage, damage_type = BLACK_DAMAGE, check_faction = TRUE, hurt_mechs = TRUE, mech_damage = root_damage/2)
+	var/list/hit = caster.HurtInTurf(target_turf, list(), damage = root_damage, damage_type = BLACK_DAMAGE, check_faction = TRUE, hurt_mechs = TRUE, mech_damage = root_damage/2, attack_type = (ATTACK_TYPE_SPECIAL))
 	for(var/mob/living/L in hit)
 		if(L.stat == DEAD || L.throwing)
 			continue

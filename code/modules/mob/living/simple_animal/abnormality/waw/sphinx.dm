@@ -11,8 +11,8 @@
 	pixel_x = -16
 	base_pixel_x = -16
 	ranged = TRUE
-	maxHealth = 700
-	health = 700
+	maxHealth = 1100
+	health = 1100
 	damage_coeff = list(RED_DAMAGE = 1.2, WHITE_DAMAGE = 0.5, BLACK_DAMAGE = 0.8, PALE_DAMAGE = 1.5)
 	stat_attack = HARD_CRIT
 	move_to_delay = 4
@@ -69,6 +69,10 @@
 			Soon after, my heart is taken away too. <br>And then there is nothing left."),
 	)
 
+	work_start_lines = list("Rumor has it that %ABNO tells riddles, but it has made no attempt to communicate so far.")
+	middle_work_lines = list("%ABNO's eye remains closed so long as it stays in its cell.")
+	work_end_lines = list("%PERSON's head hurts, suddenly. Just being around %ABNO causes significant mental strain.")
+
 	//work-related
 	var/list/workloot = list(
 		/obj/item/golden_needle,
@@ -80,7 +84,7 @@
 	var/curse_cooldown_time = 12 SECONDS
 	var/quake_cooldown
 	var/quake_cooldown_time = 6 SECONDS
-	var/quake_damage = 6
+	var/quake_damage = 20
 
 //Playables buttons
 	attack_action_types = list(
@@ -269,10 +273,10 @@
 	var/turf/origin = get_turf(src)
 	playsound(origin, 'sound/magic/arbiter/knock.ogg', 25, 0, 5)
 	SLEEP_CHECK_DEATH(9)
-	playsound(get_turf(src), 'sound/effects/ordeals/brown/rock_attack.ogg', 50, 0, 8)
+	playsound(get_turf(src), 'sound/effects/ordeals/burgundy/rock_attack.ogg', 50, 0, 8)
 	for(var/turf/T in view(2, src))
 		new /obj/effect/temp_visual/smash_effect(T)
-		for(var/mob/living/victim in HurtInTurf(T, list(), quake_damage, WHITE_DAMAGE, null, TRUE, FALSE, TRUE, FALSE, TRUE, TRUE))
+		for(var/mob/living/victim in HurtInTurf(T, list(), quake_damage, WHITE_DAMAGE, null, TRUE, FALSE, TRUE, FALSE, TRUE, TRUE, attack_type = (ATTACK_TYPE_SPECIAL)))
 			var/throw_target = get_edge_target_turf(victim, get_dir(victim, get_step_away(victim, src)))
 			if(!victim.anchored)
 				var/throw_velocity = (prob(60) ? 1 : 4)
@@ -460,7 +464,7 @@
 	icon_state = "rockwarning"
 	duration = 10
 	layer = RIPPLE_LAYER // We want this HIGH. SUPER HIGH. We want it so that you can absolutely, guaranteed, see exactly what is about to hit you.
-	var/damage = 12 //Red Damage
+	var/damage = 24 //Red Damage
 	var/mob/living/caster // who made this, anyway
 
 /obj/effect/temp_visual/rockwarning/Initialize(mapload, new_caster)
@@ -475,11 +479,11 @@
 		return
 	if(QDELETED(caster) || caster?.stat == DEAD || !caster)
 		return
-	playsound(target_turf, 'sound/effects/ordeals/brown/rock_attack.ogg', 50, 0, 8)
+	playsound(target_turf, 'sound/effects/ordeals/burgundy/rock_attack.ogg', 50, 0, 8)
 	new /obj/effect/temp_visual/rockattack(target_turf)
 	for(var/turf/T in view(1, src))
 		new /obj/effect/temp_visual/smash_effect(T)
-		for(var/mob/living/L in caster.HurtInTurf(T, list(), damage, RED_DAMAGE, null, TRUE, FALSE, TRUE, hurt_hidden = TRUE, hurt_structure = TRUE))
+		for(var/mob/living/L in caster.HurtInTurf(T, list(), damage, RED_DAMAGE, null, TRUE, FALSE, TRUE, hurt_hidden = TRUE, hurt_structure = TRUE, attack_type = (ATTACK_TYPE_SPECIAL)))
 			if(L.health < 0)
 				L.gib()
 	qdel(src)

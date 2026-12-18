@@ -8,15 +8,15 @@
 	portrait = "basilisoup"
 	pixel_x = -32
 	base_pixel_x = -32
-	maxHealth = 300 // Quite high HP
-	health = 300
+	maxHealth = 520 // Quite high HP
+	health = 520
 	move_to_delay = 4 //High range, and thus slow
 	rapid_melee = 1
 	melee_reach = 2 // Long neck = long range
 	ranged = TRUE
 	threat_level = HE_LEVEL
 	damage_coeff = list(BRUTE = 1, RED_DAMAGE = 0.8, WHITE_DAMAGE = 1.2, BLACK_DAMAGE = 0.8, PALE_DAMAGE = 1.5, FIRE = 0.6)
-	melee_damage_lower = 7
+	melee_damage_lower = 5
 	melee_damage_upper = 8
 	melee_damage_type = BLACK_DAMAGE
 	stat_attack = HARD_CRIT
@@ -51,6 +51,10 @@
 		"Knock it over" = list(FALSE, "The contents put out the flames as the pot tumbles the floor, water and a singular stone coat the floor. Soup from a stone? Ridiculous."),
 	)
 
+	work_start_lines = list("A coiling lizard with a head not unlike a cauldron.")
+	middle_work_lines = list("Ancient stew boils vigorously from within the cauldron.")
+	work_end_lines = list("The stew hasd been boiling for so long that it's become impossible to tell what the original ingredients may have been.")
+
 	var/spit_cooldown
 	var/spit_cooldown_time = 12 SECONDS
 	var/can_act = TRUE
@@ -63,7 +67,7 @@
 	var/dash_cooldown = 0
 	var/dash_cooldown_time = 8 SECONDS
 	/// Damage dealt with a charge hit, this is intentionally a bit on the low side
-	var/charge_damage = 10
+	var/charge_damage = 15
 	/// Those hit by the charge won't be hit again by the same charge
 	var/list/been_hit = list()
 	/// The soup connected to us
@@ -255,14 +259,14 @@
 	forceMove(T)
 
 	for(var/turf/U in range(1, T))
-		var/list/new_hits = HurtInTurf(U, been_hit, 0, BLACK_DAMAGE, hurt_mechs = TRUE) - been_hit
+		var/list/new_hits = HurtInTurf(U, been_hit, 0, BLACK_DAMAGE, hurt_mechs = TRUE, flags = (DAMAGE_UNTRACKABLE)) - been_hit
 		been_hit += new_hits
 		for(var/mob/living/L in new_hits)
 			var/atom/throw_target = get_edge_target_turf(L, get_dir(L, get_step_away(L, get_turf(src))))
 			L.visible_message(span_boldwarning("[src] slams into [L]!"), span_userdanger("[src] rends you with its teeth and claws!"))
 			playsound(L, 'sound/weapons/genhit2.ogg', 75, 1)
 			new /obj/effect/temp_visual/kinetic_blast(get_turf(L))
-			L.deal_damage(charge_damage, BLACK_DAMAGE)
+			L.deal_damage(charge_damage, BLACK_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 			L.throw_at(throw_target, 3, 2)
 			for(var/obj/vehicle/V in new_hits)
 				V.take_damage(charge_damage, BLACK_DAMAGE, attack_sound)

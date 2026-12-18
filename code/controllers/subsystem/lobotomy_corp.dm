@@ -84,8 +84,8 @@ SUBSYSTEM_DEF(lobotomy_corp)
 	var/box_work_multiplier = 1
 	/// Multiplier towards attribute points earned for working on melting abnormalities
 	var/melt_work_multiplier = 1
-	/// The area of effect of manager's bullets; -1 is for direct target only
-	var/manager_bullet_area = -1
+	/// The multiplier to the amount of manager bullets
+	var/bullet_multiplier = 1
 	/// When TRUE - abnormalities can be possessed by ghosts
 	var/enable_possession = FALSE
 	/// Amount of abnormalities that agents achieved full understanding on
@@ -392,6 +392,8 @@ SUBSYSTEM_DEF(lobotomy_corp)
 /datum/controller/subsystem/lobotomy_corp/proc/DeathCheck()
 	if(SSmaptype.maptype == "skeld")
 		return FALSE
+	if(CONFIG_GET(number/can_game_over) <= 0)
+		return FALSE
 	var/agent_count = CheckForFighters()
 	if(agent_count > 0)
 		return FALSE
@@ -411,6 +413,8 @@ SUBSYSTEM_DEF(lobotomy_corp)
 
 /datum/controller/subsystem/lobotomy_corp/proc/CheckForRestart(datum/source, mob/living/L)
 	SIGNAL_HANDLER
+	if(CONFIG_GET(number/can_game_over) <= 0)
+		return FALSE
 	if(!(SSmaptype.maptype in list("standard", "skeld", "fishing", "wonderlabs")))
 		return FALSE
 	if(!ishuman(L))

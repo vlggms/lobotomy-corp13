@@ -16,8 +16,8 @@ It has now been over four months. Now we get her for real. -Coxswain
 	del_on_death = TRUE
 	pixel_x = -8
 	base_pixel_x = -8
-	maxHealth = 950 // More health than standard
-	health = 950 // Since she was apparently too easy to suppress
+	maxHealth = 1000 // More health than standard
+	health = 1000 // Since she was apparently too easy to suppress
 	rapid_melee = 2
 	speed = 0.5
 	threat_level = WAW_LEVEL
@@ -65,6 +65,15 @@ It has now been over four months. Now we get her for real. -Coxswain
 		"Exit the room" = list(FALSE, "Knock on my door whenever you need my service. <br>\
 			This is my struggle."),
 	)
+
+	work_start_lines = list("%ABNO is waiting for a contract as always. She's waiting for the smell of fresh blood.",
+	"\"Tell me if you ever see that furry bastard. The price of my handiwork will be completely free the day I get to chop that damned thing's head off comes.\"",
+	"As it turns out, %ABNO is much more capable at suppressing Abnormalities than most of our employees are.")
+	early_work_lines = list("%ABNO tends to spend the entire day grinding her axe if nothing important occurs.",
+	"%ABNO asked for someplace to practice her marksmanship, but the staff strongly rejected it.")
+	middle_work_lines = list("When %ABNO engages in combat, you'll be able to see her numerous small wounds and large scars between the fluttering of her hood.",
+	"Many of our employees wonder how %ABNO got her scars; few and far between are brave enough to ask.")
+	late_work_lines = list("Everything ends when she finally faces the wolf.", "The fight has been ongoing for a long, long time. Her disgust for the wolf deepens by the second.")
 
 	/*
 	Red's targeting logic
@@ -120,13 +129,13 @@ It has now been over four months. Now we get her for real. -Coxswain
 	var/gun_cooldown = 5 SECONDS
 	var/gun_multishot_pause = 2.5 // How long to pause between shots in a volley
 	var/bullet_additional = 0 // How many extra times to shoot
-	var/bullet_damage = 12 // How much damage each hollowpoint shell does
+	var/bullet_damage = 18 // How much damage each hollowpoint shell does
 
 	var/throw_timer = 0
 	var/throw_cooldown = 11 SECONDS
 	var/throw_amount = 3 // How many blades to throw at once
 	var/throw_cone = 25 // Total firing angle of all red's projectiles.
-	var/throw_damage = 18 // Damage of each thrown blade
+	var/throw_damage = 13 // Damage of each thrown blade
 	var/leaving = FALSE
 
 	var/list/wolf_encounter_lines = list( // Encountering Big and Will Be Bad Wolf
@@ -221,12 +230,15 @@ It has now been over four months. Now we get her for real. -Coxswain
 	addtimer(CALLBACK(src, PROC_REF(EndEvade)), 20)
 	return
 
-/mob/living/simple_animal/hostile/abnormality/red_hood/apply_damage(damage = 0,damagetype = RED_DAMAGE, def_zone = null, blocked = FALSE, forced = FALSE, spread_damage = FALSE, wound_bonus = 0, bare_wound_bonus = 0, sharpness = SHARP_NONE, white_healable = FALSE)
+/mob/living/simple_animal/hostile/abnormality/red_hood/PreDamageReaction(damage_amount, damage_type, source, attack_type)
 	if(evading_attack)
 		evading_attack = FALSE
 		EndEvade()
 		return FALSE
-	..()
+	return TRUE
+
+/mob/living/simple_animal/hostile/abnormality/red_hood/PostDamageReaction(damage_amount, damage_type, source, attack_type)
+	. = ..()
 	if(health > (maxHealth * 0.8) || !priority_target)
 		return
 	if(red_rage < 1 && target_priority > 2)

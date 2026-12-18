@@ -6,8 +6,8 @@
 	icon_living = "watchman"
 	portrait = "watchman"
 	del_on_death = FALSE
-	maxHealth = 350
-	health = 350
+	maxHealth = 420
+	health = 420
 	rapid_melee = 2
 	move_to_delay = 6
 	see_in_dark = 30
@@ -52,6 +52,12 @@
 		The clock strikes 3:13 A.M., a mechanical hissing fills the air. <br>\
 		Numerous hooks, claws, and sickles bite into you all at once. <br>\ Now you will know why you fear the night."),
 	)
+
+	work_start_lines = list("Natureless creatures roam the night, you should find shelter.", "%ABNO's cell is perpetually gloomy.")
+	early_work_lines = list("Despite %ABNO's large lantern holding a lit flame - it emits no light, nor warmth.", "%PERSON declines %ABNO's offer of guiding them home.",
+	"When Night falls in the Backstreets...")
+	late_work_lines = list("Humanity has always feared the dark, the denizens of the City know exactly what the night holds.",
+	"I pray the beings of the night return to their dens soon...", "%ABNO reminds %PERSON to be home before 3:13 A.M.")
 
 	// Speech Lines
 	speak_chance = 4
@@ -142,7 +148,7 @@
 		damage_taken = 0
 		TryTeleport()
 		times_fled += 1
-		adjustHealth(-350, TRUE, TRUE)
+		adjustHealth(-420, TRUE, TRUE)
 		adjustHealth(times_fled * 100, TRUE, TRUE)
 
 /mob/living/simple_animal/hostile/abnormality/watchman/proc/TryTeleport()
@@ -186,12 +192,12 @@
 		return
 	if(stacks >= 15)
 		var/damage_dealt = (stacks / 2) // ramping 8 - 15 damage
-		owner.deal_damage(damage_dealt, BLACK_DAMAGE)
+		owner.deal_damage(damage_dealt, BLACK_DAMAGE, attack_type = (ATTACK_TYPE_ENVIRONMENT | ATTACK_TYPE_STATUS))
 		var/thesound = pick('sound/hallucinations/growl1.ogg','sound/hallucinations/growl2.ogg', 'sound/hallucinations/growl3.ogg',)
 		owner.playsound_local(get_turf(src), thesound, 50, TRUE)
 		return
 	if(stacks >= 10)
-		owner.deal_damage(4, BLACK_DAMAGE)
+		owner.deal_damage(4, BLACK_DAMAGE, attack_type = (ATTACK_TYPE_ENVIRONMENT | ATTACK_TYPE_STATUS))
 		if(!played_warning_sound)
 			var/thesound = pick('sound/hallucinations/turn_around1.ogg','sound/hallucinations/turn_around2.ogg',)
 			owner.playsound_local(get_turf(src), thesound, 50, TRUE)

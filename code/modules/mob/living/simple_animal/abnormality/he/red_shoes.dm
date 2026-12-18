@@ -2,8 +2,8 @@
 /mob/living/simple_animal/hostile/abnormality/red_shoes
 	name = "Red Shoes"
 	desc = "A pair of elegant red women's shoes. The design is antique, but there is no telling where and how they were made."
-	health = 150
-	maxHealth = 150
+	health = 220
+	maxHealth = 220
 	icon = 'ModularTegustation/Teguicons/32x32.dmi'
 	icon_state = "redshoes"
 	icon_living = "redshoes"
@@ -50,6 +50,21 @@
 		"Not wearing them." = list(FALSE, "I was not wearing the shoes. <br>\
 			The shoes' crimson color is getting deeper."),
 	)
+
+	work_start_lines = list("%ABNO are placed on a stuffed cushion, as if on display.",
+	"If you happen to see something resembling teeth on the interior of %ABNO, it has to simply be a trick of the eyes.",
+	"Anyone whose gaze falls upon %ABNO will feel an irresistible urge to put them on.", "The girl begged in tears. \"Mister, please cut off my feet...\"")
+	early_work_lines = list("Leaving %ABNO on the worn cushion, %PERSON begins their work.",
+	"As if someone recently took them off, %ABNO are lying on the ground.", "Moving past %ABNO, which are neatly aligned, %PERSON continues with their work.")
+	middle_work_lines = list("%ABNO's red enameled leather glistens in the light.",
+	"The ankle straps on %ABNO still appear elegant even though they're worn out.",
+	"As if representing a long history, the heels of %ABNO are worn out.",
+	"The flawless condition the leather of %ABNO is in seems out of place.")
+	late_work_lines = list("%PERSON sneaks a few glances towards %ABNO while they're working.",
+	"%PERSON just keeps looking over at %ABNO.", "Having difficulty concentrating, %PERSON stops working and turns around to gaze at %ABNO.",
+	"Trying to resist viewing %ABNO again, %PERSON looks in the opposite direction, trying to resume the job at hand.")
+	work_end_lines = list("%ABNO are clearly not a living organism, but they emit a dismal aura.",
+	"%ABNO may not be a breathing creature, but its distinct atmosphere reminds those near it of a bloodied past.", "The sanguine color of %ABNO looks oddly familiar.", "%ABNO lies still.")
 
 	var/mutable_appearance/breach_icon
 	var/mob/living/possessee
@@ -265,7 +280,7 @@
 	var/mob/living/carbon/human/status_holder = owner
 	var/usertemp = (get_attribute_level(status_holder, TEMPERANCE_ATTRIBUTE))
 	var/desire_damage = clamp((80 - (usertemp / 2)),80, 10)//deals between 80 and 10 white damage depending on your temperance attribute when applied.
-	status_holder.deal_damage(desire_damage, WHITE_DAMAGE) //DIE!
+	status_holder.deal_damage(desire_damage, WHITE_DAMAGE, attack_type = (ATTACK_TYPE_STATUS)) //DIE!
 	status_holder.adjust_attribute_bonus(PRUDENCE_ATTRIBUTE, -50)//By using bonuses, this lowers your maximum prudence
 	if(status_holder.sanity_lost)
 		qdel(src)
@@ -376,8 +391,8 @@
 /mob/living/simple_animal/hostile/aminion/red_shoe
 	name = "Red Shoe"
 	desc = "Teeth and leg bones jut out of this ragged shoe, as if the wearer's will was made manifest."
-	health = 150
-	maxHealth = 150
+	health = 220
+	maxHealth = 220
 	icon = 'ModularTegustation/Teguicons/32x32.dmi'
 	icon_state = "redshoes_breach2"
 	icon_living = "redshoes_breach2"

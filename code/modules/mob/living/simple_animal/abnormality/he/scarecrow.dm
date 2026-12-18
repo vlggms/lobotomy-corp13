@@ -7,13 +7,13 @@
 	icon_dead = "scarecrow_dead"
 	portrait = "scarecrow"
 	del_on_death = FALSE
-	maxHealth = 200
-	health = 200
+	maxHealth = 500
+	health = 500
 	rapid_melee = 2
 	move_to_delay = 3
 	damage_coeff = list(RED_DAMAGE = 0.8, WHITE_DAMAGE = 0.5, BLACK_DAMAGE = 1.2, PALE_DAMAGE = 2)
-	melee_damage_lower = 4
-	melee_damage_upper = 5
+	melee_damage_lower = 3
+	melee_damage_upper = 7
 	melee_damage_type = BLACK_DAMAGE
 	stat_attack = HARD_CRIT
 	attack_sound = 'sound/abnormalities/scarecrow/attack.ogg'
@@ -56,6 +56,10 @@
 		"A silk sack of sawdust" = list(TRUE, "Do you think jabbering away with your oh-so smart mouth is all that matters?"),
 		"Wisdom" = list(FALSE, "Come closer. <br>I’ll help you forget all of your woes and worries."),
 	)
+
+	work_start_lines = list("We are still in the midst of our journey. We followed the yellow brick road to make our dreams come true.")
+	middle_work_lines = list("The treatment miraculously made everyone silent, even those who refused to be quiet after any other therapy.")
+	work_end_lines = list("%ABNO began to chase after smart brains instead of scaring away birds.")
 
 	/// Can't move/attack when it's TRUE
 	var/finishing = FALSE

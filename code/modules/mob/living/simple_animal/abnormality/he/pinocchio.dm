@@ -41,6 +41,17 @@
 		"You're human" = list(FALSE, "Did I look just like a human? <br>I hope I fooled you, it's other people's fault for falling for my lies."),
 	)
 
+	work_start_lines = list("%PERSON reminds %ABNO who is the Agent and who is the Abnormality.",
+	"%ABNO is ready to begin the work order.", "I'm keen to learn as usual. Would you like to see me learn?")
+	early_work_lines = list("I dream of becoming a human.", "%PERSON scratches an itch that %ABNO copies.",
+	"The City cannot suffer anything that which can think and isn't human.", "Lalala... I sing along to the song of lies all the people sing.")
+	middle_work_lines = list("People lie all the time. Why is that a bad thing?",
+	"%PERSON feels frustration at %ABNO's incessant emulation.", "Did I look just like a human? I hope I did...")
+	late_work_lines = list("There was no choice, I had to lie to become a human...",
+	"%ABNO says something that %PERSON knows isn't true and tells %ABNO to stop lying.", "%PERSON wonders if the Head staying their hand means %ABNO really is human after all.")
+	work_end_lines = list("Can I... not become a human..?", "Why aren't you being fooled..? That was almost perfect...",
+	"%ABNO tries to leave with %PERSON before being reminded only humans are permitted to leave.")
+
 	var/lying = FALSE
 	var/caught_lie = FALSE
 	var/mob/living/carbon/human/species/pinocchio/realboy = null
@@ -88,9 +99,6 @@
 
 //Work/Misc
 /mob/living/simple_animal/hostile/abnormality/pinocchio/AttemptWork(mob/living/carbon/human/user, work_type)
-	if(realboy)
-		to_chat(user, span_warning("The Abnormality has breached containment!"))
-		return FALSE
 	if(work_type == "Lying is Bad!")
 		if(lying)
 			playsound(src, 'sound/abnormalities/pinocchio/success.ogg', 40, 0, 1)
@@ -146,8 +154,8 @@
 	remove_from_mob_list()
 	realboy.name = "Pinocchio the Liar"
 	realboy.real_name = "Pinocchio the Liar"
-	realboy.adjust_all_attribute_levels(100)
-	realboy.adjust_attribute_bonus(FORTITUDE_ATTRIBUTE, 240) // 340 health
+	realboy.adjust_all_attribute_levels(100, FALSE)
+	realboy.adjust_attribute_bonus(FORTITUDE_ATTRIBUTE, 340) // 440 health
 	realboy.adjust_attribute_bonus(JUSTICE_ATTRIBUTE, -100)
 	realboy.health = realboy.maxHealth
 	realboy.alpha = 0

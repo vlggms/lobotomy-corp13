@@ -6,8 +6,8 @@
 	icon = 'ModularTegustation/Teguicons/32x48.dmi'
 	icon_state = "fan"
 	portrait = "fan"
-	maxHealth = 100
-	health = 100
+	maxHealth = 300
+	health = 300
 	speak_emote = list("states")
 	speech_span = SPAN_ROBOT
 	threat_level = HE_LEVEL
@@ -40,6 +40,12 @@
 		"Set it to 1" = list(FALSE, "It's not enough, you're still too hot!"),
 		"Set it to 2" = list(FALSE, "You can barely feel a breeze, you just need a little more..."),
 	)
+
+	work_start_lines = list("") // Doesn't currently spawn, will do these later.
+	early_work_lines = list("")
+	middle_work_lines = list("")
+	late_work_lines = list("")
+	work_end_lines = list("")
 
 	var/list/safe = list()
 	var/list/warning = list()
@@ -186,7 +192,7 @@
 		return
 	if(stacks < 10)
 		return
-	owner.deal_damage((stacks / 10), FIRE)
+	owner.deal_damage((stacks / 10), FIRE, attack_type = ATTACK_TYPE_STATUS)
 	owner.playsound_local(owner, 'sound/effects/burn.ogg', 25, TRUE)
 
 /datum/status_effect/stacking/fanhot/on_remove()

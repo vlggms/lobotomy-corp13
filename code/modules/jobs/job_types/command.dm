@@ -8,7 +8,7 @@
 	head = /obj/item/clothing/head/hos/beret
 	shoes = /obj/item/clothing/shoes/laceup
 	gloves = /obj/item/clothing/gloves/color/black
-	r_pocket = /obj/item/modular_computer/tablet/preset/advanced/command
+	r_pocket = /obj/item/announcementmaker/lcorp
 	implants = list(/obj/item/organ/cyberimp/eyes/hud/security)
 	accessory = /obj/item/clothing/accessory/armband/lobotomy/extraction
 
@@ -51,7 +51,7 @@
 
 /datum/job/command/after_spawn(mob/living/carbon/human/outfit_owner, mob/M, latejoin = FALSE)
 	outfit_owner.grant_language(/datum/language/bong, TRUE, FALSE, LANGUAGE_MIND) //So they can understand the bong-bong but not speak it
-	SSlobotomy_corp.active_officers += M
+	SSlobotomy_corp.active_officers += outfit_owner
 	return ..()
 
 /datum/job/command/RespawnStats()
@@ -91,12 +91,10 @@
 	jobtype = /datum/job/command
 	suit =  /obj/item/clothing/suit/armor/ego_gear/officer
 	weapon = /obj/item/ego_weapon/officer/extraction
+	l_pocket = /obj/item/extraction/upgrade_tool
 
 	backpack_contents = list(
-		/obj/item/announcementmaker/lcorp,
-		/obj/item/price_tagger,
 		/obj/item/extraction/delivery,
-		/obj/item/extraction/upgrade_tool,
 		/obj/item/extraction/key,
 		/obj/item/extraction/lock,
 		/obj/item/extraction/tool_extractor,
@@ -106,7 +104,7 @@
 /datum/job/command/records
 	title = "Records Officer"
 	outfit = /datum/outfit/job/command/records
-	exp_requirements = 600
+	exp_requirements = 360
 	job_important = "\
 		You are the Records Officer. Your job is to manage Records. \
 		You have filing cabinets in the back of your office filled with information about Abnormalities; \
@@ -121,13 +119,17 @@
 /datum/outfit/job/command/records
 	name = "Records Officer"
 	jobtype = /datum/job/command/records
+	l_pocket = /obj/item/records/haste
 	suit =  /obj/item/clothing/suit/armor/ego_gear/officer/records
 	accessory = /obj/item/clothing/accessory/armband/lobotomy/records
 	weapon = /obj/item/ego_weapon/shield/officer/records
 	backpack_contents = list(
-		/obj/item/announcementmaker/lcorp,
-		/obj/item/portacopier,
-		/obj/item/portablepredict,
+		/obj/item/info_printer/records,
+		/obj/item/records/abnodelay,
+		/obj/item/records/meltdown_extend,
+		/obj/item/records/information,
+		/obj/item/records_revive,
+
 	)
 
 
@@ -149,11 +151,8 @@
 	accessory = /obj/item/clothing/accessory/armband/lobotomy/discipline
 	weapon = /obj/item/ego_weapon/officer/discipline
 	backpack_contents = list(
-		/obj/item/melee/classic_baton,
-		/obj/item/announcementmaker/lcorp,
-		/obj/item/powered_gadget/enkephalin_injector,
-		///obj/item/disc_researcher, // Turns out making a role that can only kill shit gets boring fast
+		/obj/item/ego_weapon/officer/discipline_baton,
 		/obj/item/reagent_containers/hypospray/emais/combat,
-		/obj/item/restraints/handcuffs,
-		/obj/item/restraints/legcuffs/bola,
+		/obj/item/ego_weapon/ranged/bolalauncher,
+		/obj/item/ego_weapon/officer/butcher,
 	)

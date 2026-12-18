@@ -11,6 +11,8 @@
 	icon_state = "parasitetreeshine"
 	icon_living = "parasitetreeshine"
 	portrait = "parasite_tree"
+	maxHealth = 1200
+	health = 1200
 	pixel_x = -48
 	base_pixel_x = -48
 	pixel_y = -10
@@ -57,6 +59,12 @@
 			It says as you all stare rapturously at the bulbs about to flower. \"Let me gift you with something...\" <br>\
 			I feel something sprout from my body..."),
 	)
+
+	work_start_lines = list("%PERSON can feel the delicate scent of grass embracing the air.", "%PERSON feels a gentle breeze, which couldn't possibly originate inside a Containment Unit.")
+	early_work_lines = list("The sound of rustling leaves is incredibly tranquil.", "A flowery scent lingers in %PERSON's nose.")
+	middle_work_lines = list("A majority of the employees here are discontent; even the smallest blessing gives them great happiness.")
+	late_work_lines = list("A blessing more radiant than anything approaches employee %PERSON.")
+	work_end_lines = list("When the flower of blessing finally blooms from %ABNO, then...")
 
 	var/origin_cooldown = 0 //null when compared to numbers is a eldritch concept so world.time cannot be more or less.
 	var/static/list/blessed = list() //keeps track of status effected individuals
@@ -267,7 +275,7 @@
 
 
 /obj/effect/particle_effect/smoke/parasite_tree/proc/smoke_mob_effect(mob/living/carbon/human/M)
-	M.deal_damage(10, WHITE_DAMAGE)
+	M.deal_damage(15, WHITE_DAMAGE, attack_type = (ATTACK_TYPE_ENVIRONMENT))
 	if(prob(15))
 		M.emote("cough")
 	if(M.sanity_lost)
@@ -352,7 +360,7 @@
 		return
 	var/mob/living/carbon/human/status_holder = owner
 	var/tree_toxin = status_holder.maxSanity * 0.20
-	status_holder.deal_damage(tree_toxin, WHITE_DAMAGE)
+	status_holder.deal_damage(tree_toxin, WHITE_DAMAGE, attack_type = (ATTACK_TYPE_STATUS))
 	if(status_holder.sanity_lost || status_holder.stat == DEAD)
 		qdel(src)
 
@@ -382,7 +390,7 @@
 /datum/status_effect/display/parasite_tree_curse/proc/TransformOverride(mob/living/carbon/human/H)
 	if(H && H.has_status_effect(/datum/status_effect/display/melting_love_blessing))
 		to_chat(H, span_warning("You feel the pink slime dissolve your flesh before it becomes wood."))
-		H.deal_damage(400, BLACK_DAMAGE)
+		H.deal_damage(270, BLACK_DAMAGE, attack_type = (ATTACK_TYPE_SPECIAL))
 		H.remove_status_effect(/datum/status_effect/display/melting_love_blessing)
 		if(!H || H.stat == DEAD)
 			return TRUE

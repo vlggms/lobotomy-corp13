@@ -44,6 +44,11 @@
 		"Refuse" = list(FALSE, "She gives no indication of being disappointed. <br>Perhaps if you played, you might understand the truth behind yourself as she did."),
 	)
 
+	work_start_lines = list("We can feel the passion and fire that emerges from deep inside %ABNO.")
+	early_work_lines = list("Even without a guiding score, %ABNO will allow anyone to make the greatest performance of their life.")
+	late_work_lines = list("The sonata played by the performer possessed by the moon is breathtakingly alluring to the point that it shatters the walls between man.")
+	work_end_lines = list("Music sets all free with no prejudice.")
+
 	var/performance = FALSE
 	var/performance_length = 60 SECONDS
 	var/breach_length = 404 SECONDS		//How long the song is (when I finally finish it)
@@ -79,6 +84,7 @@
 	if(!IsCombatMap())
 		var/turf/W = pick(GLOB.department_centers)
 		var/mob/living/simple_animal/hostile/aminion/luna/spawningmonster = new(get_turf(W))
+		spawningmonster.owner = src
 		breached_monster = spawningmonster
 		addtimer(CALLBACK(src, PROC_REF(BreachEnd), user), breach_length)
 
@@ -108,6 +114,7 @@
 /mob/living/simple_animal/hostile/abnormality/luna/Worktick(mob/living/carbon/human/user, work_type)
 	if(performance)
 		user.deal_damage(rand(work_damage_lower,work_damage_upper)*0.60, BLACK_DAMAGE)	//take work damage
+	..()
 
 
 /mob/living/simple_animal/hostile/abnormality/luna/AttemptWork(mob/living/carbon/human/user, work_type)
@@ -123,9 +130,11 @@
 
 		if(breached)	//You will have to start a new performance to delete the breached abno.
 			killspawn = TRUE
-	return TRUE
+	return ..()
 
 /mob/living/simple_animal/hostile/abnormality/luna/proc/BreachEnd(mob/living/carbon/human/user)
+	if(!breached)
+		return
 	datum_reference.qliphoth_change(3)
 	breached = FALSE
 	icon_state = "dellaluna"
@@ -154,13 +163,13 @@
 	icon_state = "luna"
 	base_pixel_x = -8
 	pixel_x = -8
-	health = 900
-	maxHealth = 900
+	health = 1300
+	maxHealth = 1300
 	melee_damage_type = RED_DAMAGE
 	damage_coeff = list(RED_DAMAGE = 1.2, WHITE_DAMAGE = 0, BLACK_DAMAGE = 1, PALE_DAMAGE = 2)
-	melee_damage_lower = 10
-	melee_damage_upper = 12
-	rapid_melee = 2
+	melee_damage_lower = 14
+	melee_damage_upper = 16
+	rapid_melee = 1
 	robust_searching = TRUE
 	ranged = TRUE
 	stat_attack = HARD_CRIT
@@ -174,6 +183,7 @@
 	var/canaoe = TRUE
 	var/aoerange = 5
 	var/aoedamage = 30
+	var/mob/living/simple_animal/hostile/abnormality/luna/owner = null
 
 //mob/living/simple_animal/hostile/aminion/luna/Initialize()
 //Cannot figure out how to make this stop
@@ -198,11 +208,20 @@
 /mob/living/simple_animal/hostile/aminion/luna/proc/AOE()
 	for(var/turf/T in view(aoerange, src))
 		new /obj/effect/temp_visual/revenant(T)
-		HurtInTurf(T, list(), aoedamage, BLACK_DAMAGE, check_faction = TRUE, hurt_mechs = TRUE)
+		HurtInTurf(T, list(), aoedamage, BLACK_DAMAGE, check_faction = TRUE, hurt_mechs = TRUE, attack_type = (ATTACK_TYPE_SPECIAL))
 	aoeactive = FALSE
 
 /mob/living/simple_animal/hostile/aminion/luna/proc/Reset()
 	canaoe = TRUE
+
+/mob/living/simple_animal/hostile/aminion/luna/death(gibbed)
+	if(owner)
+		owner.BreachEnd()
+	..()
+
+/mob/living/simple_animal/hostile/aminion/luna/Destroy()
+	owner = null
+	return ..()
 
 //Lunar
 //Just the classic La Luna buff

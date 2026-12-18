@@ -7,8 +7,8 @@
 	icon_dead = "bluro"
 	portrait = "clayman"
 	del_on_death = TRUE
-	maxHealth = 200
-	health = 200
+	maxHealth = 250
+	health = 250
 	ranged = TRUE
 	rapid_melee = 1
 	melee_queue_distance = 2
@@ -52,6 +52,11 @@
 		"It should be destroyed" = list(FALSE, "It is a foul abomination. <br>Such a thing shouldn't exist. <br>It violates the laws of this world and the city."),
 		"It still needs a soul" = list(TRUE, "The price to be paid cannot be measured in time or money. <br>The results speak for themselves."),
 	)
+
+	work_start_lines = list("\"REDACTED-brand clay! Let your imagination run free!\" - Product tag-line from a company that no longer exists.")
+	middle_work_lines = list("A long, long time ago, they say the first men and women were sculpted from mud and clay and ensouled with life.",
+	"Make of yourself a canvas, and your creativity cannot be limited.")
+	late_work_lines = list("To make something in the visage of a human is Taboo.")
 
 	var/dashready = TRUE
 

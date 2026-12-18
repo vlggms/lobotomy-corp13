@@ -6,8 +6,8 @@
 	icon_living = "DrFluShots"
 	icon_dead = "DrFluShots"
 	portrait = "der_fluschutze"
-	maxHealth = 300
-	health = 300
+	maxHealth = 420
+	health = 420
 	ranged = TRUE
 	can_breach = TRUE
 	casingtype = /obj/item/ammo_casing/caseless/ego_fellscatter
@@ -48,6 +48,10 @@
 		"Say you're on his side" = list(FALSE, "The man scowls. <br>\"Let me do you a favor. \
 		The people you love will remember you as yet another victim that lost their head."),
 	)
+
+	work_start_lines = list("%ABNO does not remember anything about its past. It lives for the feeling of exhilaration as it blows people into fireworks.")
+	middle_work_lines = list("Long ago, %ABNO joined the war for someone they loved dearly.")
+	work_end_lines = list("As with all pacts made with the Devil, %ABNO's request will not end peacefully.")
 
 	var/can_act = TRUE
 	var/bullet_cooldown

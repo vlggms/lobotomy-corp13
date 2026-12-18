@@ -12,8 +12,8 @@
 	base_pixel_y = -16
 	del_on_death = FALSE
 	death_message = "falls to the ground, deactivating."
-	maxHealth = 200
-	health = 200
+	maxHealth = 300
+	health = 300
 	blood_volume = 0
 	rapid_melee = 4
 	ranged = TRUE
@@ -21,8 +21,8 @@
 	attack_verb_simple = "slash"
 	attack_sound = 'sound/abnormalities/helper/attack.ogg'
 	stat_attack = HARD_CRIT
-	melee_damage_lower = 4
-	melee_damage_upper = 5
+	melee_damage_lower = 6
+	melee_damage_upper = 7
 	damage_coeff = list(RED_DAMAGE = 0.5, WHITE_DAMAGE = 1, BLACK_DAMAGE = 2, PALE_DAMAGE = 2)
 	speak_emote = list("states")
 	speech_span = SPAN_ROBOT
@@ -64,6 +64,18 @@
 			Numbers of tools, which were devoid of for my friends, were put into me. <br>When I was sent to a new home, I gave them a present."),
 	)
 
+	work_start_lines = list("%ABNO spins around %PERSON, however, %PERSON continues to concentrate on the task at hand.",
+	"%ABNO is well versed in all manner of cleaning. It was designed to take care of a family household all on its own.",
+	"When it was discovered that %ABNO contained a critical error, it had already been sent to a household.",
+	"Blood covered the whole floor, screams echoed, people were running away, and %ABNO was gleefully learning the concept of \"cleaning\".")
+	early_work_lines = list("A pristine white surface sleek with fine lines and short but efficient legs, %ABNO was created to help people.",
+	"XX Incorporated, the manufacturer of %ABNO, was famous for its robotics products.")
+	middle_work_lines = list("%ABNO has various functions installed in its body. From burglar alarms and a monitoring system to a coffee maker and light control, it contains everything a household needs.",
+	"You may be surprised to learn the numerous functionalities %ABNO contains in its compact body. If you were to dismantle it, you would be even more impressed by how efficiently they packed all the necessary equipment into it.")
+	late_work_lines = list("If %ABNO were to have any capacity of emotion, it would likely feel very proud of itself for all the help it provides to others.",
+	"%ABNO always ponders on how it can do more to help.", "Most people are unaware of this, but %ABNO makes amazing coffee. Of course, no one is likely to ask it to do such a thing now.")
+	work_end_lines = list("%PERSON has decided against buying a robot vacuum cleaner after seeing %ABNO.", "%PERSON only hopes that %ABNO's \"cleaning\" mode is never activated.")
+
 	var/charging = FALSE
 	var/clogged_blades = FALSE
 	var/dash_num = 50
@@ -72,7 +84,8 @@
 	var/list/been_hit = list() // Don't get hit twice.
 	var/stuntime = 3 SECONDS
 	var/dir_to_target
-	var/dash_damage = 15
+	var/dash_damage_lower = 20
+	var/dash_damage_upper = 30
 	var/dash_speed = 1
 	var/clogged_blades_time = 1
 	var/dash_attack_volune = 75
@@ -238,13 +251,12 @@
 			playsound(L, attack_sound, dash_attack_volune, 1)
 			var/turf/LT = get_turf(L)
 			new /obj/effect/temp_visual/kinetic_blast(LT)
+			var/damage_done = rand(dash_damage_lower, dash_damage_upper)
 			if(!ishuman(L))
-				dash_damage = dash_damage * 2
-			L.deal_damage(dash_damage, melee_damage_type)
+				damage_done *= 2
+			L.deal_damage(damage_done, melee_damage_type, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 			if(IsCombatMap())
 				L.apply_lc_bleed(5)
-			if(!ishuman(L))
-				dash_damage = dash_damage / 2
 			if(L.stat >= HARD_CRIT)
 				L.gib()
 				continue
@@ -265,7 +277,7 @@
 		visible_message(span_boldwarning("[src] runs through [V]!"))
 		to_chat(V.occupants, span_userdanger("[src] pierces your mech with their spinning blades!"))
 		playsound(V, attack_sound, dash_attack_volune, 1)
-		V.take_damage(dash_damage, melee_damage_type, attack_dir = get_dir(V, src))
+		V.take_damage(dash_damage_upper, melee_damage_type, attack_dir = get_dir(V, src))
 		been_hit[V] = world.time
 	addtimer(CALLBACK(src, PROC_REF(do_dash), (times_ran + 1)), dash_speed)
 

@@ -26,8 +26,8 @@
 	base_pixel_x = -16
 
 	//suppression info
-	maxHealth = 700
-	health = 700
+	maxHealth = 850
+	health = 850
 	move_to_delay = 4
 	damage_coeff = list(RED_DAMAGE = 0.8, WHITE_DAMAGE = 0.5, BLACK_DAMAGE = 1, PALE_DAMAGE = 0.7)
 
@@ -65,6 +65,10 @@
 		"Speak" = list(FALSE, "Before you can utter a word, thunder booms within the cell. <br>\
 			The Thunderbird can be spoken to, but never reasoned with."),
 	)
+
+	work_start_lines = list("The scent of wet charcoal permeates the containment unit.", "%ABNO sits motionless.", "%PERSON senses a gaze from the pile of skulls.")
+	middle_work_lines = list("%ABNO can be spoken to, but cannot be reasoned with.", "%PERSON feels shameful, but doesn't know why.")
+	work_end_lines = list("The stench of the viscera was nauseating.", "%ABNO was born from the wishes of the forgotten.")
 
 /*---Combat---*/
 	//Melee stats
@@ -214,7 +218,7 @@
 			playsound(L, attack_sound, 75, 1)
 			var/turf/LT = get_turf(L)
 			new /obj/effect/temp_visual/kinetic_blast(LT)
-			L.deal_damage(30, BLACK_DAMAGE)
+			L.deal_damage(30, BLACK_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 			if(ishuman(L))
 				var/mob/living/carbon/human/H = L
 				H.electrocute_act(1, src, flags = SHOCK_NOSTUN)
@@ -328,7 +332,7 @@
 	playsound(get_turf(src), 'sound/abnormalities/thunderbird/tbird_bolt.ogg', 50, 0, 8)
 	var/list/turfs_to_check = view(range, src)
 	for(var/mob/living/carbon/human/H in turfs_to_check)
-		H.deal_damage(boom_damage, BLACK_DAMAGE)
+		H.deal_damage(boom_damage, BLACK_DAMAGE, attack_type = (ATTACK_TYPE_SPECIAL))
 		H.electrocute_act(1, src, flags = SHOCK_NOSTUN)
 		if(H.health < 0)
 			Convert(H)
@@ -357,8 +361,8 @@
 	attack_sound = 'sound/abnormalities/thunderbird/tbird_zombieattack.ogg'
 
 	/*Zombie Stats */
-	health = 50//subject to change; they all die when thunderbird is suppressed
-	maxHealth = 50
+	health = 100//subject to change; they all die when thunderbird is suppressed
+	maxHealth = 100
 	obj_damage = 60
 	damage_coeff = list(RED_DAMAGE = 1, WHITE_DAMAGE = 1.5, BLACK_DAMAGE = 0.5, PALE_DAMAGE = 0.5)
 	melee_damage_type = BLACK_DAMAGE

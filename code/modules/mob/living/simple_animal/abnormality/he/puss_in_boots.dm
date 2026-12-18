@@ -9,8 +9,8 @@
 	var/icon_friendly = "cat_breached_friendly"
 	icon_dead = "cat_breached"  //defeated icon? Maybe someday.
 	portrait = "puss_in_boots"
-	maxHealth = 200
-	health = 200
+	maxHealth = 400
+	health = 400
 	threat_level = HE_LEVEL
 	faction = list("neutral")
 	del_on_death = FALSE
@@ -51,6 +51,12 @@
 		"Yes" = list(TRUE, "Excellent, by my paw you shall make a fine master, envy of all your peers!"),
 		"No" = list(FALSE, "Bah! When will someone worthy arrive?"),
 	)
+
+	work_start_lines = list("Have I ever told you the story of a humble farmer's son who I made a king?", "Rarely do I talk to humans. You should consider it an honor.")
+	early_work_lines = list("%ABNO doesn't appreciate petting, as it deems it as demeaning.",
+	"%ABNO regales %PERSON with its past feats and accomplishments.",
+	"%ABNO's determination of who is worthy seems backwards to %PERSON.", "%PERSON wants to hear more about the pauper who would be king.")
+	late_work_lines = list("Are you ready to claim your inheritance?", "%ABNO claims he can make %PERSON the Director of L-Corp to %PERSON's disbelieiving ears.")
 
 	//Work/misc Vars
 	var/list/stats = list(
@@ -188,8 +194,8 @@
 	desc = "He's got a sword!"
 	if(friendly)
 		fear_level = ZAYIN_LEVEL
-		maxHealth = 300
-		health = 300 //He's pretty tough at max HP
+		maxHealth = 600
+		health = 600 //He's pretty tough at max HP
 		breach_index = MOB_ABNO_PASSIVE_INDEX
 		GoToFriend()
 		density = FALSE
@@ -289,10 +295,10 @@
 	icon_state = icon_aggro
 
 /mob/living/simple_animal/hostile/abnormality/puss_in_boots/proc/Finisher(mob/living/target) //This is super easy to avoid
-	target.apply_damage(50, PALE_DAMAGE, null, target.run_armor_check(null, RED_DAMAGE), spread_damage = TRUE) //50% of your health in red damage
+	target.deal_damage(50, PALE_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL), blocked = target.run_armor_check(null, RED_DAMAGE)) //50% of your health in red damage
 	to_chat(target, span_danger("[src] is trying to cut you in half!"))
 	if(!ishuman(target))
-		target.deal_damage(50, PALE_DAMAGE)
+		target.deal_damage(100, PALE_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL)) //bit more than usual DPS in pale damage
 		return
 	if(target.health > 0)
 		return

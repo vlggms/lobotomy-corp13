@@ -27,8 +27,8 @@
 	)
 	gift_type =  /datum/ego_gifts/loyalty
 	loot = list(/obj/item/clothing/suit/armor/ego_gear/aleph/praetorian) // Don't think it was dropping before, this should make it do so
-	health = 1000
-	maxHealth = 1000
+	health = 1400
+	maxHealth = 1400
 	damage_coeff = list(RED_DAMAGE = 0.3, WHITE_DAMAGE = 0.6, BLACK_DAMAGE = 0.8, PALE_DAMAGE = 1)
 	melee_damage_lower = 12
 	melee_damage_upper = 16
@@ -58,6 +58,12 @@
 			I will die the moment I leave the queendom.<br>\
 			There is no other option but to remain unquestionably loyal."),
 	)
+
+	work_start_lines = list("For bees, a disorderly hive is something that cannot be tolerated.")
+	early_work_lines = list("Bees normally have no need for soldiers, and yet...", "The highest priority for bees would be the safety of their hive.")
+	middle_work_lines = list("If %ABNO were to ever recieve an order from its ruler, something terrible will occur.", "Bees have no need to speak, all messages are carried by sight and smell alone.")
+	late_work_lines = list("The greatest desire for a soldier ought to never be needed. %ABNO fears that day.", "If %PERSON ever inadvertently brought %ABNO its orders...")
+	work_end_lines = list("%ABNO waits for the completion of the kingdom, for a kingdom will always have need of soldiers.")
 
 	var/fire_cooldown_time = 3 SECONDS	//She has 4 cannons, fires 4 times faster than the artillery bees
 	var/fire_cooldown
@@ -237,8 +243,8 @@
 	icon_living = "soldier_bee"
 	base_pixel_x = -8
 	pixel_x = -8
-	health = 150
-	maxHealth = 150
+	health = 200
+	maxHealth = 200
 	melee_damage_type = RED_DAMAGE
 	damage_coeff = list(RED_DAMAGE = 1, WHITE_DAMAGE = 1.5, BLACK_DAMAGE = 0.8, PALE_DAMAGE = 2)
 	melee_damage_lower = 5
@@ -269,8 +275,8 @@
 	base_pixel_x = -8
 	pixel_y = -8
 	base_pixel_y = -8
-	health = 200
-	maxHealth = 200
+	health = 400
+	maxHealth = 400
 	damage_coeff = list(RED_DAMAGE = 1, WHITE_DAMAGE = 1, BLACK_DAMAGE = 1, PALE_DAMAGE = 1) // Just so it's declared.
 	del_on_death = TRUE
 	death_sound = 'sound/abnormalities/bee/death.ogg'
@@ -468,7 +474,7 @@
 	for(var/mob/living/L in view(2, src))
 		if(faction_check(faction, L.faction, FALSE))
 			continue
-		L.deal_damage(boom_damage, list(RED_DAMAGE, BLACK_DAMAGE))
+		L.deal_split_damage(boom_damage, list(RED_DAMAGE, BLACK_DAMAGE), attack_type = (ATTACK_TYPE_SPECIAL))
 		if(L.health < 0)
 			L.gib()
 	new /obj/effect/temp_visual/explosion(get_turf(src))

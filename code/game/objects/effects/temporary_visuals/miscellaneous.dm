@@ -1107,3 +1107,82 @@
 /obj/effect/temp_visual/sparkle
 	icon_state = "sparkle"
 	duration = 5
+
+/obj/effect/temp_visual/dimshredder_in
+	icon = 'ModularTegustation/Teguicons/32x32.dmi'
+	icon_state = "ripper_in"
+	duration = 20
+	pixel_y = 10
+	pixel_x = 20
+
+/obj/effect/temp_visual/dimshredder_in/Initialize()
+	. = ..()
+	var/matrix/M = matrix()
+	if(prob(50))
+		pixel_x = -20
+		transform = M.Turn(rand(-30, -90))
+	else
+		transform = M.Turn(rand(30, 90))
+	animate(src, transform = transform, time = 2)
+
+/obj/effect/temp_visual/dimshredder_out
+	icon = 'ModularTegustation/Teguicons/32x32.dmi'
+	icon_state = "ripper_out"
+	duration = 20
+	layer = ABOVE_MOB_LAYER
+
+/obj/effect/temp_visual/dimshredder_out/Initialize()
+	. = ..()
+	var/matrix/M = matrix()
+	pixel_y = rand(10, 30)
+	transform = M.Turn(180)
+	transform = M.Turn(rand(-60, 60))
+	animate(src, transform = transform, time = 2)
+
+/obj/effect/temp_visual/dir_setting/longbloodsplatter
+	icon = 'icons/effects/blood.dmi'
+	duration = 5
+	randomdir = FALSE
+	layer = BELOW_MOB_LAYER
+	var/splatter_type = "splatter_white"
+
+/obj/effect/temp_visual/dir_setting/longbloodsplatter/Initialize(mapload, set_dir, offsetx, offsety)
+	if(ISDIAGONALDIR(set_dir))
+		icon_state = "[splatter_type][pick(1, 2, 6)]"
+	else
+		icon_state = "[splatter_type][pick(3, 4, 5)]"
+	. = ..()
+	var/target_pixel_x = 0
+	var/target_pixel_y = 0
+	if(offsetx)
+		pixel_x = offsetx
+	if(offsety)
+		pixel_y = offsety
+	switch(set_dir)
+		if(NORTH)
+			target_pixel_y = 32
+		if(SOUTH)
+			target_pixel_y = -32
+			layer = ABOVE_MOB_LAYER
+		if(EAST)
+			target_pixel_x = 32
+		if(WEST)
+			target_pixel_x = -32
+		if(NORTHEAST)
+			target_pixel_x = 22.627
+			target_pixel_y = 22.627
+		if(NORTHWEST)
+			target_pixel_x = -22.627
+			target_pixel_y = 22.627
+		if(SOUTHEAST)
+			target_pixel_x = 22.627
+			target_pixel_y = -22.627
+			layer = ABOVE_MOB_LAYER
+		if(SOUTHWEST)
+			target_pixel_x = -22.627
+			target_pixel_y = -22.627
+			layer = ABOVE_MOB_LAYER
+	animate(src, pixel_x = pixel_x + target_pixel_x, pixel_y = pixel_y + target_pixel_y, alpha = 0, time = duration)
+
+/obj/effect/temp_visual/dir_setting/longbloodsplatter/purple
+	color = "#783894"

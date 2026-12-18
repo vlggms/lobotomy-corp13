@@ -8,8 +8,8 @@
 	icon_living = "nosferatu"
 	var/icon_aggro = "nosferatu_breach"
 	portrait = "nosferatu"
-	maxHealth = 800
-	health = 800
+	maxHealth = 1000
+	health = 1000
 	move_to_delay = 6
 	rapid_melee = 1
 	threat_level = WAW_LEVEL
@@ -56,6 +56,14 @@
 			\"A toast then! To a night when one is allowed to pursue all kinds of desire, a never-ending blood-red night!\" <br>\
 			Blood.... <br>The blood brings me eternal happiness, forfeiting false hope, let's forget all pretenses of humanity..."),
 	)
+
+	work_start_lines = list("Welcome. I am more than willing to greet those of you who are thirsty.")
+	early_work_lines = list("%ABNO is not a real bloodfiend, so there is no fear of falling under its thrall from a bite.",
+	"It is forbidden to bring water into %ABNO's cell.", "%ABNO stares longingly at %PERSON's nape.")
+	middle_work_lines = list("%PERSON can't help but notice %ABNO's eyes are more akin to pools of blood than irises.",
+	"There is no escape from this thirst!", "%PERSON can't help but feel %ABNO is similar to them, in some way.")
+	late_work_lines = list("%ABNO appears lost for a moment, looking for something but can't describe what he wanted to find to %PERSON.")
+	work_end_lines = list("... And the thirst would never truly be quenched.")
 
 	// Work Stuff
 	var/last_drawn = null
@@ -396,7 +404,7 @@
 	var/obj/effect/temp_visual/smash_effect/bloodeffect =  new(T)
 	bloodeffect.color = "#b52e19"
 	playsound(T, 'sound/abnormalities/nosferatu/attack_special.ogg', 25, 0, 5)
-	for(var/mob/living/L in HurtInTurf(T, list(), banquet_damage, BLACK_DAMAGE, check_faction = TRUE, exact_faction_match = TRUE, hurt_mechs = TRUE, hurt_structure = TRUE, break_not_destroy = TRUE))
+	for(var/mob/living/L in HurtInTurf(T, list(), banquet_damage, BLACK_DAMAGE, check_faction = TRUE, exact_faction_match = TRUE, hurt_mechs = TRUE, hurt_structure = TRUE, break_not_destroy = TRUE, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL)))
 		all_turfs -= T
 		if(ishuman(L))
 			var/mob/living/carbon/human/H = L
@@ -405,7 +413,7 @@
 				AdjustThirst(H.blood_volume) // gain up to 2000 blood by draining a corpse
 				H.Drain()
 		else
-			L.deal_damage(banquet_damage * 0.5, BLACK_DAMAGE) // deal extra damage instead of bleed to nonhumans
+			L.deal_damage(banquet_damage * 0.5, BLACK_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL)) // deal extra damage instead of bleed to nonhumans
 
 /mob/living/simple_animal/hostile/abnormality/nosferatu/proc/MistForm()
 	if(!can_act)
@@ -440,8 +448,8 @@
 		return
 	mist_cooldown = world.time + mist_cooldown_time
 	MistForm()
-	AIStatus = AI_OFF
-	target = null
+	toggle_ai(AI_OFF)
+	LoseTarget(FALSE)
 	walk_to(src, 0)
 	TemporarySpeedChange(-2, 3 SECONDS)
 	//stolen from patrol select
@@ -462,7 +470,7 @@
 	StopFleeing()
 
 /mob/living/simple_animal/hostile/abnormality/nosferatu/proc/StopFleeing()
-	AIStatus = AI_ON
+	toggle_ai(AI_ON)
 	update_icon()
 
 // This snippet of code makes it so that attacks from its minions give it blood.
@@ -496,8 +504,8 @@
 	attack_verb_simple = "bite"
 	attack_sound = 'sound/abnormalities/nosferatu/bat_attack.ogg'
 	del_on_death = TRUE
-	health = 60
-	maxHealth = 60
+	health = 120
+	maxHealth = 120
 	damage_coeff = list(RED_DAMAGE = 1.2, WHITE_DAMAGE = 1.8, BLACK_DAMAGE = 0.6, PALE_DAMAGE = 2)
 	melee_damage_type = RED_DAMAGE
 	melee_damage_lower = 2

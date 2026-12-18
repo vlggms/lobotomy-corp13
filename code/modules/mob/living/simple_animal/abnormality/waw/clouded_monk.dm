@@ -8,13 +8,14 @@
 	var/icon_aggro = "pretamonk"
 	icon_dead = "pretamonk"
 	portrait = "clouded_monk"
-	maxHealth = 700
-	health = 700
+	maxHealth = 1200
+	health = 1200
 	rapid_melee = 2
 	ranged = TRUE
 	damage_coeff = list(BRUTE = 1.0, RED_DAMAGE = 1.2, WHITE_DAMAGE = 0.8, BLACK_DAMAGE = 0.8, PALE_DAMAGE = 1.5)
-	melee_damage_lower = 11
-	melee_damage_upper = 14
+	rapid_melee = 0.7
+	melee_damage_lower = 12
+	melee_damage_upper = 23
 	obj_damage = 22 //otherwise his charge just destroys everything
 	melee_damage_type = RED_DAMAGE
 	see_in_dark = 10
@@ -50,6 +51,12 @@
 		"I am no longer a monk" = list(TRUE, "A demon shall never reach Heaven."),
 	)
 
+	work_start_lines = list("%PERSON gazes at %ABNO, who sits peacefully in meditation.")
+	early_work_lines = list("%ABNO never stops practicing self-discipline, looking far into serenity and yearning to return to the way of righteousness he lost in his living years.")
+	middle_work_lines = list("%ABNO’s myriad anguish, which he once so tragically failed to control, fills the Containment Unit.")
+	late_work_lines = list("%ABNO is desperately holding the shattered pieces of a japamala in his hands.")
+	work_end_lines = list("What is this? That which I cannot gain through leaving, and that I leave by gaining.")
+
 	var/datum/looping_sound/cloudedmonk_ambience/soundloop
 	var/charging = FALSE
 	var/revving_charge = FALSE
@@ -57,8 +64,8 @@
 	var/monk_charge_cooldown = 0
 	var/monk_charge_cooldown_time = 6 SECONDS
 	var/deathcount
-	var/heal_amount = 60
-	var/charge_damage = 90
+	var/heal_amount = 120
+	var/charge_damage = 150
 	var/eaten = FALSE
 	var/damage_taken
 	var/slam_damage = 30
@@ -120,7 +127,7 @@
 
 /mob/living/simple_animal/hostile/abnormality/clouded_monk/PostWorkEffect(mob/living/carbon/human/user, work_type, pe, work_time, canceled)
 	if(work_type == ABNORMALITY_WORK_INSIGHT)
-		user.adjustSanityLoss(-30) // It's healing
+		user.adjustSanityLoss(-15) // It's healing
 		to_chat(user, span_nicegreen("[src] guides you through a session of meditation."))
 	return
 
@@ -244,7 +251,7 @@
 			to_chat(L, span_userdanger("[src] slams you!"))
 			var/turf/LT = get_turf(L)
 			new /obj/effect/temp_visual/kinetic_blast(LT)
-			L.apply_damage(slam_damage,RED_DAMAGE, null, L.run_armor_check(null, RED_DAMAGE), spread_damage = TRUE)
+			L.deal_damage(slam_damage, RED_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 			playsound(L, 'sound/creatures/lc13/lovetown/slam.ogg', 75, 1)
 
 /mob/living/simple_animal/hostile/abnormality/clouded_monk/proc/ResetCharge()
@@ -265,7 +272,7 @@
 				shake_camera(src, 2, 3)
 				if(ishuman(L))
 					var/mob/living/carbon/human/H = A
-					H.deal_damage(charge_damage, RED_DAMAGE)
+					H.deal_damage(charge_damage, RED_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 					if(H.health < 0)
 						H.gib()
 						adjustBruteLoss(-heal_amount)

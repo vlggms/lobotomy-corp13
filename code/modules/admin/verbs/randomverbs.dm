@@ -1351,3 +1351,22 @@ Traitors and the like can also be revived with the previous role mostly intact.
 					if(!source)
 						return
 			REMOVE_TRAIT(D,chosen_trait,source)
+
+// Selects and starts an ordeal
+/client/proc/InitOrdeal()
+	set category = "Admin.Fun"
+	set name = "Start Ordeal"
+	if(!check_rights(R_ADMIN) || !check_rights(R_FUN))
+		return
+
+	var/datum/ordeal/ordeal_type = input("Select an ordeal","Ordeals") as null|anything in subtypesof(/datum/ordeal)
+	if(!ispath(ordeal_type))
+		return
+	var/start_ordeal = alert(src, "Do you wish to start it?", "Start Ordeal", "Yes", "No")
+	if(start_ordeal == "No")
+		return
+
+	var/datum/ordeal/ordeal = new ordeal_type
+	ordeal.Run()
+	log_admin("[key_name(usr)] has initiated [ordeal_type.name].")
+	message_admins("[key_name(usr)] has initiated [ordeal_type.name].")

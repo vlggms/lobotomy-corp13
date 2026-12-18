@@ -104,6 +104,8 @@ SUBSYSTEM_DEF(lobotomy_events)
 		if(abno_ref.abno_path in JN_types)
 			if(!abno_ref.current)
 				abno_ref.RespawnAbno()
+			if(abno_ref.current in JN_breached) // prevents duplicates
+				continue
 			JN_breached += abno_ref.current
 
 /**
@@ -126,7 +128,7 @@ SUBSYSTEM_DEF(lobotomy_events)
 					prune_list += a
 			YY_breached -= prune_list
 			return TRUE
-		if(NIHIL) //We prune regarldess - Nihil is dead or despawned
+		if(NIHIL)
 			for(var/mob/living/simple_animal/hostile/abnormality/a in JN_breached)
 				if(QDELETED(a) || !istype(a))
 					prune_list += a
@@ -158,6 +160,7 @@ SUBSYSTEM_DEF(lobotomy_events)
 				A.density = FALSE // They ignore you and walk past you.
 				A.toggle_ai(AI_OFF) // This lobotomizes them and they'll only wake up once they get hit with SummonBird()
 				A.docile_confinement = TRUE // Stops them from attacking Apocalypse Bird when inside it
+				A?:omw_to_apoc = TRUE // Stops them from doing attacks while pathfinding to the portal or inside Apocalypse Bird
 				A.can_patrol = FALSE
 				A.ChangeResistances(list(BRUTE = 0, RED_DAMAGE = 0, WHITE_DAMAGE = 0, BLACK_DAMAGE = 0, PALE_DAMAGE = 0)) // You can kill the portal but not them.
 			AB_types = list() // So the event can't run again.
@@ -196,7 +199,7 @@ SUBSYSTEM_DEF(lobotomy_events)
 
 	for(var/type in type_list) //Spawn the abnormalities
 		SSabnormality_queue.queued_abnormality = type
-		SSabnormality_queue.SpawnAbno()
+		SSabnormality_queue.SpawnAbno(TRUE)
 		sleep(1 SECONDS)
 
 	if(event_type == NIHIL) //Only nihil needs to breach - this is for the next bit of code

@@ -1006,7 +1006,7 @@
 	return ..()
 
 
-#define MOB_HALFSPEEDDEFENSE /datum/movespeed_modifier/qliphothshred
+#define MOB_HALFSPEEDDEFENSE /datum/dc_change/qliphothshred
 /datum/status_effect/qliphothshred
 	id = "qliphoth intervention field +"
 	duration = 15 SECONDS
@@ -1017,12 +1017,12 @@
 /datum/status_effect/qliphothshred/on_apply()
 	. = ..()
 	var/mob/living/simple_animal/M = owner
-	M.AddModifier(/datum/dc_change/qliphothshred)
+	M.AddModifier(MOB_HALFSPEEDDEFENSE)
 
 /datum/status_effect/qliphothshred/on_remove()
 	if(isanimal(owner))
 		var/mob/living/simple_animal/M = owner
-		M.RemoveModifier(/datum/dc_change/qliphothshred)
+		M.RemoveModifier(MOB_HALFSPEEDDEFENSE)
 	return ..()
 
 #define MOB_QUARTERSPEED /datum/movespeed_modifier/bloodhold
@@ -1054,9 +1054,9 @@
 
 /datum/status_effect/display/rend//find a better file to put these in
 	id = "rend_red"
-	status_type = STATUS_EFFECT_UNIQUE
+	status_type = STATUS_EFFECT_REFRESH
 	display_name = "red"
-	duration = 60 //6 seconds
+	duration = 50 //5 seconds
 	alert_type = null
 	var/modifier_path = /datum/dc_change/rend/red
 
@@ -1159,7 +1159,7 @@
 	var/mult = 0.25
 	if(!ishuman(owner))
 		mult = 1//Non human mobs take 1 damage per stack
-	owner.apply_damage(max(1, stacks * mult), FIRE, null, owner.run_armor_check(null, FIRE))
+	owner.deal_damage(max(1, stacks * mult), FIRE, attack_type = (ATTACK_TYPE_STATUS))
 
 //Update burn appearance
 /datum/status_effect/stacking/lc_burn/proc/Update_Burn_Overlay(mob/living/owner)
@@ -1308,7 +1308,7 @@
 
 /datum/status_effect/stacking/pallid_noise/tick()
 	if(!ishuman(owner))
-		owner.apply_damage(stacks, WHITE_DAMAGE, null, owner.run_armor_check(null, WHITE_DAMAGE))
+		owner.deal_damage(stacks, WHITE_DAMAGE, attack_type = (ATTACK_TYPE_STATUS))
 		return
 	var/mob/living/carbon/human/status_holder = owner
 	status_holder.adjustSanityLoss(stacks * stacks)//sanity damage is the # of stacks squared
@@ -1414,8 +1414,8 @@
 	icon_state = "dark_flame"
 
 /datum/status_effect/stacking/lc_burn/dark_flame/DealDamage()
-	owner.apply_damage(stacks * 0.5, FIRE, null, owner.run_armor_check(null, BLACK_DAMAGE))
-	owner.apply_damage(stacks * 0.5, WHITE_DAMAGE, null, owner.run_armor_check(null, BLACK_DAMAGE))
+	owner.deal_damage(stacks, FIRE, attack_type = (ATTACK_TYPE_STATUS), blocked = owner.run_armor_check(null, BLACK_DAMAGE))
+	owner.deal_damage(stacks, WHITE_DAMAGE, attack_type = (ATTACK_TYPE_STATUS), blocked = owner.run_armor_check(null, BLACK_DAMAGE))
 
 //Update burn appearance
 /datum/status_effect/stacking/lc_burn/dark_flame/Update_Burn_Overlay(mob/living/owner)

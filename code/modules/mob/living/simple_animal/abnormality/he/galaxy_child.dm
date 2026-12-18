@@ -5,8 +5,8 @@
 	icon = 'ModularTegustation/Teguicons/32x32.dmi'
 	icon_state = "galaxy"
 	portrait = "galaxy_child"
-	maxHealth = 150
-	health = 150
+	maxHealth = 350
+	health = 350
 	threat_level = HE_LEVEL
 	start_qliphoth = 5
 	work_chances = list(
@@ -38,6 +38,10 @@
 			\"Goodbye. <br>I hope you never come back.\" <br>As the child bid the cold farewell, he was smiling."),
 		"Stay" = list(FALSE, "\"Will you stay here with me?\" <br>\"If you won't, I don't need you.\""),
 	)
+
+	work_start_lines = list("That night, when stars showered down from the sky, a child walked.", "%ABNO knows all there is to know about %PERSON.")
+	middle_work_lines = list("The longing becomes a tear, and cascades down like a shooting star.", "The remnants of longing blossom on the sorrowing heart.")
+	work_end_lines = list("%ABNO makes %PERSON pinky swear and promise to come back again tomorrow.", "%ABNO starts sobbing, he can’t handle the fact that %PERSON needs to leave now.", "%PERSON can’t take another step after seeing how tearful %ABNO’s face is.")
 
 	/// List of people who are our friends
 	var/list/galaxy_friends = list()
@@ -132,7 +136,7 @@
 
 /mob/living/simple_animal/hostile/abnormality/galaxy_child/proc/break_gifts()
 	for(var/mob/living/carbon/human/friend as anything in galaxy_friends)
-		friend.deal_damage(damage_amount, BLACK_DAMAGE)
+		friend.deal_damage(damage_amount, BLACK_DAMAGE, attack_type = (ATTACK_TYPE_STATUS))
 		friend.remove_status_effect(STATUS_EFFECT_FRIENDSHIP)
 		UnregisterSignal(friend, COMSIG_LIVING_DEATH)
 		UnregisterSignal(friend, COMSIG_PARENT_QDELETING)

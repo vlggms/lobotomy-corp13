@@ -25,6 +25,8 @@
 	ranged = TRUE
 	/* Works */
 	start_qliphoth = 2
+	good_hater = TRUE
+	success_boxes = 99 // Under normal circumstances, impossible
 	can_breach = TRUE
 	work_chances = list(
 		ABNORMALITY_WORK_INSTINCT = list(80, 70, 60, 55, 50),
@@ -56,8 +58,12 @@
 			You're not ready to build the future."),
 	)
 
+	work_start_lines = list("%PERSON is (CENSORED) to (CENSORED).")
+	early_work_lines = list("%PERSON is feeling (CENSORED) from (CENSORED).")
+	late_work_lines = list("(CENSORED) is doing (CENSORED) and... Goodness, that's disgusting.")
+
 	var/can_act = TRUE
-	var/ability_damage = 50
+	var/ability_damage = 60
 	var/ability_cooldown
 	var/ability_cooldown_time = 10 SECONDS
 
@@ -200,12 +206,11 @@
 	Beam(T, "censored", time = 10)
 	playsound(src, 'sound/weapons/ego/censored3.ogg', 75, FALSE, 5)
 	for(var/turf/TT in turf_list)
-		for(var/mob/living/L in HurtInTurf(TT, list(), ability_damage, BLACK_DAMAGE, null, TRUE, FALSE, TRUE, hurt_structure = TRUE))
+		for(var/mob/living/L in HurtInTurf(TT, list(), ability_damage, BLACK_DAMAGE, null, TRUE, FALSE, TRUE, hurt_structure = TRUE, attack_type = (ATTACK_TYPE_RANGED | ATTACK_TYPE_SPECIAL)))
 			new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(L), pick(GLOB.alldirs))
 			L.apply_status_effect(STATUS_EFFECT_OVERWHELMING_FEAR)
 	can_act = TRUE
 
-/* Work */
 /mob/living/simple_animal/hostile/abnormality/censored/AttemptWork(mob/living/carbon/human/user, work_type)
 	if(work_type == "Sacrifice")
 		to_chat(user, span_warning("You hesitate for a moment..."))
@@ -236,7 +241,7 @@
 			user.AdjustStun(-999) //run for your life
 		datum_reference.working = FALSE
 		return null
-	return TRUE
+	return ..()
 
 /mob/living/simple_animal/hostile/abnormality/censored/PostWorkEffect(mob/living/carbon/human/user, work_type, pe, work_time)
 	if(user.sanity_lost)
@@ -271,9 +276,9 @@
 	damage_coeff = list(RED_DAMAGE = 0.8, WHITE_DAMAGE = 1.2, BLACK_DAMAGE = 0.5, PALE_DAMAGE = 1)
 	melee_damage_type = BLACK_DAMAGE
 	melee_damage_lower = 13
-	melee_damage_upper = 18
+	melee_damage_upper = 16
 	speed = 2
-	move_to_delay = 2
+	move_to_delay = 4
 	robust_searching = TRUE
 	stat_attack = HARD_CRIT
 	del_on_death = TRUE

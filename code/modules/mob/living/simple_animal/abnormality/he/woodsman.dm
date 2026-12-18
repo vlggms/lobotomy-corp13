@@ -6,8 +6,8 @@
 	icon_living = "woodsman_breach"
 	portrait = "woodsman"
 	layer = BELOW_OBJ_LAYER
-	maxHealth = 300
-	health = 300
+	maxHealth = 430
+	health = 430
 	ranged = TRUE
 	attack_verb_continuous = "chops"
 	attack_verb_simple = "chop"
@@ -56,6 +56,10 @@
 		"A heart of lead" = list(TRUE, "Who do you possibly expect to understand with that ice-cold heart of yours?"),
 		"A warm heart" = list(FALSE, "You’re a machine, aren’t you? A heart is unnecessary for a machine."),
 	)
+
+	work_start_lines = list("There is no need for %PERSON to be afraid of %ABNO as long as they are a cold person.")
+	early_work_lines = list("%ABNO collects hearts. It thought that if its heart started beating, it would be able to love.")
+	late_work_lines = list("Things that may have once been hearts are now shoved into %ABNO indiscriminately.")
 
 	// Flurry Vars
 	var/flurry_cooldown = 0
@@ -400,7 +404,7 @@
 	src.visible_message(span_warning("[src] plunges their hand into [body]'s chest and rips out their heart!"), \
 		span_notice("You plung your hand into the body of [body] and take their heart, placing it into your cold chest. It's not enough."), \
 		span_hear("You hear a metal clange and squishing."))
-	src.adjustBruteLoss(-666) // Actually just the conversion of health he heals scaled to equivalent health that Helper has.
+	src.adjustBruteLoss(-200)
 	for(var/obj/item/organ/O in body.getorganszone(BODY_ZONE_CHEST, TRUE))
 		if(istype(O,/obj/item/organ/heart))
 			O.Remove(body)
@@ -525,7 +529,7 @@
 		var/list/been_hit = list()
 		for(var/turf/T in area_of_effect)
 			new /obj/effect/temp_visual/smash_effect(T)
-			been_hit = HurtInTurf(T, been_hit, i > 6 ? flurry_big : flurry_small, RED_DAMAGE, check_faction = TRUE, hurt_mechs = TRUE)
+			been_hit = HurtInTurf(T, been_hit, i > 6 ? flurry_big : flurry_small, RED_DAMAGE, check_faction = TRUE, hurt_mechs = TRUE, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 		if (i > 6)
 			playsound(get_turf(src), 'sound/abnormalities/woodsman/woodsman_strong.ogg', 100, 0, 8) // BAM
 		else

@@ -9,8 +9,8 @@
 	base_pixel_x = -32
 	pixel_y = -32
 	base_pixel_y = -32
-	maxHealth = 100
-	health = 100
+	maxHealth = 230
+	health = 230
 	blood_volume = 0
 	start_qliphoth = 4
 	threat_level = TETH_LEVEL
@@ -48,6 +48,11 @@
 			Unbridled anger and sorrow at the unfairness of it all fills you as you leave the cell."),
 		"Forget" = list(FALSE, "But you can't forget. Not until you've atoned."),
 	)
+
+	work_start_lines = list("%PERSON feels the ominous pressure of the Containment Unit.")
+	early_work_lines = list("%PERSON can sense the twinge of sadness and rage that looms over the entire Containment Unit.")
+	middle_work_lines = list("%PERSON can smell a fishy stench coming from somewhere.")
+	work_end_lines = list("%PERSON mistakenly thought there were sounds of people wailing from afar.")
 
 	var/reset_time = 4 MINUTES //Qliphoth resets after this time. To prevent bugs
 
@@ -102,4 +107,4 @@
 
 /datum/weather/mhz/weather_act(mob/living/carbon/human/L)
 	if(ishuman(L))
-		L.deal_damage(2, WHITE_DAMAGE)
+		L.deal_damage(2, WHITE_DAMAGE, attack_type = (ATTACK_TYPE_ENVIRONMENT))

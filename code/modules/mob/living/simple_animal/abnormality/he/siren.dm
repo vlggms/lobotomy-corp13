@@ -7,8 +7,8 @@
 	base_pixel_x = -16
 	icon_state = "siren"
 	portrait = "siren"
-	maxHealth = 200
-	health = 200
+	maxHealth = 400
+	health = 400
 	speak_emote = list("plays")
 	threat_level = HE_LEVEL
 	start_qliphoth = 5
@@ -42,6 +42,12 @@
 			\"NO! HOW CAN I REMEMBER HER NOW?\" Your grandfather wails, coming at you with fury in his eyes before stopping. <br>\
 			\"...Who were you again?\""),
 	)
+
+	work_start_lines = list("%ABNO sings the song of the past.")
+	middle_work_lines = list("Why isn't it the same song?", "%PERSON has heard the song that %ABNO sings before, but can't seem to place it...",
+	"When the song ends, %PERSON will forget they ever heard it.")
+	late_work_lines = list("The more you try to recollect a memory, the more warped and distorted it becomes.",
+	"Music can dredge memories from the past, it only stands to reason it can submerge them too.")
 
 //meltdown effects
 	var/meltdown_cooldown_time = 144 SECONDS

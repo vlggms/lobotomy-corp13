@@ -7,8 +7,8 @@
 	icon_dead = "scaredy_dead"
 	portrait = "scaredy_cat"
 	del_on_death = FALSE
-	maxHealth = 150 //Lower health because he can revive indefinitely
-	health = 150
+	maxHealth = 250 //Lower health because he can revive indefinitely
+	health = 250
 	rapid_melee = 1
 	move_to_delay = 1.7
 	damage_coeff = list(RED_DAMAGE = 4, WHITE_DAMAGE = 4, BLACK_DAMAGE = 4, PALE_DAMAGE = 4)
@@ -57,6 +57,10 @@
 		"A vial of \"liquid courage\"" = list(TRUE, "What are you even going to do when you lack the bravery to face anything head-on?"),
 		"Courage" = list(FALSE, "Drink this potion, it’ll give you courage. <br>You’ll be braver than anyone."),
 	)
+
+	work_start_lines = list("%ABNO cowers at %PERSON's approach.", "%ABNO is seeking the friends it walked the yellow brick road together with.")
+	middle_work_lines = list("The vial of \"liquid courage\" worked. Nothing ever scared %ABNO, until it realized it was all alone.")
+	work_end_lines = list("%ABNO fears everything it believes is stronger than it, never realising that it is stronger than anyone else.")
 
 	/// The list of abnormality scaredy cat will automatically join when they breach, add any "Oz" abno to this list if possible
 	var/list/prefered_abno_list = list(
@@ -201,7 +205,7 @@
 /mob/living/simple_animal/hostile/abnormality/scaredy_cat/proc/Courage(courage)
 	if(courage)
 		melee_damage_lower = 3
-		melee_damage_upper = 4
+		melee_damage_upper = 5
 		ChangeResistances(list(RED_DAMAGE = 0.5, WHITE_DAMAGE = 2, BLACK_DAMAGE = 1.5, PALE_DAMAGE = 0.5))
 		icon = 'ModularTegustation/Teguicons/48x48.dmi'
 		icon_living = "cat_courage"

@@ -6,8 +6,8 @@
 	icon_living = "eris"
 	core_icon = "eris_egg"
 	portrait = "eris"
-	maxHealth = 300
-	health = 300
+	maxHealth = 600
+	health = 600
 	ranged = TRUE
 	attack_verb_continuous = "claws"
 	attack_verb_simple = "claw"
@@ -57,6 +57,12 @@
 		"Accept her proposal" = list(FALSE, "How bad can it be? <br>I follow Eris as she leads me into a room. <br>\
 			Hours later, Eris dines with another stranger. <br>My head is resting on that very same plate."),
 	)
+
+	work_start_lines = list("") // Doesn't currently spawn, will do these later.
+	early_work_lines = list("")
+	middle_work_lines = list("")
+	late_work_lines = list("")
+	work_end_lines = list("")
 
 	var/girlboss_level = 0
 
@@ -145,7 +151,7 @@
 
 	//Lose sanity
 	for(var/mob/living/carbon/human/H in view(10, get_turf(src)))
-		H.deal_damage(girlboss_level*10, WHITE_DAMAGE)
+		H.deal_damage(girlboss_level*10, WHITE_DAMAGE, src, attack_type = (ATTACK_TYPE_SPECIAL))
 
 	SLEEP_CHECK_DEATH(10)
 	manual_emote("wipes her mouth with a hankerchief")
@@ -188,26 +194,18 @@
 	for(var/mob/living/H in view(10, get_turf(src)))
 		if(H.stat >= SOFT_CRIT)
 			continue
-		//Shamelessly fucking stolen from risk of rain's teddy bear.
+		//Shamelessly fucking stolen from risk of rain's teddy bear. Maxes out at 2.
 		var/healamount = 2 * (TOUGHER_TIMES(girlboss_level))
 		H.adjustBruteLoss(-healamount)	//Healing for those around.
 		new /obj/effect/temp_visual/heal(get_turf(H), "#FF4444")
 
 //Okay but here's the defensive options
-/mob/living/simple_animal/hostile/abnormality/eris/bullet_act(obj/projectile/Proj)
-	..()
-	if(!ishuman(Proj.firer))
+/mob/living/simple_animal/hostile/abnormality/eris/PostDamageReaction(damage_amount, damage_type, source, attack_type)
+	. = ..()
+	if(. <= 0 || !isliving(source) || (attack_type & (ATTACK_TYPE_COUNTER | ATTACK_TYPE_ENVIRONMENT | ATTACK_TYPE_STATUS)))
 		return
-	var/mob/living/carbon/human/H = Proj.firer
-	H.deal_damage(3*(TOUGHER_TIMES(girlboss_level)), WHITE_DAMAGE)
-
-
-/mob/living/simple_animal/hostile/abnormality/eris/attacked_by(obj/item/I, mob/living/user)
-	..()
-	if(!user)
-		return
-	user.deal_damage(3*(TOUGHER_TIMES(girlboss_level)), WHITE_DAMAGE)
-
+	var/mob/living/okay_but_heres_the_victim = source
+	okay_but_heres_the_victim.deal_damage(3*(TOUGHER_TIMES(girlboss_level)), WHITE_DAMAGE, source = src, attack_type = (ATTACK_TYPE_COUNTER))
 
 //Okay, but here's the work effects
 

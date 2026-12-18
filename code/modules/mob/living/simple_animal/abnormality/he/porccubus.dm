@@ -5,8 +5,8 @@
 	icon = 'ModularTegustation/Teguicons/48x64.dmi'
 	icon_state = "porrcubus_inert"
 	portrait = "porccubus"
-	maxHealth = 300
-	health = 300
+	maxHealth = 830
+	health = 830
 	pixel_x = -10
 	base_pixel_x = -10
 	threat_level = HE_LEVEL
@@ -21,7 +21,7 @@
 	ranged = TRUE
 	ranged_cooldown_time = 15 SECONDS //will dash at people if they get out of range but not too often
 	melee_damage_lower = 3
-	melee_damage_upper = 4
+	melee_damage_upper = 8
 	rapid_melee = 3 //you can withdraw out of its range very easily so it needs to be a little harder to melee it
 	melee_reach = 2
 	work_damage_upper = 5
@@ -56,6 +56,11 @@
 		"Touch the thorns" = list(FALSE, "The thorns prick your hands and you feel an indescribable rush of pleasure. <br>\
 			Poppy flowers like this one have ruined many lives and now it's ruined yours, but for now - you're happy."),
 	)
+
+	work_start_lines = list("When the game of trust with %ABNO reaches its maximum, it will gently pet your head with the thorns on its tail.",
+	"They say the pleasure it provides exceeds the amount a human can bear, but there is no one who can explain how it truly feels.")
+	middle_work_lines = list("%ABNO has a shackle-like necklace around its neck. Nobody knows who tied it up.")
+	work_end_lines = list("Some employees who were addicted to %ABNO’s pleasure tried to pull out its thorns, but failed.")
 
 	//the agent that started work on porccubus
 	var/agent_ckey

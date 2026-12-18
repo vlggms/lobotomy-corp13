@@ -21,8 +21,8 @@
 	melee_damage_upper = 10
 	melee_damage_type = RED_DAMAGE
 	is_flying_animal = TRUE
-	maxHealth = 800
-	health = 800
+	maxHealth = 1200
+	health = 1200
 	damage_coeff = list(RED_DAMAGE = 0.5, WHITE_DAMAGE = 0.5, BLACK_DAMAGE = 0.5, PALE_DAMAGE = 0.5)
 	stat_attack = HARD_CRIT
 	death_sound = 'sound/abnormalities/dreamingcurrent/dead.ogg'
@@ -79,6 +79,12 @@
 			I know that you will miss the surface, forever out of your reach once this fluorescent lamp dies. <br>\
 			So do return once you're ready.\""),
 	)
+
+	work_start_lines = list("%ABNO is forever chasing after the light at the end of the path.",
+	"The sign in the cell advises %PERSON not to panic and continue working if the cell should flood with water.")
+	middle_work_lines = list("Though %ABNO swims forever towards that light, it cannot recall why it began in the first place.", "%PERSON remembers a time they had a dream.")
+	late_work_lines = list("When obsession blinds you to all other paths, the only direction you can go is forward, even if it kills you.",
+	"To swim across the vast ocean that I've seen only through pictures. That was my dream. My only dream.")
 
 	var/stunned = FALSE
 	//Stuff relating to the dive attack
@@ -198,7 +204,7 @@
 						playsound(L, "sound/abnormalities/dreamingcurrent/bite.ogg", 50, TRUE)
 						visible_message(span_boldwarning("[src] mauls through [L]!"))
 						to_chat(L, span_userdanger("[src] mauls you!"))
-						HurtInTurf(T, list(), dive_damage, RED_DAMAGE)
+						HurtInTurf(T, list(), dive_damage, RED_DAMAGE, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 						if(L.health < 0 || L.stat == DEAD)
 							L.gib()
 		SLEEP_CHECK_DEATH(0.5 SECONDS)
@@ -219,6 +225,7 @@
 
 /mob/living/simple_animal/hostile/abnormality/siltcurrent/Worktick(mob/living/carbon/human/user)
 	user.adjustOxyLoss(1.5, updating_health=TRUE, forced=TRUE)//haha drown.
+	..()
 
 /mob/living/simple_animal/hostile/abnormality/siltcurrent/FailureEffect(mob/living/carbon/human/user, work_type, pe)
 	datum_reference.qliphoth_change(-1)

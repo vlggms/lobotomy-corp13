@@ -8,8 +8,8 @@
 	icon_dead = "faelantern_egg"
 	core_icon = "faelantern_egg"
 	portrait = "faelantern"
-	maxHealth = 300
-	health = 300
+	maxHealth = 400
+	health = 400
 	blood_volume = 0
 	base_pixel_x = -16
 	pixel_x = -16
@@ -58,11 +58,16 @@
 			As you gather yourself to continue on the journey, you realize that several branches had grown in the premises, trapping you in."),
 	)
 
+	work_start_lines = list("Saying no words, a fairy waves at %PERSON, inviting them to come over and take a break.")
+	middle_work_lines = list("%PERSON finds themselves momentarily entranced by the teal glow.", "When walking through the woods, watch your step.")
+	late_work_lines = list("At the Duke's Oak they were to meet...", "The dream began in midsummer, but it curdled into a nightmare come midwinter.")
+	work_end_lines = list("There's no such thing as a free gift.")
+
 	var/can_act = FALSE
-	var/break_threshold = 450
+	var/break_threshold = 150
 	var/broken = FALSE
 	var/fairy_enabled
-	var/fairy_health = 1200
+	var/fairy_health = 400
 	var/lure_cooldown
 	var/lure_cooldown_time = 30 SECONDS
 	var/lure_damage = 5
@@ -192,7 +197,7 @@
 	lure_cooldown = world.time + lure_cooldown_time
 	playsound(src, 'sound/abnormalities/faelantern/faelantern_giggle.ogg', 100, 0)
 	for(var/mob/living/carbon/human/victim in view(8, src))
-		victim.apply_damage(lure_damage, WHITE_DAMAGE)
+		victim.deal_damage(lure_damage, WHITE_DAMAGE, src, attack_type = (ATTACK_TYPE_SPECIAL))
 		if(victim in lured_list || victim.stat >= SOFT_CRIT)
 			continue
 		if(get_attribute_level(victim, TEMPERANCE_ATTRIBUTE) >= 40)
@@ -262,7 +267,7 @@
 			if(WEST)
 				R.pixel_x -= 16
 		for(var/mob/living/L in T)
-			L.deal_damage(root_damage, RED_DAMAGE)
+			L.deal_damage(root_damage, RED_DAMAGE, attack_type = (ATTACK_TYPE_SPECIAL))
 	qdel(src)
 
 //AI controller, FIXME: reduce duplicate code

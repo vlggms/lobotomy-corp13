@@ -7,8 +7,8 @@
 	icon_state = "fragment"
 	icon_living = "fragment"
 	portrait = "fragment"
-	maxHealth = 200
-	health = 200
+	maxHealth = 230
+	health = 230
 	damage_coeff = list(BRUTE = 1, RED_DAMAGE = 1, WHITE_DAMAGE = 1.5, BLACK_DAMAGE = 1, PALE_DAMAGE = 2)
 	ranged = TRUE
 	melee_damage_lower = 2
@@ -48,6 +48,11 @@
 			The universe lingers in your ears. You see the song. Glamorously, it approaches you."),
 		"Plug your ears" = list(FALSE, "You are not prepared yet. The song stopped when you plugged the ears."),
 	)
+
+	work_start_lines = list("The moment we enter %ABNO’s universe, then we will finally understand the secrets of the universe.",
+	"%ABNO and other employees who went crazy look like they are calling for something with their song.")
+	middle_work_lines = list("%ABNO once told us, \"There are no coincidences in the universe.\"", "Employees shudder in fear when %ABNO tries to laugh.")
+	work_end_lines = list("Whatever their original purpose is, those tentacles inflict severe damage to human brain.", "%ABNO’s tentacles blur the line between human and alien dimension.")
 
 	var/song_cooldown
 	var/song_cooldown_time = 10 SECONDS
@@ -142,7 +147,7 @@
 				continue
 			if(L.stat == DEAD)
 				continue
-			L.deal_damage(song_damage, WHITE_DAMAGE)
+			L.deal_damage(song_damage, WHITE_DAMAGE, src, attack_type = (ATTACK_TYPE_SPECIAL))
 		SLEEP_CHECK_DEATH(3)
 
 	animate(src, pixel_y = 0, time = 0)

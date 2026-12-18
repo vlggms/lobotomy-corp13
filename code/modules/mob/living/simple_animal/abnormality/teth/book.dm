@@ -4,8 +4,8 @@
 	icon = 'ModularTegustation/Teguicons/32x32.dmi'
 	icon_state = "book_0"
 	portrait = "book"
-	maxHealth = 120
-	health = 120
+	maxHealth = 230
+	health = 230
 	blood_volume = 0
 	start_qliphoth = 2
 	threat_level = TETH_LEVEL
@@ -34,6 +34,11 @@
 		"Write your own wish" = list(TRUE, "You take out the pen from your pocket and write down your wish. It'll never come true but that's why it will always remain a wish."),
 		"Tear out the wishes" = list(FALSE, "You tear out their wishes one by one. The book's page count remains the same. Did your wish come true?"),
 	)
+
+	work_start_lines = list("Rumour has it that if %ABNO is finally filled, it will grant one wish.")
+	middle_work_lines = list("The wishes of those who have also written in this book fill every page.",
+	"No matter how many times %ABNO is written in, there is always one more page to be filled...")
+	work_end_lines = list("Did your wish come true?")
 
 	var/wordcount = 0
 	var/list/oddities = list() //List gets populated with friendly animals

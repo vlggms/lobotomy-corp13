@@ -10,8 +10,8 @@
 	pixel_x = -8
 	base_pixel_x = -8
 
-	maxHealth = 800
-	health = 800
+	maxHealth = 1000
+	health = 1000
 	damage_coeff = list(BRUTE = 1, RED_DAMAGE = 1.2, WHITE_DAMAGE = 0, BLACK_DAMAGE = 0.7, PALE_DAMAGE = 1.5)
 
 	threat_level = WAW_LEVEL
@@ -42,6 +42,13 @@
 		"Winter will come" = list(TRUE, "Winter is coming. <br>\
 			Gradually, my exipation was drawing to an end hectically."),
 	)
+
+	work_start_lines = list("The one who was born naked, shall return to the earth naked.", "%ABNO remembers the scorches inside.")
+	early_work_lines = list("Perchance we tried to make a human without a heart.", "Unwithering flowers violently blossom.")
+	middle_work_lines = list("%PERSON wants to hibernate cozily in a bed of flowers.", "%PERSON is deeply impressed by the lavender that suffuses the Containment Unit.")
+	late_work_lines = list("Once bloomed and withered, %ABNO realized the meaning of resurrection; wherever it may head, its traces will remain, and all lives will gather with %ABNO.",
+	"A refreshing scent gushes out of %PERSON instead of metallic blood as they fall asleep, covered in flowers.")
+	work_end_lines = list("A flower blooms in everyone’s heart.")
 
 	/// Currently displayed petals. When value is at 3 - reset to 0 and perform attack
 	var/petals_current = 0
@@ -93,7 +100,7 @@
 					continue
 				if(L.stat == DEAD)
 					continue
-				L.deal_damage(pulse_damage, WHITE_DAMAGE)
+				L.deal_damage(pulse_damage, WHITE_DAMAGE, src, attack_type = (ATTACK_TYPE_SPECIAL))
 				new /obj/effect/temp_visual/alriune_attack(get_turf(L))
 				if(ishuman(L))
 					var/mob/living/carbon/human/H = L

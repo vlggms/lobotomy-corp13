@@ -6,8 +6,8 @@
 	portrait = "red_queen"
 	pixel_x = -8
 	base_pixel_x = -8
-	maxHealth = 150
-	health = 150
+	maxHealth = 230
+	health = 230
 	threat_level = TETH_LEVEL
 	work_chances = list(
 		ABNORMALITY_WORK_INSTINCT = 45,
@@ -36,6 +36,10 @@
 		ABNORMALITY_WORK_REPRESSION = list(FALSE, "You narrowly dodge the card-guillotine coming for your neck, that was close, let's try something else."),
 	)
 	var/liked
+
+	work_start_lines = list("%PERSON steels themselves before %ABNO - its whims remain as inscrutable as ever.")
+	middle_work_lines = list("It's everyone else's fault for not understanding me.", "Can you do division? Divide a load by a knife - what's the answer to that?")
+	late_work_lines = list("%PERSON tries to make a guess at %ABNO's wants and narrowly dodges a guillotine aimed at their neck.")
 
 /mob/living/simple_animal/hostile/abnormality/red_queen/Initialize(mapload)
 	. = ..()

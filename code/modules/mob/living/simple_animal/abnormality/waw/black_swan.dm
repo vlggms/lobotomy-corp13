@@ -12,8 +12,8 @@
 	var/icon_aggro = "blackswan_closed"
 	portrait = "black_swan"
 	del_on_death = FALSE
-	maxHealth = 1000
-	health = 1000
+	maxHealth = 1500
+	health = 1500
 	ranged_cooldown_time = 10 SECONDS
 
 	move_to_delay = 4
@@ -69,6 +69,9 @@
 		"Observed the white swans" = list(FALSE, "The white swans were Elijah's favourite. <br>\
 			They spread their wings and took flight to the sky, high above the fog, leaving the black swan behind. Elijah clutched her brooch tighter, she only had to work a little harder..."),
 	)
+
+	work_start_lines = list("%ABNO's brothers just blink; it's as if that's the only thing they can do inside the Containment Unit.")
+	middle_work_lines = list("When her brothers show any sign of pain, %ABNO will approach them, dragging her exhausted body.")
 
 	//family breach conditions
 	var/insane_humans = 0
@@ -268,7 +271,7 @@
 				continue
 			if(L.stat == DEAD)
 				continue
-			L.deal_damage(25, WHITE_DAMAGE)
+			L.deal_damage(45, WHITE_DAMAGE, src, attack_type = (ATTACK_TYPE_SPECIAL))
 		playsound(get_turf(src), 'sound/abnormalities/blackswan/sis_roar.ogg', 30, 0, 4)
 	cut_overlay(visual_overlay)
 	can_act = TRUE

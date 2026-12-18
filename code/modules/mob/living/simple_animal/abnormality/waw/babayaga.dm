@@ -15,8 +15,8 @@
 	melee_damage_upper = 50
 	melee_damage_type = RED_DAMAGE
 	stat_attack = HARD_CRIT
-	health = 1200
-	maxHealth = 1200
+	health = 1300
+	maxHealth = 1300
 	damage_coeff = list(BRUTE = 1, RED_DAMAGE = 1.3, WHITE_DAMAGE = 0.6, BLACK_DAMAGE = 1, PALE_DAMAGE = 1)
 	threat_level = WAW_LEVEL
 	can_breach = TRUE
@@ -47,6 +47,10 @@
 		"Keep wandering the blizzard" = list(FALSE, "You keep wandering the blizzard, the cold continuing to sap your strength. <br>\
 			Eventually you collapse in the snow, your whole body frozen. <br>Ahh... <br>There's no more pain..."),
 	)
+
+	work_start_lines = list("The palace of ice is so cold, %PERSON can't bear to stand at the door for long.")
+	early_work_lines = list("%PERSON hesitates to knock on %ABNO's door, lest the terrifying witch inside answer.", "Stay frozen... and there will be no pain.")
+	middle_work_lines = list("%PERSON rubs their own arms for warmth, but the cold refuses to let up.")
 
 	var/jump_cooldown = 0
 	var/jump_cooldown_time = 35 SECONDS
@@ -162,9 +166,9 @@
 			continue
 		var/dist = get_dist(src, L)
 		if(ishuman(L)) //Different damage formulae for humans vs mobs
-			L.deal_damage(clamp((5 * (2 ** (8 - dist))), 5, 100), RED_DAMAGE)
+			L.deal_damage(clamp((5 * (2 ** (8 - dist))), 5, 100), RED_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 		else
-			L.deal_damage(200 - ((dist > 2 ? dist : 0 )* 25), RED_DAMAGE) //0-600 damage scaling on distance, we don't want it oneshotting mobs
+			L.deal_damage(200 - ((dist > 2 ? dist : 0 )* 25), RED_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL)) //0-600 damage scaling on distance, we don't want it oneshotting mobs
 		if(L.health < 0)
 			L.gib()
 	SLEEP_CHECK_DEATH(5)
@@ -190,8 +194,8 @@
 	icon_state = "yagaslave"
 	icon_living = "yagaslave"
 	faction = list("hostile", "babayaga")
-	health = 100
-	maxHealth = 100
+	health = 230
+	maxHealth = 230
 	melee_damage_type = RED_DAMAGE
 	damage_coeff = list(BRUTE = 1, RED_DAMAGE = 1.3, WHITE_DAMAGE = 0.6, BLACK_DAMAGE = 1, PALE_DAMAGE = 2)
 	melee_damage_lower = 5

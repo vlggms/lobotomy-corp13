@@ -5,8 +5,8 @@
 	icon_state = "lantern"
 	icon_living = "lantern"
 	portrait = "meat_lantern"
-	maxHealth = 250
-	health = 250
+	maxHealth = 330
+	health = 330
 	base_pixel_x = -16
 	pixel_x = -16
 	threat_level = TETH_LEVEL
@@ -46,11 +46,15 @@
 		"Call for security" = list(FALSE, "Something so beautiful had no right to exist in the City. You called for security and left in a hurry back to your grey workplace."),
 	)
 
+	work_start_lines = list("%ABNO watches %PERSON with its mysteriously luminous organ protruding out of the ground.")
+	early_work_lines = list("Not a single employee has seen %ABNO’s full form.")
+	late_work_lines = list("If %ABNO completely gets out of its Containment Unit, our corporation may collapse.")
+
 	var/can_act = TRUE
 	var/detect_range = 1
 	var/chop_cooldown
 	var/chop_cooldown_time = 4 SECONDS
-	var/chop_damage = 80
+	var/chop_damage = 500
 
 /mob/living/simple_animal/hostile/abnormality/meat_lantern/PostSpawn()
 	. = ..()
@@ -104,7 +108,7 @@
 	for(var/mob/living/L in oview(1, src))
 		if(faction_check_mob(L))
 			continue
-		L.deal_damage(chop_damage, RED_DAMAGE)
+		L.deal_damage(chop_damage, RED_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 		if(L.health < 0)
 			L.gib(FALSE,TRUE,TRUE)
 	SLEEP_CHECK_DEATH(2.5)

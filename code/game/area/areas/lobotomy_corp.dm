@@ -84,13 +84,12 @@
 		if(TR)
 			search_through -= TR
 		fire = FALSE
-		if((GLOB.emergency_level >= TRUMPET_1))
-			for(var/mob/living/simple_animal/hostile/A in search_through)
-				if(QDELETED(A) || (A.stat == DEAD))
-					continue
-				if(A && A.trigger_lights)
-					fire = TRUE
-					break
+		for(var/mob/living/simple_animal/hostile/A in search_through)
+			if(QDELETED(A) || (A.stat == DEAD))
+				continue
+			if(A && A.trigger_lights)
+				fire = TRUE
+				break
 	for(var/obj/machinery/light/L in src)
 		L.on = !big_bird
 		L.update()
@@ -206,13 +205,12 @@
 		if(TR)
 			search_through -= TR
 		fire = FALSE
-		if((GLOB.emergency_level >= TRUMPET_1))
-			for(var/mob/living/simple_animal/hostile/A in search_through)
-				if(QDELETED(A) || (A.stat == DEAD))
-					continue
-				if(A && A.trigger_lights)
-					fire = TRUE
-					break
+		for(var/mob/living/simple_animal/hostile/A in search_through)
+			if(QDELETED(A) || (A.stat == DEAD))
+				continue
+			if(A && A.trigger_lights)
+				fire = TRUE
+				break
 	for(var/obj/machinery/light/L in src)
 		L.on = !big_bird
 		L.update()

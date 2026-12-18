@@ -53,6 +53,11 @@ GLOBAL_LIST_EMPTY(meat_list)
 			You can't help but to shudder in disgust as you exit the cell. <br>Was it right? You'll never know."),
 	)
 
+	work_start_lines = list("The overwhelming stench of rotting meat is nearly impossible to stomach.")
+	early_work_lines = list("Despite lacking eyes, %PERSON feels like %ABNO is watching their every move.","%PERSON must stay vigilant of their surroundings at all times.")
+	middle_work_lines = list("The flesh-covered walls twist and morph before %PERSON’s eyes.", "%ABNO flesh pokes at %PERSON’s leg, looking for an opening.")
+	work_end_lines = list("Even the slightest hint of weakness is sure to incur %ABNO’s wrath")
+
 	var/list/gremlins = list()	//For the meatballs
 	var/list/meat = list()		//For the floors
 
@@ -271,8 +276,8 @@ GLOBAL_LIST_EMPTY(meat_list)
 	icon_state = "meatboi"
 	icon_living = "meatboi"
 	faction = list("hostile")
-	health = 250
-	maxHealth = 250
+	health = 340
+	maxHealth = 340
 	melee_damage_type = RED_DAMAGE
 	damage_coeff = list(RED_DAMAGE = 1, WHITE_DAMAGE = 1, BLACK_DAMAGE = 1.5, PALE_DAMAGE = 2)
 	melee_damage_lower = 5
@@ -364,8 +369,8 @@ GLOBAL_LIST_EMPTY(meat_list)
 	desc = "A writhing ball of flesh, vaguely humanoid in shape. This one has a shotgun."
 	icon_state = "meatboi_shotgun"
 	icon_living = "meatboi_shotgun"
-	health = 200
-	maxHealth = 200
+	health = 300
+	maxHealth = 300
 	melee_damage_lower = 10
 	melee_damage_upper = 15
 	projectiletype = null

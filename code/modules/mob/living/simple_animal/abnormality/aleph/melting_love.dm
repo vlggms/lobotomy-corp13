@@ -14,8 +14,8 @@
 	attack_verb_simple = "glomp"
 	/* Stats */
 	threat_level = ALEPH_LEVEL
-	health = 1500
-	maxHealth = 1500
+	health = 2000 //Lacks self healing
+	maxHealth = 2000
 	obj_damage = 60
 	damage_coeff = list(RED_DAMAGE = -1, WHITE_DAMAGE = 1, BLACK_DAMAGE = 1.5, PALE_DAMAGE = 0.8)
 	melee_damage_type = BLACK_DAMAGE
@@ -61,9 +61,14 @@
 			You pull your hand away, but it comes out with the slime. <br>You try to retreat, but you are already caught in her trap. <br>\"Don't betray me, okay?\" <br>Those are the last words you ever hear..."),
 	)
 
+	work_start_lines = list("%ABNO makes those who look at it feel affection without realizing it.")
+	early_work_lines = list("Composed entirely of pink slime, %ABNO is sliding around its Containment Unit.")
+	middle_work_lines = list("If %PERSON feels like they may want to ignore some of the safety and sanitary protocols, it will result in a slimy hell.")
+	work_end_lines = list("Unbeknownst to all, %ABNO's army grows day by day.")
+
 	var/mob/living/carbon/human/gifted_human = null
 	/// Amount of BLACK damage done to all enemies around main target on melee attack. Also includes original target
-	var/radius_damage = 30
+	var/radius_damage = 14
 
 /mob/living/simple_animal/hostile/abnormality/melting_love/Login()
 	. = ..()
@@ -126,7 +131,7 @@
 			var/obj/effect/temp_visual/small_smoke/halfsecond/S = new(T)
 			S.color = "#FF0081"
 			var/list/got_hit = list()
-			got_hit = HurtInTurf(T, got_hit, radius_damage, BLACK_DAMAGE, null, TRUE, FALSE, TRUE)
+			got_hit = HurtInTurf(T, got_hit, radius_damage, BLACK_DAMAGE, null, TRUE, FALSE, TRUE, attack_type = (ATTACK_TYPE_MELEE))
 			for(var/mob/living/L in got_hit)
 				L.apply_status_effect(STATUS_EFFECT_SLIMED)
 	return ..()
@@ -218,7 +223,7 @@
 /mob/living/simple_animal/hostile/abnormality/melting_love/proc/DissolveGifted(mob/living/carbon/C)
 	to_chat(C, span_userdanger("You feel like you are about to burst!"))
 	C.emote("scream")
-	C.deal_damage(270, BLACK_DAMAGE)
+	C.deal_damage(270, BLACK_DAMAGE, src, attack_type = (ATTACK_TYPE_STATUS))
 	C.remove_status_effect(STATUS_EFFECT_MELTYLOVE)
 
 /mob/living/simple_animal/hostile/abnormality/melting_love/proc/UnregisterGiftedSignals(mob/living/carbon/human/user)
@@ -245,8 +250,9 @@
 
 /mob/living/simple_animal/hostile/abnormality/melting_love/proc/Empower()
 	ChangeMoveToDelayBy(-0.5)
-	melee_damage_lower = 27
-	melee_damage_upper = 32
+	melee_damage_lower += 8
+	melee_damage_upper += 8
+	radius_damage += 8
 	projectiletype = /obj/projectile/melting_blob/enraged
 	adjustBruteLoss(-maxHealth, forced = TRUE)
 	desc += " It looks angry."
@@ -268,8 +274,8 @@
 	attack_verb_continuous = "glomps"
 	attack_verb_simple = "glomp"
 	/* Stats */
-	health = 200
-	maxHealth = 200
+	health = 400
+	maxHealth = 400
 	obj_damage = 60
 	damage_coeff = list(RED_DAMAGE = -1, WHITE_DAMAGE = 1, BLACK_DAMAGE = 2, PALE_DAMAGE = 1)
 	melee_damage_type = BLACK_DAMAGE
@@ -326,7 +332,7 @@
 			new /obj/effect/decal/cleanable/melty_slime(R)
 		for(var/mob/living/L in view(death_slime_range, src))
 			if(L.stat != DEAD && !istype(L, /mob/living/simple_animal/hostile/aminion/slime))
-				L.apply_damage(death_damage, BLACK_DAMAGE, null, L.run_armor_check(null, BLACK_DAMAGE))
+				L.deal_damage(death_damage, BLACK_DAMAGE, attack_type = (ATTACK_TYPE_SPECIAL))
 	return ..()
 
 /mob/living/simple_animal/hostile/aminion/slime/CanAttack(atom/the_target)
@@ -543,7 +549,7 @@
 	if(!isliving(owner))
 		return
 	var/mob/living/L = owner
-	L.deal_damage(5, BLACK_DAMAGE)
+	L.deal_damage(5, BLACK_DAMAGE, attack_type = (ATTACK_TYPE_STATUS))
 	owner.playsound_local(owner, 'sound/effects/wounds/sizzle2.ogg', 25, TRUE)
 	if(!ishuman(L))
 		return

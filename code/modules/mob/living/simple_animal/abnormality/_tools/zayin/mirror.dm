@@ -28,7 +28,7 @@
 		for(var/upgradecheck in GLOB.jcorp_upgrades)
 			if(upgradecheck == "Tool Gacha")
 				addition += 5
-		user.adjust_attribute_level(attribute, addition)
+		user.adjust_attribute_level(attribute, addition, FALSE)
 		total_addition += addition
 
 	gazers |= user

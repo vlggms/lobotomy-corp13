@@ -7,6 +7,8 @@
 	portrait = "queen_bee"
 	faction = list("hostile")
 	speak_emote = list("buzzes")
+	maxHealth = 1200
+	health = 1200
 
 	pixel_x = -8
 	base_pixel_x = -8
@@ -49,6 +51,14 @@
 			It is years later that I found out that their unshakable loyalty is because of special pheromone which only queen can produce. <br>\
 			Everything started when I began to study that pheromone."),
 	)
+
+	work_start_lines = list("For bees, a damaged hive is something that cannot be tolerated.", "They say a hive's drones spend their entire life providing food for the queen.")
+	early_work_lines = list("The highest priority for bees would be the safety of their hive.",
+	"If someone happens to damage %ABNO, even by accident, something that can never be undone may occur.")
+	late_work_lines = list("If %PERSON happens to feel abdominal pain and a tingling sensation in their neck, the only option they would have is to look at the great blue sky one last time.",
+	"%PERSON makes a conscious effort to take in as little breath of the Containment Unit's air as possible.")
+	work_end_lines = list("'%ABNO desires more and more and more and more drones; they will bring prosperity to its kingdom.",
+	"'%ABNO will be completed by the work of its drones' Such will be the beginning of its kingdom.")
 
 	var/datum/looping_sound/queenbee/soundloop
 	var/breached_others = FALSE
@@ -104,12 +114,12 @@
 	icon_state = "worker_bee"
 	icon_living = "worker_bee"
 	base_pixel_x = -8
-	health = 250
-	maxHealth = 250
+	health = 360 // More hp due to them spawning less often than in LC
+	maxHealth = 360
 	melee_damage_type = RED_DAMAGE
 	damage_coeff = list(RED_DAMAGE = 1.2, WHITE_DAMAGE = 1.5, BLACK_DAMAGE = 0.8, PALE_DAMAGE = 2)
 	melee_damage_lower = 6
-	melee_damage_upper = 8
+	melee_damage_upper = 10
 	rapid_melee = 2
 	obj_damage = 200
 	robust_searching = TRUE

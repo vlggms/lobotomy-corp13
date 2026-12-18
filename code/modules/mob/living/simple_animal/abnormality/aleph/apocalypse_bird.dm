@@ -198,7 +198,7 @@
 	for(var/mob/living/L in livinginview(8, src))
 		if(faction_check_mob(L))
 			continue
-		L.apply_damage(slam_damage, BLACK_DAMAGE, null, L.run_armor_check(null, BLACK_DAMAGE), spread_damage = TRUE)
+		L.deal_damage(slam_damage, BLACK_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 	SLEEP_CHECK_DEATH(2 SECONDS)
 	attacking = FALSE
 	slam_cooldown = world.time + slam_cooldown_time
@@ -286,7 +286,7 @@
 	var/list/been_hit = list()
 	for(var/turf/TF in area_of_effect)
 		new /obj/effect/temp_visual/beakbite(TF)
-		var/list/new_hits = HurtInTurf(TF, been_hit, bite_damage, RED_DAMAGE, check_faction = TRUE, hurt_mechs = TRUE) - been_hit
+		var/list/new_hits = HurtInTurf(TF, been_hit, bite_damage, RED_DAMAGE, check_faction = TRUE, hurt_mechs = TRUE, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL)) - been_hit
 		been_hit += new_hits
 		for(var/mob/living/L in new_hits)
 			if(L.health < 0)
@@ -315,7 +315,7 @@
 		if(L.stat == DEAD)
 			continue
 		new /obj/effect/temp_visual/judgement(get_turf(L))
-		L.apply_damage(judge_damage, PALE_DAMAGE, null, L.run_armor_check(null, PALE_DAMAGE), spread_damage = TRUE)
+		L.deal_damage(judge_damage, PALE_DAMAGE, src, attack_type = (ATTACK_TYPE_SPECIAL))
 	SLEEP_CHECK_DEATH(1 SECONDS)
 	icon_state = icon_living
 	SLEEP_CHECK_DEATH(1 SECONDS)
@@ -390,16 +390,11 @@
 		var/atom/PT = src // Shoot it somewhere, idk
 		if(LAZYLEN(candidates))
 			PT = pick(candidates)
+		if(!PT || QDELETED(PT))
+			continue
 		var/turf/T = get_step(get_turf(src), pick(GLOB.alldirs))
-		var/obj/projectile/apocalypse/P = new(T)
-		P.starting = T
-		P.firer = src
-		P.fired_from = T
-		P.yo = PT.y - T.y
-		P.xo = PT.x - T.x
-		P.original = PT
-		P.preparePixelProjectile(PT, T)
-		addtimer(CALLBACK (P, TYPE_PROC_REF(/obj/projectile, fire)), 6.5 SECONDS)
+		new /obj/effect/projectile_delayed(T, PT, src, /obj/projectile/ego_twilight, 6.5 SECONDS)
+
 
 	SLEEP_CHECK_DEATH(6.5 SECONDS)
 	playsound(src, 'sound/abnormalities/apocalypse/fire.ogg', 75, FALSE, 12)
@@ -690,16 +685,6 @@
 			continue
 		if(bird == last_summoned_bird)
 			continue
-		// Inelegant way to set the 'omw_to_apoc' var, sue me this superboss has been broken for ages
-		var/mob/living/simple_animal/hostile/abnormality/big_bird/chonker = bird
-		var/mob/living/simple_animal/hostile/abnormality/judgement_bird/blind = bird
-		var/mob/living/simple_animal/hostile/abnormality/punishing_bird/annoying = bird
-		if(istype(chonker))
-			chonker.omw_to_apoc = TRUE
-		else if (istype(blind))
-			blind.omw_to_apoc = TRUE
-		else if (istype(annoying))
-			annoying.omw_to_apoc = TRUE
 
 		if(bird.AIStatus != AI_ON)
 			bird.toggle_ai(AI_ON)

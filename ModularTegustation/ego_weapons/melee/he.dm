@@ -22,7 +22,7 @@
 	var/justicemod = get_attack_multiplier(user)
 	var/damage_dealt = force * justicemod * force_multiplier
 	var/list/been_hit = QDELETED(target) ? list() : list(target)
-	user.HurtInTurf(T, been_hit, damage_dealt, RED_DAMAGE, hurt_mechs = TRUE, hurt_structure = TRUE)
+	user.HurtInTurf(T, been_hit, damage_dealt, RED_DAMAGE, hurt_mechs = TRUE, hurt_structure = TRUE, attack_type = (ATTACK_TYPE_MELEE))
 
 /obj/item/ego_weapon/grinder/get_clamped_volume()
 	return 40
@@ -74,7 +74,7 @@
 			aoe*=justicemod
 			if(L == user || ishuman(L))
 				continue
-			L.apply_damage(aoe, BLACK_DAMAGE, null, L.run_armor_check(null, BLACK_DAMAGE), spread_damage = TRUE)
+			L.deal_damage(aoe, BLACK_DAMAGE, user, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 
 
 /obj/item/ego_weapon/fury
@@ -135,7 +135,7 @@
 	name = "life for a daredevil"
 	desc = "An ancient sword surrounded in death, yet it's having it in your grasp that makes you feel the most alive."
 	icon_state = "daredevil"
-	force = 8
+	force = 6
 	attack_speed = 0.5
 	swingstyle = WEAPONSWING_LARGESWEEP
 	damtype = PALE_DAMAGE
@@ -166,51 +166,38 @@
 		force = 10
 		attack_speed = 0.33
 		projectile_block_duration = 0.33 SECONDS
-		block_duration = 1 SECONDS
 	else
+		projectile_block_duration = 0.5 SECONDS
 		var/obj/item/clothing/suit/armor/ego_gear/realization/fear/Z = myman.get_item_by_slot(ITEM_SLOT_OCLOTHING)
 		if (istype(Z))
 			force = 20
-			block_duration = 1.5 SECONDS
 		else
 			force = 8
-			block_duration = 1 SECONDS
 		attack_speed = 0.5
-		projectile_block_duration = 0.5 SECONDS
 	..()
 
-/obj/item/ego_weapon/shield/daredevil/attack_self(mob/user)
-	if (block == 0)
-		var/mob/living/carbon/human/cooler_user = user
-		naked_parry = isnull(cooler_user.get_item_by_slot(ITEM_SLOT_OCLOTHING))
-		var/obj/item/clothing/suit/armor/ego_gear/realization/fear/Z = cooler_user.get_item_by_slot(ITEM_SLOT_OCLOTHING)
-		realized_parry = istype(Z)
-		if (realized_parry || naked_parry)
-			reductions = list(95, 95, 95, 100) // Must be wearing 0 armor
-		else
-			reductions = list(40, 20, 20, 0)
-	..()
-
-/obj/item/ego_weapon/shield/daredevil/DisableBlock(mob/living/carbon/human/user)
+/obj/item/ego_weapon/shield/daredevil/EnableBlock(mob/living/carbon/human/user)
+	var/mob/living/carbon/human/cooler_user = user
+	naked_parry = isnull(cooler_user.get_item_by_slot(ITEM_SLOT_OCLOTHING))
+	var/obj/item/clothing/suit/armor/ego_gear/realization/fear/Z = cooler_user.get_item_by_slot(ITEM_SLOT_OCLOTHING)
+	realized_parry = istype(Z)
 	if (naked_parry)
-		block_cooldown = 2 SECONDS
-	else
-		block_cooldown = 3 SECONDS
-	..()
-
-/obj/item/ego_weapon/shield/daredevil/BlockCooldown(mob/living/carbon/human/user)
-	if (realized_parry)
-		force = 20
-	else
-		force = 8
-	..()
-
-/obj/item/ego_weapon/shield/daredevil/BlockFail(mob/living/carbon/human/user)
-	if (naked_parry || realized_parry)
+		reductions = list(95, 95, 95, 100) // Must be wearing 0 armor
+		hit_message = "is untouchable!"
+		block_duration = 1 SECONDS
+		debuff_duration = 2 SECONDS
+	else if (realized_parry)
+		reductions = list(60, 50, 50, 80) //240
+		hit_message = "is untouchable!"
+		block_duration = 1.5 SECONDS
 		debuff_duration = 2 SECONDS
 	else
+		reductions = list(40, 20, 20, 0)
+		hit_message = initial(hit_message)
+		block_duration = 1 SECONDS
 		debuff_duration = 3 SECONDS
-	..()
+	calculate_resistances_list()
+	. = ..()
 
 /obj/item/ego_weapon/shield/daredevil/AnnounceBlock(mob/living/carbon/human/source, damage, damagetype, def_zone)
 	if(damagetype == PALE_DAMAGE && can_hype)
@@ -220,12 +207,7 @@
 			to_chat(source, span_warning("To attempt parry the aspect of death is to hide from inevitability. To hide is to fear. Show me that you do not fear death."))
 		can_hype = FALSE // It's over.
 		addtimer(CALLBACK(src, PROC_REF(hype_returns)), 120) // Less intrusive than the big Colossus font, still on cooldown due to being quite the long message.
-	else if(naked_parry)
-		hit_message = "is untouchable!"
-		force = 12 // bonus damage for like, 2 seconds.
 	else if(realized_parry)
-		force = 25 // bonus damage for like, 2 seconds.
-		hit_message = "is untouchable!"
 		..()
 		if(can_hype)
 			to_chat(source, span_colossus("A GOD DOES NOT FEAR DEATH!")) // The font is LARGE, that's why it is on a cooldown.
@@ -367,7 +349,7 @@
 			new /obj/effect/temp_visual/smash_effect(T)
 			var/smash_damage = (i > 2 ? 22 : 6)*get_attack_multiplier(user)
 			smash_damage*=force_multiplier
-			been_hit = user.HurtInTurf(T, been_hit, smash_damage, RED_DAMAGE)
+			been_hit = user.HurtInTurf(T, been_hit, smash_damage, RED_DAMAGE, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 		if (i > 2)
 			playsound(get_turf(src), 'sound/abnormalities/woodsman/woodsman_strong.ogg', 75, 0, 5) // BAM
 		else
@@ -431,9 +413,9 @@
 							FORTITUDE_ATTRIBUTE = 40
 							)
 
-/obj/item/ego_weapon/shield/bravery/attack_self(mob/user)
-	if(!CanUseEgo(user))
-		return
+/obj/item/ego_weapon/shield/bravery/EnableBlock(mob/living/carbon/human/user)
+	block_duration = initial(block_duration)
+	block_cooldown = initial(block_cooldown)
 	var/friend_count = 0
 	for(var/mob/living/carbon/human/friend in oview(user, 10))
 		if(friend_count > 4)
@@ -451,9 +433,7 @@
 		icon_state = "bravery"
 		playsound(src, 'sound/abnormalities/scaredycat/catgrunt.ogg', 50, FALSE, 4)
 	user.update_icon_state()
-	..()
-	block_duration = initial(block_duration)
-	block_cooldown = initial(block_cooldown)
+	. = ..()
 
 /obj/item/ego_weapon/pleasure
 	name = "pleasure"
@@ -532,7 +512,7 @@
 	desc = "I'll grind your bones to make my bread!"
 	special = "This weapon deals atrocious damage."
 	icon_state = "giant"
-	force = 44
+	force = 40
 	damtype = RED_DAMAGE
 	attack_verb_continuous = list("shoves", "bashes")
 	attack_verb_simple = list("shove", "bash")
@@ -595,7 +575,7 @@
 	name = "man eater"
 	desc = "If friends were flowers, I'd pick you!"
 	icon_state = "maneater"
-	force = 12
+	force = 14
 	attack_speed = 1
 	damtype = BLACK_DAMAGE
 	attack_verb_continuous = list("cuts", "smacks", "bashes")
@@ -619,8 +599,8 @@
 	desc = "Death, where is thy sting?"
 	special = "This weapon attacks faster when hitting targets below 50% health"
 	icon_state = "revelation"
-	force = 22
-	attack_speed = 1.5
+	force = 19
+	attack_speed = 1.3
 	swingstyle = WEAPONSWING_LARGESWEEP
 	damtype = PALE_DAMAGE
 	attack_verb_continuous = list("slashes", "slices", "rips", "cuts")
@@ -636,7 +616,7 @@
 	if(target.health <= (target.maxHealth * 0.5))
 		attack_speed = 1
 	else
-		attack_speed = 1.5
+		attack_speed = 1.3
 	..()
 
 /obj/item/ego_weapon/inheritance
@@ -696,14 +676,18 @@
 	desc = "Together, we are in rot."
 	special = "This weapon restores health on a successful parry."
 	icon_state = "legerdemain"
-	force = 36
+	lefthand_file = 'icons/mob/inhands/64x64_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/64x64_righthand.dmi'
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	force = 27
 	attack_speed = 1.8
 	damtype = RED_DAMAGE
 	attack_verb_continuous = list("bashes", "hammers", "smacks")
 	attack_verb_simple = list("bash", "hammer", "smack")
 	hitsound = 'sound/abnormalities/goldenapple/Legerdemain.ogg'
 	reductions = list(30, 20, 30, 0) // 80
-	projectile_block_duration = 1 SECONDS
+	projectile_block_duration = 1.8 SECONDS
 	block_duration = 1 SECONDS
 	block_cooldown = 3 SECONDS
 	block_sound = 'sound/abnormalities/goldenapple/Gold_Attack2.ogg'
@@ -715,26 +699,15 @@
 							PRUDENCE_ATTRIBUTE = 40
 							)
 
-/obj/item/ego_weapon/shield/legerdemain/attack_self(mob/user)//FIXME: Find a better way to use this override!
-	if(block == 0) //Extra check because shields returns nothing on 1
-		if(..())
-			RegisterSignal(user, COMSIG_ATOM_ATTACK_HAND, PROC_REF(NoParry), override = TRUE)//creates runtimes without overrides, double check if something's fucked
-			RegisterSignal(user, COMSIG_PARENT_ATTACKBY, PROC_REF(NoParry), override = TRUE)//728 and 729 must be able to unregister the signal of 730
-			return TRUE
-		else
-			return FALSE
-
-/obj/item/ego_weapon/shield/legerdemain/proc/NoParry(mob/living/carbon/human/user, obj/item/L)//Disables AnnounceBlock when attacked by an item or a human
-	SIGNAL_HANDLER
-	UnregisterSignal(user, COMSIG_MOB_APPLY_DAMGE)//y'all can't behave
-
-/obj/item/ego_weapon/shield/legerdemain/AnnounceBlock(mob/living/carbon/human/source, damage, damagetype, def_zone)
+/obj/item/ego_weapon/shield/legerdemain/AnnounceBlock(mob/living/carbon/human/source, damage, damagetype, def_zone, attacker, damage_flags, attack_type)
+	if(damage <= 0 || !isliving(attacker) || source == attacker || (attack_type & (ATTACK_TYPE_ENVIRONMENT | ATTACK_TYPE_STATUS)))
+		return ..()
 	if (damagetype == PALE_DAMAGE)
 		to_chat(source,span_nicegreen("Your [src] withers at the touch of death!"))
 		return ..()
 	to_chat(source,span_nicegreen("You are healed by [src]."))
-	source.adjustBruteLoss(-10)
-	source.adjustSanityLoss(-5)
+	source.adjustBruteLoss(-6)
+	source.adjustSanityLoss(-3)
 	..()
 
 /obj/item/ego_weapon/get_strong
@@ -864,7 +837,7 @@
 			aoe*=force_multiplier
 			if(L == user || ishuman(L))
 				continue
-			L.apply_damage(aoe, BLACK_DAMAGE, null, L.run_armor_check(null, BLACK_DAMAGE), spread_damage = TRUE)
+			L.deal_damage(aoe, BLACK_DAMAGE, user, attack_type = (ATTACK_TYPE_MELEE))
 			new /obj/effect/temp_visual/small_smoke/halfsecond(get_turf(L))
 		icon_state = "impending_day_extended"
 		sacrifice = TRUE
@@ -953,7 +926,7 @@
 		aoe*=force_multiplier
 		if(L == user || ishuman(L))
 			continue
-		L.apply_damage(aoe, BLACK_DAMAGE, null, L.run_armor_check(null, BLACK_DAMAGE), spread_damage = TRUE)
+		L.deal_damage(aoe, BLACK_DAMAGE, user, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 		var/obj/effect/temp_visual/small_smoke/halfsecond/FX =  new(get_turf(L))
 		FX.color = "#b52e19"
 
@@ -998,6 +971,7 @@
 							)
 
 	charge = TRUE
+	ability_type = ABILITY_UNIQUE
 	charge_effect = "Pull a target from a distance."
 	charge_cost = 2
 	charge_cap = 21 // you dont understand, they NEED that one extra point of cap
@@ -1017,10 +991,12 @@
 		return
 
 	if(!proximity_flag && gun_cooldown <= world.time)
-		currently_charging = FALSE
 		var/turf/proj_turf = user.loc
 		if(!isturf(proj_turf))
 			return
+
+		currently_charging = FALSE
+		charge_amount -= charge_cost
 
 		var/obj/projectile/ego_bullet/regs/G = new /obj/projectile/ego_bullet/regs(proj_turf)
 		G.fired_from = src //for signal check
@@ -1044,61 +1020,65 @@
 		T.throw_at(throw_target, range, whack_speed, firer, spin = FALSE)
 	return TRUE
 
-/obj/item/ego_weapon/warp
-	name = "dimensional ripple"
-	desc = "They should've died after bleeding so much. You usually don't quarantine a corpse...."
-	special = "This weapon builds charge every 10 steps you've taken."
-	icon_state = "warp2"
-	force = 16 		//Spears get increased damage, but this one has an ability
-	lefthand_file = 'icons/mob/inhands/weapons/ego_lefthand.dmi'
-	righthand_file = 'icons/mob/inhands/weapons/ego_righthand.dmi'
-	inhand_x_dimension = 32
-	inhand_y_dimension = 32
-	hitsound = 'sound/abnormalities/wayward_passenger/attack1.ogg'
-	reach = 2
-	stuntime = 5	//Longer reach, gives you a short stun.
+/obj/item/ego_weapon/dimension_shredder
+	name = "dimension shredder"
+	desc = "The path is intent on thwarting all attempts to memorize it."
+	icon_state = "warp"
+	lefthand_file = 'icons/mob/inhands/64x64_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/64x64_righthand.dmi'
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	force = 13
+	hitsound = 'sound/abnormalities/wayward_passenger/attack2.ogg'
 	damtype = RED_DAMAGE
+	swingstyle = WEAPONSWING_LARGESWEEP
+	attack_speed = 0.8
 	attack_verb_continuous = list("stabs", "slashes", "attacks")
 	attack_verb_simple = list("stab", "slash", "attack")
-	hitsound = 'sound/abnormalities/wayward_passenger/attack2.ogg'
 	attribute_requirements = list(
 							JUSTICE_ATTRIBUTE = 40
 							)
 
 	charge = TRUE
+	custom_charge_gain = "This weapon gains a charge upon every 10 steps you've taken."
 	attack_charge_gain = FALSE // we have a unique way of getting charge
 	charge_cost = 10
 	var/accumulated_charge = 0
 	charge_effect = "Teleport and create a temporary two-way portal."
+	ability_type = ABILITY_UNIQUE
+	successfull_activation = "You will now create a dimensional rift at your target!"
+	cancel_activation = "You will no longer teleport through a rift."
+	failed_activation = "You fail to produce a dimensional rift."
+
 
 	var/current_holder
 
-/obj/item/ego_weapon/warp/equipped(mob/living/carbon/human/user, slot)
+/obj/item/ego_weapon/dimension_shredder/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
 	if(!user)
 		return
 	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(UserMoved))
 	current_holder = user
 
-/obj/item/ego_weapon/warp/Destroy(mob/user)
+/obj/item/ego_weapon/dimension_shredder/Destroy(mob/user)
 	if(!user)
 		return ..()
 	UnregisterSignal(current_holder, COMSIG_MOVABLE_MOVED)
 	current_holder = null
 	return ..()
 
-/obj/item/ego_weapon/warp/dropped(mob/user)
+/obj/item/ego_weapon/dimension_shredder/dropped(mob/user)
 	. = ..()
 	if(!user)
 		return
-	UnregisterSignal(current_holder, COMSIG_MOVABLE_MOVED)
+	UnregisterSignal(current_holder, COMSIG_MOVABLE_MOVED)//these cause runtimes
 	current_holder = null
 
-/obj/item/ego_weapon/warp/proc/UserMoved()
+/obj/item/ego_weapon/dimension_shredder/proc/UserMoved()
 	SIGNAL_HANDLER
 	HandleCharge(0.1)
 
-/obj/item/ego_weapon/warp/afterattack(atom/target, mob/living/user, proximity_flag, clickparams)
+/obj/item/ego_weapon/dimension_shredder/afterattack(atom/target, mob/living/user, proximity_flag, clickparams)
 	if(!CanUseEgo(user))
 		to_chat(user, span_notice("You cannot use this!"))
 		return
@@ -1111,6 +1091,7 @@
 		return
 
 	if(!proximity_flag)
+		charge_amount -= charge_cost
 		currently_charging = FALSE
 		to_chat(user, span_notice("You release your charge, opening a rift!"))
 		var/turf/proj_turf = user.loc
@@ -1124,7 +1105,7 @@
 		P2.link_portal(P1)
 		P1.teleport(user)
 
-/obj/item/ego_weapon/warp/HandleCharge(added_charge) // Proc override so that charge icon appears every 1 charge gained
+/obj/item/ego_weapon/dimension_shredder/HandleCharge(added_charge) // Proc override so that charge icon appears every 1 charge gained
 	if(charge_amount < 0) // ???
 		charge_amount = initial(charge_amount)
 		CRASH("[src] has somehow aquired a negative charge amount, automatically reset it to the initial charge amount")
@@ -1144,26 +1125,61 @@
 	teleport_channel = TELEPORT_CHANNEL_FREE
 
 /obj/effect/portal/warp/Crossed(atom/movable/AM, oldloc, force_stop = 0)
-	playsound(src, 'sound/abnormalities/wayward_passenger/teleport2.ogg', 50, TRUE)//doesn't work
+	playsound(src, 'sound/abnormalities/wayward_passenger/teleport2.ogg', 50, TRUE)
 	..()
 
 /obj/effect/portal/warp/Initialize()
 	QDEL_IN(src, 3 SECONDS)
 	return ..()
 
-/obj/item/ego_weapon/warp/knife	// knife subtype of the above. knife has to be the subtype because it fits in a belt
-	name = "dimension shredder"
-	desc = "The path is intent on thwarting all attempts to memorize it."
-	icon_state = "warp"
-	lefthand_file = 'icons/mob/inhands/64x64_lefthand.dmi'
-	righthand_file = 'icons/mob/inhands/64x64_righthand.dmi'
-	inhand_x_dimension = 64
-	inhand_y_dimension = 64
-	force = 13
-	swingstyle = WEAPONSWING_LARGESWEEP
-	attack_speed = 0.8
-	reach = 1
-	stuntime = 0
+/obj/item/ego_weapon/dimension_spear
+	name = "dimension shredder MK II"
+	desc = "They should've died after bleeding so much. You usually don't quarantine a corpse...."
+	icon_state = "warp2"
+	force = 20
+	attack_speed = 1.3
+	reach = 2
+	stuntime = 5	//Longer reach, gives you a short stun.
+	attack_verb_continuous = list("stabs", "slashes", "attacks")
+	attack_verb_simple = list("stab", "slash", "attack")
+	hitsound = 'sound/abnormalities/wayward_passenger/ripspace_hit.ogg'
+	attribute_requirements = list(
+							JUSTICE_ATTRIBUTE = 40
+							)
+
+	charge = TRUE
+	charge_cost = 2
+	charge_effect = "Dump all charge into a distant strike. Performs an additional attack for every 2 charge spent."
+	ability_type = ABILITY_UNIQUE
+	successfull_activation = "You will now cleave your target through a rift!"
+	cancel_activation = "You will no longer attack your target through a rift."
+	failed_activation = "You fail to produce a dimensional rift."
+
+/obj/item/ego_weapon/dimension_spear/afterattack(atom/target, mob/living/user, proximity_flag, clickparams)
+	if(!CanUseEgo(user))
+		to_chat(user, span_notice("You cannot use this!"))
+		return
+	if(!currently_charging)
+		return
+	if(!proximity_flag)
+		currently_charging = FALSE
+		ChargeAttack(target, user)
+
+/obj/item/ego_weapon/dimension_spear/ChargeAttack(mob/living/target, mob/living/user)
+	if(!isliving(target))
+		return
+	var/mob/living/carbon/human/H = user
+	var/justice_mod = get_attack_multiplier(H)
+	var/hit_damage = ((force * justice_mod * force_multiplier)/2)
+	var/attack_count = floor(charge_amount/2)
+	charge_amount = 0
+	for(var/i = 1 to attack_count)
+		var/turf/T = get_turf(target)
+		playsound(src, 'sound/abnormalities/wayward_passenger/attack2.ogg', 50, TRUE)
+		new /obj/effect/temp_visual/dimshredder_in(get_turf(src))
+		new /obj/effect/temp_visual/dimshredder_out(T)
+		user.HurtInTurf(T, list(), hit_damage, RED_DAMAGE, check_faction = TRUE, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
+		sleep(0.1 SECONDS)
 
 /obj/item/ego_weapon/marionette
 	name = "marionette"
@@ -1238,7 +1254,7 @@
 			continue
 		playsound(T, 'sound/weapons/fixer/generic/blade3.ogg', 30, TRUE, 3)
 		new /obj/effect/temp_visual/smash_effect(T)
-		been_hit = user.HurtInTurf(T, been_hit, punishment_damage, PALE_DAMAGE, check_faction = TRUE)
+		been_hit = user.HurtInTurf(T, been_hit, punishment_damage, PALE_DAMAGE, check_faction = TRUE, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 
 /obj/item/ego_weapon/destiny
 	name = "destiny"
@@ -1292,10 +1308,10 @@
 /obj/item/ego_weapon/rhythm/attack_self(mob/living/carbon/human/user)
 	if(do_after(user, 10, src))	//Just a second to heal people around you, but it also harms you
 		playsound(src, 'sound/abnormalities/singingmachine/music.ogg', 100, FALSE, 9)
+		new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
+		user.adjustBruteLoss(user.maxHealth*0.15)
 		for(var/mob/living/carbon/human/L in range(3, get_turf(user)))
-			user.adjustBruteLoss(user.maxHealth*0.15)
 			L.adjustSanityLoss(-20)
-			new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(L), pick(GLOB.alldirs))
 
 /obj/item/ego_weapon/rhythm/get_clamped_volume()
 	return 40
@@ -1305,7 +1321,7 @@
 	desc = "As if everything else were hollow and pointless, the wailing numbs even the brain, making it impossible to think."
 	special = "This weapon deals atrocious damage."
 	icon_state = "trachea"
-	force = 44
+	force = 40
 	attack_speed = 3
 	damtype = WHITE_DAMAGE
 	attack_verb_continuous = list("shoves", "bashes")
@@ -1400,7 +1416,7 @@
 
 /obj/item/ego_weapon/aedd/proc/power_attack(mob/living/target, mob/living/user)
 	var/justicemod = get_attack_multiplier(user)
-	target.apply_damage((force * justicemod), BLACK_DAMAGE, null, target.run_armor_check(null, BLACK_DAMAGE), spread_damage = TRUE)
+	target.deal_damage((force * justicemod), BLACK_DAMAGE, user, attack_type = (ATTACK_TYPE_MELEE))
 	playsound(src, 'sound/abnormalities/thunderbird/tbird_charge.ogg', 50, TRUE)
 	var/turf/T = get_turf(target)
 	new /obj/effect/temp_visual/justitia_effect(T)
@@ -1471,7 +1487,7 @@
 	for(var/turf/T in view(1, target))
 		var/obj/effect/temp_visual/small_smoke/halfsecond/FX =  new(T)
 		FX.color = "#622F22"
-		user.HurtInTurf(T, list(), 16, BLACK_DAMAGE, check_faction = TRUE)
+		user.HurtInTurf(T, list(), 16, BLACK_DAMAGE, check_faction = TRUE, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 	return
 
 
@@ -1669,7 +1685,7 @@
 		qdel(src)
 		return
 
-	owner.apply_damage(damage_amount, RED_DAMAGE, null, owner.run_armor_check(null, RED_DAMAGE), spread_damage = TRUE)
+	owner.deal_damage(damage_amount, RED_DAMAGE, attack_type = (ATTACK_TYPE_STATUS))
 	playsound(owner, 'sound/abnormalities/mountain/bite.ogg', 40, TRUE) //yes im reusing a sound bite me
 	new /obj/effect/temp_visual/beakbite(get_turf(owner))
 
@@ -1973,7 +1989,7 @@
 				aoe*=force_multiplier
 				if(L == user || ishuman(L))
 					continue
-				been_hit = user.HurtInTurf(T2, been_hit, aoe, RED_DAMAGE, hurt_mechs = TRUE, hurt_structure = TRUE)
+				been_hit = user.HurtInTurf(T2, been_hit, aoe, RED_DAMAGE, hurt_mechs = TRUE, hurt_structure = TRUE, attack_type = (ATTACK_TYPE_MELEE))
 				var/atom/throw_target = get_edge_target_turf(L, get_dir(L, get_step_towards(L, get_turf(user))))
 				if(!L.anchored)
 					L.throw_at(throw_target, 1, get_dist(user, L) - 1, user)
@@ -2091,6 +2107,7 @@
 	Leap(user, dir_to_target, leap_range)
 	playsound(src, 'sound/abnormalities/alleywaywatchdog/telepole_2.ogg', 100, 1)
 	currently_charging = FALSE
+	charge_amount -= charge_cost
 
 /obj/item/ego_weapon/telepole/proc/Leap(mob/living/user, dir = SOUTH, leap_range)//doesn't work
 	user.forceMove(get_step(get_turf(user), dir))
@@ -2117,7 +2134,7 @@
 					var/mob/living/carbon/human/H = L
 					if(!H.sanity_lost)
 						continue
-				L.apply_damage(aoe, BLACK_DAMAGE, null, L.run_armor_check(null, BLACK_DAMAGE), spread_damage = TRUE)
+				L.deal_damage(aoe, BLACK_DAMAGE, user, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 				L.visible_message(span_danger("[user] sears [L] with the [src]!"))
 		return
 	addtimer(CALLBACK(src, PROC_REF(Leap), user, dir, leap_range), 0.1)

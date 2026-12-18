@@ -5,8 +5,8 @@
 	icon_state = "fairy_gentleman"
 	core_icon = "fairygentleman_egg"
 	portrait = "fairy_gentleman"
-	maxHealth = 200
-	health = 200
+	maxHealth = 320
+	health = 320
 	ranged = TRUE
 	rapid_melee = 1
 	melee_queue_distance = 2
@@ -55,6 +55,10 @@
 		"No" = list(FALSE, "\"Pssh! you're no fun!\" <br>\
 			The fairy walks away, stumbling along the way."),
 	)
+
+	work_start_lines = list("Been a while since I had visitors! I oughta give you a right treat.", "Would ya care for a drink?")
+	early_work_lines = list("%ABNO presses a wine glass into %PERSON's hand and compels them to drink.", "%ABNO slaps %PERSON's back playfully before topping up their glass.")
+	late_work_lines = list("%ABNO prefers its prey pickled and ineberiated.", "%ABNO's second maw salivates watching %PERSON sip their glass.")
 
 	var/can_act = TRUE
 	var/jump_cooldown = 0
@@ -209,7 +213,7 @@
 						jump_damage = 0
 					else
 						jump_damage = initial(jump_damage)
-				L.deal_damage(jump_damage, BLACK_DAMAGE)
+				L.deal_damage(jump_damage, BLACK_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 				if(L.health < 0)
 					L.gib()
 			for(var/obj/vehicle/sealed/mecha/V in T)

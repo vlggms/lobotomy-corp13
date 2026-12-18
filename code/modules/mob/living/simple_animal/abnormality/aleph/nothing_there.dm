@@ -64,6 +64,19 @@
 			It smiles. <br>No, it pretends to smile. <br>Who could be it?"),
 	)
 
+	work_start_lines = list("%ABNO's appearance is just like that of a human being. However, employees with sharp eyes will notice a sense of incompatibility.",
+	"%ABNO is different from ordinary Abnormalities. The biggest difference between them is that it has never once shown its true nature.",
+	"Do you know the difference between the terms \"shell\" and \"skin\"?")
+	early_work_lines = list("%ABNO meaninglessly grinds its teeth while staring at %PERSON.", "The bone, which appears to be a rib of %ABNO, makes a crunching sound.",
+	"%ABNO gazes at %PERSON, the twisted neck of its shell snapping and turning unnaturally.",
+	"The organ that's something akin to a mouth belonging to %ABNO occasionally drips intestines that may have belonged to a human once.")
+	middle_work_lines = list("%PERSON tries their best to avoid stepping on the unknown secretions of %ABNO.",
+	"Even though %ABNO makes not a single threatening action towards %PERSON, their entire body shivers in fear.",
+	"%PERSON is aware that the Abnormality is not going to attack them right away, but they are still extremely terrified of being in its containment.")
+	late_work_lines = list("While %PERSON works, they find %ABNO to be somewhat familiar in an odd way.", "%PERSON spots something from %ABNO.")
+	work_end_lines = list("\"She\" was %PERSON's senior. They had never spoken a word to each other, but they may have been good coworkers.",
+	"%PERSON had seen \"her\" employee profile. The reason why %PERSON could remember \"her\" is that she had a distinguishable mole on her face.")
+
 	var/shelled
 	var/mob/living/disguise_ref
 	var/saved_appearance
@@ -73,10 +86,10 @@
 
 	var/hello_cooldown
 	var/hello_cooldown_time = 6 SECONDS
-	var/hello_damage = 40
+	var/hello_damage = 55
 	var/goodbye_cooldown
 	var/goodbye_cooldown_time = 20 SECONDS
-	var/goodbye_damage = 150
+	var/goodbye_damage = 300
 
 	var/last_heal_time = 0
 	var/heal_percent_per_second = 0.0085
@@ -261,11 +274,11 @@
 			heard_words[speaker] += raw_message
 	listen_chance = initial(listen_chance)
 
-/mob/living/simple_animal/hostile/abnormality/nothing_there/apply_damage(damage, damagetype, def_zone, blocked, forced, spread_damage, wound_bonus, bare_wound_bonus, sharpness, white_healable)
+/mob/living/simple_animal/hostile/abnormality/nothing_there/PostDamageReaction(damage_amount, damage_type, source, attack_type)
 	. = ..()
-	if(damagetype == RED_DAMAGE || damage < 10)
+	if(. < 10)
 		return
-	last_heal_time = world.time + 10 SECONDS // Heal delayed when taking damage; Doubled because it was a little too quick.
+	last_heal_time = world.time + 20 SECONDS
 
 /mob/living/simple_animal/hostile/abnormality/nothing_there/proc/disguise_as(mob/living/M)
 	if(!(status_flags & GODMODE)) // Already breaching
@@ -356,7 +369,7 @@
 			if(TF.density)
 				continue
 			new /obj/effect/temp_visual/smash_effect(TF)
-			been_hit = HurtInTurf(TF, been_hit, hello_damage, RED_DAMAGE, null, TRUE, FALSE, TRUE, hurt_structure = TRUE)
+			been_hit = HurtInTurf(TF, been_hit, hello_damage, RED_DAMAGE, null, TRUE, FALSE, TRUE, hurt_structure = TRUE, attack_type = (ATTACK_TYPE_RANGED | ATTACK_TYPE_SPECIAL))
 	for(var/mob/living/L in been_hit)
 		if(L.health < 0)
 			L.gib()
@@ -375,7 +388,7 @@
 	SLEEP_CHECK_DEATH(8)
 	for(var/turf/T in view(2, src))
 		new /obj/effect/temp_visual/nt_goodbye(T)
-		for(var/mob/living/L in HurtInTurf(T, list(), goodbye_damage, RED_DAMAGE, null, TRUE, FALSE, TRUE, hurt_hidden = TRUE, hurt_structure = TRUE))
+		for(var/mob/living/L in HurtInTurf(T, list(), goodbye_damage, RED_DAMAGE, null, TRUE, FALSE, TRUE, hurt_hidden = TRUE, hurt_structure = TRUE, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL)))
 			if(L.health < 0)
 				L.gib()
 	playsound(get_turf(src), 'sound/abnormalities/nothingthere/goodbye_attack.ogg', 75, 0, 7)
@@ -390,7 +403,7 @@
 	var/growl_prob = (work_type in list(ABNORMALITY_WORK_REPRESSION, ABNORMALITY_WORK_INSIGHT)) ? 100 : 25
 	if(prob(growl_prob)) // Spooky
 		playsound(get_turf(src), 'sound/abnormalities/nothingthere/growl.ogg', 25, 0)
-	return TRUE
+	return ..()
 
 /mob/living/simple_animal/hostile/abnormality/nothing_there/WorkChance(mob/living/carbon/human/user, chance)
 	var/adjusted_chance = chance
