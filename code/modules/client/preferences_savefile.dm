@@ -431,7 +431,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	READ_FILE(S["preferred_ai_core_display"], preferred_ai_core_display)
 	READ_FILE(S["prefered_security_department"], prefered_security_department)
-	READ_FILE(S["prefered_agent_department"], prefered_agent_department)
+	READ_FILE(S["prefered_employee_department"], prefered_employee_department)
 	READ_FILE(S["prefered_sephirah_department"], prefered_sephirah_department)
 	READ_FILE(S["prefered_sephirah_bodytype"], prefered_sephirah_bodytype)
 	READ_FILE(S["prefered_sephirah_boxcolor"], prefered_sephirah_boxcolor)
@@ -594,7 +594,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		WRITE_FILE(S[savefile_slot_name],custom_names[custom_name_id])
 
 	WRITE_FILE(S["preferred_ai_core_display"] ,  preferred_ai_core_display)
-	WRITE_FILE(S["prefered_agent_department"] , prefered_agent_department)
+	WRITE_FILE(S["prefered_employee_department"] , prefered_employee_department)
 	WRITE_FILE(S["prefered_sephirah_department"] , prefered_sephirah_department)
 	WRITE_FILE(S["prefered_sephirah_bodytype"], prefered_sephirah_bodytype)
 	WRITE_FILE(S["prefered_sephirah_boxcolor"] , prefered_sephirah_boxcolor)

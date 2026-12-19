@@ -87,7 +87,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/custom_names = list()
 	var/preferred_ai_core_display = "Blue"
 	var/prefered_security_department = SEC_DEPT_NONE
-	var/prefered_agent_department = "None"
+	var/prefered_employee_department = "None"
 	var/prefered_sephirah_department = "Control"
 	var/prefered_sephirah_bodytype = "Humanoid"
 	var/prefered_sephirah_boxcolor = "555"
@@ -276,7 +276,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			dat += "<br><br>"
 
 			dat += "<b>Custom Job Preferences:</b><BR>"
-			dat += "<a href='byond://?_src_=prefs;preference=agent_dept;task=input'><b>Preferred Agent Department:</b> [prefered_agent_department]</a><BR>"
+			dat += "<a href='byond://?_src_=prefs;preference=agent_dept;task=input'><b>Preferred Employee Department:</b> [prefered_employee_department]</a><BR>"
 			dat += "<a href='byond://?_src_=prefs;preference=seph_dept;task=input'><b>Preferred Sephirah Department:</b> [prefered_sephirah_department]</a><BR>"
 			dat += "<a href='byond://?_src_=prefs;preference=seph_body;task=input'><b>Preferred Sephirah Body:</b> [prefered_sephirah_bodytype]</a><BR>"
 			dat += "<b>Preferred Sephirah Box Color:</b> <span style='border: 1px solid #161616; background-color: #[prefered_sephirah_boxcolor];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=seph_boxcolor;task=input'>Change</a><BR>"
@@ -1669,7 +1669,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				if("agent_dept")
 					var/department = input(user, "Choose your preferred agent department:", "Agent Departments") as null|anything in GLOB.agent_depts_prefs
 					if(department)
-						prefered_agent_department = department
+						prefered_employee_department = department
 
 				// The lore stuff
 				if("district")
