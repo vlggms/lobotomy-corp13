@@ -161,6 +161,29 @@
 /mob/living/simple_animal/hostile/abnormality/red_shoes/Destroy()
 	if(soundloop)
 		QDEL_NULL(soundloop)
+	for(var/obj/O in src)
+		O.forceMove(loc)
+	if(possessee)//hopefully this refers to the specific individual
+		var/mob/living/carbon/human/H = possessee
+		possessee.status_flags &= ~GODMODE
+		possessee.forceMove(loc)
+		possessee = null
+		REMOVE_TRAIT(H, TRAIT_NOBREATH, type)
+		REMOVE_TRAIT(H, TRAIT_INCAPACITATED, type)
+		REMOVE_TRAIT(H, TRAIT_IMMOBILIZED, type)
+		REMOVE_TRAIT(H, TRAIT_HANDS_BLOCKED, type)
+		H.status_flags &= ~GODMODE
+		H.say(pick(death_lines))
+		H.adjustBruteLoss(500)//the host dies
+		var/obj/item/bodypart/l_foot = H.get_bodypart(BODY_ZONE_L_LEG)//Feet are defined as BODY_ZONE_PRECISE_L_FOOT. Does the dismember proc not affect them?
+		var/obj/item/bodypart/r_foot = H.get_bodypart(BODY_ZONE_R_LEG)
+		if(!HAS_TRAIT(H, TRAIT_NODISMEMBER))
+			playsound(src, 'sound/abnormalities/redshoes/RedShoes_Kill.ogg', 100, 1)
+			l_foot?.dismember()
+			r_foot?.dismember()
+	for(var/mob/living/carbon/human/H in GLOB.mob_living_list)//stops possessing people, prevents runtimes. Panicked players are ghosted so use mob_living_list
+		UnPossess(H)
+	second_foot = null
 	return ..()
 
 /mob/living/simple_animal/hostile/abnormality/red_shoes/Initialize()
@@ -254,7 +277,7 @@
 			qdel(parasite_slot)
 		user.status_flags |= GODMODE
 		user.remove_status_effect(/datum/status_effect/panicked_type)
-		//For some god forsaken reason, appearance doesn't give a shit if an overlay was removed unless there's a delay. UNLESS this is use. Thank you BYOND
+		//For some god forsaken reason, appearance doesn't give a shit if an overlay was removed unless there's a delay. UNLESS this is used. Thank you BYOND
 		COMPILE_OVERLAYS(user)
 		ADD_TRAIT(user, TRAIT_NOBREATH, type)
 		ADD_TRAIT(user, TRAIT_INCAPACITATED, type)
@@ -305,6 +328,7 @@
 	second_foot.core_enabled = TRUE
 	second_foot = null
 	return
+
 /mob/living/simple_animal/hostile/abnormality/red_shoes/Found(atom/A)//The solo breach generally sticks together
 	if(istype(A, /mob/living/simple_animal/hostile/aminion/red_shoe))
 		var/mob/living/simple_animal/hostile/aminion/red_shoe/S = A
