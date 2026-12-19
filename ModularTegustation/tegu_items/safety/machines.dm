@@ -394,16 +394,18 @@
 
 	var/mob/living/carbon/human/H = M
 
+	H.grab_ghost()
 	if(RevivePreCheck(null, H, H.real_name, H.ckey, H.mind, H.client))
 		to_chat(user, span_warning("You start pulling [H] into the hatchery."))
 		H.notify_ghost_cloning("Your body is being placed in the hatchery!")
-		H.grab_ghost()
 		if(!do_after(user, 4 SECONDS, target = H))
 			return
 		H.grab_ghost()
 		if(!RevivePreCheck(null, H, H.real_name, H.ckey, H.mind, H.client)) // Just to make sure
 			return
 		if(revive_body(H.real_name, H.ckey, TRUE, H))
+			for(var/obj/item/W in H)
+				H.dropItemToGround(W, TRUE, TRUE)
 			playsound(src, 'sound/effects/blobattack.ogg', 60, TRUE)
 			qdel(H)
 
