@@ -11,7 +11,7 @@
 
 /obj/machinery/hatchery
 	name = "prototype hatchery"
-	desc = "A high-tech machine that can bring dead agents back to life."
+	desc = "A high-tech machine that can bring dead agents back to life. Interact with this to see some more info."
 	icon = 'icons/obj/machines/body_preservation.dmi'
 	icon_state = "bpu"
 	var/icon_state_animation = "bpu_animation"
@@ -51,6 +51,9 @@
 		if(!newmob.brainmob)
 			FailureResponse("ERROR: No signs of life.")
 			return
+		if(GetCoreSuppression(/datum/suppression/safety))
+			FailureResponse("ERROR: Machinery is stalled due to anomalous readings.")
+			return FALSE
 		newmob.brainmob.notify_ghost_cloning("Your head is being placed in the hatchery!")
 		newmob.brainmob.grab_ghost()
 		if(RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client))
@@ -67,6 +70,9 @@
 		if(!newmob.brainmob)
 			FailureResponse("ERROR: No signs of life.")
 			return
+		if(GetCoreSuppression(/datum/suppression/safety))
+			FailureResponse("ERROR: Machinery is stalled due to anomalous readings.")
+			return FALSE
 		newmob.brainmob.notify_ghost_cloning("Your brain is being placed in the hatchery!")
 		newmob.brainmob.grab_ghost()
 		if(RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client))
@@ -82,9 +88,6 @@
 		FailureResponse("ERROR: Unknown error. Contact an administrator.")
 
 /obj/machinery/hatchery/proc/RevivePreCheck(obj/item/I, mob/living/carbon/human/H, realname, ckey, mind, client)
-	if(GetCoreSuppression(/datum/suppression/safety))
-		FailureResponse("ERROR: Machinery is stalled due to anomalous readings.")
-		return FALSE
 	if(!stored_bodies[realname])
 		FailureResponse("ERROR: No stored data for [realname].")
 		return FALSE
@@ -121,13 +124,14 @@
 		if(stored_data)
 			if(stored_data["assigned_role"] in list("Agent", "Agent Intern", "Agent Captain"))
 				dat += "<span>Warning: To revive in this manner without a body incurs a [revival_attribute_penalty] attribute penalty to all attributes.<br>"
-				dat += "<span>Additionally EGO gifts will NOT be preserved unless a body or at least a severed head is used.<br>"
+				dat += "<span>Additionally EGO gifts will NOT be preserved unless a body, severed head, or brain is used.<br>"
+				dat += "<span>Respawning this way doesn't cost you a life.<br>"
 			var/tod = stored_data["time_of_death"]
 			var/sec_since_death = (world.time - tod)/10
 			if(sec_since_death < clone_delay_seconds)
 				var/display_time = ceil(clone_delay_seconds - sec_since_death) // whole numbers only for display time
 				dat += "<span>Seconds to cloning remaining: [display_time]<br>"
-				dat += "<span>Revival using a body wih an intact brain has no delay.<br>"
+				dat += "<span>Revival using a body wih an intact brain has a short delay.<br>"
 			else if(LAZYLEN(SSlobotomy_corp.current_ordeals))
 				dat += "<span>You cannot revive this way until the ongoing ordeal has ended!<br>"
 			else
@@ -137,8 +141,10 @@
 	else
 		dat += "<hr>"
 		dat += "Insert subject head, brain, or body to initiate incubation sequence.<br>"
+		dat += "Reviving someone will have a short delay and will <b>subract a life if they are an Agent</b>.<br>"
+		dat += "Once their number of lives reaches 0, <b>they are no longer able to be revived this way</b> until an ordeal is completed.<br>"
 
-	var/datum/browser/popup = new(user, "body_preservation", "Hatchery Interface", 300, 300)
+	var/datum/browser/popup = new(user, "body_preservation", "Hatchery Interface", 300, 400)
 	popup.set_content(dat)
 	popup.open()
 
@@ -148,7 +154,7 @@
 
 	if(href_list["revive"])
 		if(flick_cooldown >= world.time)
-			to_chat(usr, "<span class='notice'>BPU busy.</span>")
+			to_chat(usr, "<span class='notice'>Hatchery busy.</span>")
 			return
 
 		var/mob_name = href_list["revive"]
@@ -258,6 +264,12 @@
 	new_body.updateappearance()
 
 	new_body.ckey = ckey
+	if(!new_body.ckey)
+		log_game("Hatchery: Created a new body for [real_name] without a ckey.")
+		FailureResponse("ERROR: No prior brain activity detected.", real_name)
+		qdel(new_body)
+		return FALSE
+
 	if(job)
 		new_body.mind.assigned_role = job
 	if(old_body)
@@ -294,15 +306,20 @@
 			if(slot_item)
 				old_body.dropItemToGround(slot_item, silent = TRUE)
 				new_body.equip_to_appropriate_slot(slot_item, FALSE, TRUE)
+		//A fail safe in case our agent can't equip something they were holding somehow
+		var/list/old_items = list()
+		for(var/obj/item/I in old_body)
+			if(istype(I, /obj/item/storage/box/hatchery))
+				continue
+			old_items += I
+		if(LAZYLEN(old_items))
+			var/obj/item/storage/box/hatchery/ourbox = new(get_turf(new_body))
+			for(var/obj/item/I in old_items)
+				old_body.dropItemToGround(I, force = TRUE)
+				I.forceMove(ourbox)
+			new_body.put_in_hands(ourbox)
 	else
 		new_body.equipOutfit(/datum/outfit/job/patient)
-
-	if(!new_body.ckey)
-		log_game("Hatchery: Created a new body for [real_name] without a ckey.")
-		FailureResponse("ERROR: No prior brain activity detected.", real_name)
-		qdel(new_body)
-		return FALSE
-	if(!old_body)
 		var/obj/item/card/id/I = new_body.get_idcard()
 		I.assignment = job
 		I.update_label()
@@ -391,6 +408,9 @@
 		to_chat(user, span_warning("[M] is still alive!"))
 		return
 
+	if(GetCoreSuppression(/datum/suppression/safety))
+		FailureResponse("ERROR: Machinery is stalled due to anomalous readings.")
+		return FALSE
 
 	var/mob/living/carbon/human/H = M
 
@@ -404,8 +424,6 @@
 		if(!RevivePreCheck(null, H, H.real_name, H.ckey, H.mind, H.client)) // Just to make sure
 			return
 		if(revive_body(H.real_name, H.ckey, TRUE, H))
-			for(var/obj/item/W in H)
-				H.dropItemToGround(W, TRUE, TRUE)
 			playsound(src, 'sound/effects/blobattack.ogg', 60, TRUE)
 			qdel(H)
 
@@ -419,7 +437,7 @@
 
 /obj/item/storage/box/hatchery
 	name = "hatchery gear recovery box"
-	desc = "A large, bulky box full of goodies."
+	desc = "Keeps your stuff when you die."
 	icon = 'ModularTegustation/Teguicons/refiner.dmi'
 	icon_state = "randomcrate"
 	illustration = null
