@@ -51,9 +51,6 @@
 		if(!newmob.brainmob)
 			FailureResponse("ERROR: No signs of life.")
 			return
-		if(GetCoreSuppression(/datum/suppression/safety))
-			FailureResponse("ERROR: Machinery is stalled due to anomalous readings.")
-			return FALSE
 		newmob.brainmob.notify_ghost_cloning("Your head is being placed in the hatchery!")
 		newmob.brainmob.grab_ghost()
 		if(RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client))
@@ -70,9 +67,6 @@
 		if(!newmob.brainmob)
 			FailureResponse("ERROR: No signs of life.")
 			return
-		if(GetCoreSuppression(/datum/suppression/safety))
-			FailureResponse("ERROR: Machinery is stalled due to anomalous readings.")
-			return FALSE
 		newmob.brainmob.notify_ghost_cloning("Your brain is being placed in the hatchery!")
 		newmob.brainmob.grab_ghost()
 		if(RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client))
@@ -93,6 +87,9 @@
 		return FALSE
 	if(!ckey || !mind)
 		FailureResponse("ERROR: [realname] is totally unresponsive.")
+		return FALSE
+	if(GetCoreSuppression(/datum/suppression/safety))
+		FailureResponse("ERROR: Machinery is stalled due to anomalous readings.")
 		return FALSE
 	if(!client)
 		FailureResponse("ERROR: [realname] is currently unresponsive, but may return.")
@@ -407,10 +404,6 @@
 	if(M.stat != DEAD)
 		to_chat(user, span_warning("[M] is still alive!"))
 		return
-
-	if(GetCoreSuppression(/datum/suppression/safety))
-		FailureResponse("ERROR: Machinery is stalled due to anomalous readings.")
-		return FALSE
 
 	var/mob/living/carbon/human/H = M
 
