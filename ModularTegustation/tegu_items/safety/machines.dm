@@ -350,6 +350,7 @@
 				if(!(ckey in player_lives))
 					player_lives[ckey] = 3
 				player_lives[ckey]--
+				say("Remaining lives: [player_lives[ckey]]")
 		// Manually add penalty, in respect to minimum attribute levels.
 		if(!nopenalty)
 			new_body.adjust_all_attribute_levels(revival_attribute_penalty)
