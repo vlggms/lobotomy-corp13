@@ -1943,7 +1943,6 @@
 		return ..()
 	PowerReset(user)
 	current_holder = null
-	user.remove_movespeed_modifier(/datum/movespeed_modifier/anchor)
 	return ..()
 
 //Dropped setup
@@ -1974,15 +1973,16 @@
 		user.add_movespeed_modifier(/datum/movespeed_modifier/anchor)
 		throwforce = 80
 		to_chat(user,span_warning("You put your strength behind this attack."))
-		power_timer = addtimer(CALLBACK(src, PROC_REF(PowerReset)), 3 SECONDS, TIMER_STOPPABLE)//prevents storing 3 powered up anchors and unloading all of them at once
+		power_timer = addtimer(CALLBACK(src, PROC_REF(PowerReset), user), 3 SECONDS, TIMER_STOPPABLE)//prevents storing 3 powered up anchors and unloading all of them at once
 
 /obj/item/ego_weapon/blind_obsession/proc/PowerReset(mob/user)
-	to_chat(user, span_warning("You lose your balance while holding [src]."))
 	charged = FALSE
 	throwforce = 60
 	deltimer(power_timer)
-	user.remove_movespeed_modifier(/datum/movespeed_modifier/anchor)
 	thrown = FALSE
+	if(user)
+		to_chat(user, span_warning("You lose your balance while holding [src]."))
+		user.remove_movespeed_modifier(/datum/movespeed_modifier/anchor)
 
 /obj/item/ego_weapon/blind_obsession/on_thrown(mob/living/carbon/user, atom/target)//No, clerks cannot hilariously kill others with this
 	if(!CanUseEgo(user))
@@ -1990,13 +1990,13 @@
 	if(user.get_inactive_held_item())
 		to_chat(user, span_notice("You cannot throw [src] with only one hand!"))
 		return
+	deltimer(power_timer)
 	thrown = TRUE
-	user.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/anchor, multiplicative_slowdown = 0)
+	user.remove_movespeed_modifier(/datum/movespeed_modifier/anchor)
 	return ..()
 
 /obj/item/ego_weapon/blind_obsession/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	. = ..()
-	deltimer(power_timer)
 	playsound(src, 'sound/weapons/ego/hammer.ogg', 300, FALSE, 9)
 	if(charged)
 		var/damage = 40
@@ -2009,7 +2009,7 @@
 				if(!ismob(thrownby))
 					continue
 				thrownby.HurtInTurf(T, list(thrownby), damage, RED_DAMAGE, attack_type = (ATTACK_TYPE_RANGED | ATTACK_TYPE_SPECIAL))
-			PowerReset(thrownby)
+			PowerReset()
 
 /datum/movespeed_modifier/anchor
 	multiplicative_slowdown = 1.5

@@ -10,8 +10,6 @@
 	//slow down stuff
 	var/should_slow = FALSE
 	var/wielded_slow_down = 1.75
-	var/current_slow_down = 0
-	var/wielded_anti_justice_multiplier = 1
 	//holder stuff and unwield stuff
 	var/mob/current_holder
 	var/two_hands_required = FALSE
@@ -82,17 +80,13 @@
 
 /obj/item/ego_weapon/wield/proc/DualWieldAttack(mob/living/target, mob/living/user)
 
-/obj/item/ego_weapon/wield/proc/UserMoved(mob/user)
-	SIGNAL_HANDLER
-	user.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/wield, multiplicative_slowdown = current_slow_down)
-
 /obj/item/ego_weapon/wield/proc/OnWield(obj/item/source, mob/user)
 	SIGNAL_HANDLER
 	wielded = TRUE
 	attack_speed = wielded_attack_speed
 	reach = wielded_reach
 	if(should_slow)
-		user.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/wield, multiplicative_slowdown = current_slow_down)
+		user.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/wield, multiplicative_slowdown = wielded_slow_down)
 	if(should_unwield_cooldown)
 		unwield_cooldown = unwield_time + world.time
 
