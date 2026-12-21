@@ -60,7 +60,8 @@
 	animate(alpha = 0, time = 10)
 
 /datum/movespeed_modifier/borrowed_time
-	multiplicative_slowdown = -0.5
+	multiplicative_slowdown = 0.75
+	flags = IS_ACTUALLY_MULTIPLICATIVE
 
 /datum/status_effect/time_debt
 	id = "time_debt"
@@ -87,3 +88,4 @@
 
 /datum/movespeed_modifier/time_debt
 	multiplicative_slowdown = 1.25
+	flags = IS_ACTUALLY_MULTIPLICATIVE

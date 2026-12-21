@@ -568,7 +568,8 @@
 	return ..()
 
 /datum/movespeed_modifier/slimed
-	multiplicative_slowdown = 1
+	multiplicative_slowdown = 1.5
+	flags = IS_ACTUALLY_MULTIPLICATIVE
 	variable = FALSE
 
 #undef STATUS_EFFECT_SLIMED

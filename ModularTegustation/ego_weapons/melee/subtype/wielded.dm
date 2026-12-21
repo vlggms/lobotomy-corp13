@@ -9,9 +9,7 @@
 	var/wielded_reach = 1
 	//slow down stuff
 	var/should_slow = FALSE
-	var/wielded_slow_down = 1.5
-	var/current_slow_down = 0
-	var/wielded_anti_justice_multiplier = 1
+	var/wielded_slow_down = 1.75
 	//holder stuff and unwield stuff
 	var/mob/current_holder
 	var/two_hands_required = FALSE
@@ -47,11 +45,13 @@
 	if(!user)
 		return
 	current_holder = user
-	RegisterSignal(current_holder, COMSIG_MOVABLE_MOVED, PROC_REF(UserMoved))
 
 //Destroy setup
 /obj/item/ego_weapon/wield/Destroy(force)
-	dropped(current_holder)
+	if(!current_holder)
+		return ..()
+	on_unwield(src, current_holder)
+	current_holder = null
 	return ..()
 
 //Dropped setup
@@ -59,9 +59,6 @@
 	. = ..()
 	if(!current_holder)
 		return
-	UnregisterSignal(current_holder, COMSIG_MOVABLE_MOVED)
-	current_slow_down = 0
-	current_holder.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/wield, multiplicative_slowdown = 0)
 	on_unwield(src,current_holder)
 	current_holder = null
 
@@ -83,29 +80,24 @@
 
 /obj/item/ego_weapon/wield/proc/DualWieldAttack(mob/living/target, mob/living/user)
 
-/obj/item/ego_weapon/wield/proc/UserMoved(mob/user)
-	SIGNAL_HANDLER
-	user.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/wield, multiplicative_slowdown = current_slow_down)
-
 /obj/item/ego_weapon/wield/proc/OnWield(obj/item/source, mob/user)
 	SIGNAL_HANDLER
 	wielded = TRUE
 	attack_speed = wielded_attack_speed
 	reach = wielded_reach
-	var/userjust = (get_modified_attribute_level(user, JUSTICE_ATTRIBUTE))
 	if(should_slow)
-		current_slow_down = wielded_slow_down + (wielded_anti_justice_multiplier * userjust/JUSTICE_MOVESPEED_DIVISER)//cuts justice speed scaling also
+		user.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/wield, multiplicative_slowdown = wielded_slow_down)
 	if(should_unwield_cooldown)
 		unwield_cooldown = unwield_time + world.time
 
 /obj/item/ego_weapon/wield/proc/on_unwield(obj/item/source, mob/user)
 	SIGNAL_HANDLER
+	current_holder.remove_movespeed_modifier(/datum/movespeed_modifier/wield)
 	wielded = FALSE
 	attack_speed = initial(attack_speed)
 	reach = initial(reach)
-	current_slow_down = 0
 
 /datum/movespeed_modifier/wield
-
-	multiplicative_slowdown = 0
+	multiplicative_slowdown = 1
+	flags = IS_ACTUALLY_MULTIPLICATIVE
 	variable = TRUE

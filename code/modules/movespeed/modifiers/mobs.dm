@@ -121,6 +121,7 @@
 //LC13 Movespeeds
 /datum/movespeed_modifier/justice_attribute
 	variable = TRUE
+	flags = IS_ACTUALLY_MULTIPLICATIVE
 	multiplicative_slowdown = 0
 
 /datum/movespeed_modifier/hostile_stamina_loss
