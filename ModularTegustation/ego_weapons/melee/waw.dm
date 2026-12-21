@@ -1922,7 +1922,6 @@
 							FORTITUDE_ATTRIBUTE = 80
 							)
 	var/charged
-	var/speed_slowdown = 0
 	var/mob/current_holder
 	var/power_timer
 	var/thrown = FALSE
@@ -1937,17 +1936,14 @@
 		dropped(user)
 	else
 		current_holder = user //If it's going into our hands, then we wanna register the signal and register as the holder
-		RegisterSignal(current_holder, COMSIG_MOVABLE_MOVED, PROC_REF(UserMoved))
 
 //Destroy setup
 /obj/item/ego_weapon/blind_obsession/Destroy(mob/user)
 	if(!user)
 		return ..()
-	speed_slowdown = 0
-	UnregisterSignal(current_holder, COMSIG_MOVABLE_MOVED)
 	PowerReset(user)
 	current_holder = null
-	user.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/anchor, multiplicative_slowdown = 0)
+	user.remove_movespeed_modifier(/datum/movespeed_modifier/anchor)
 	return ..()
 
 //Dropped setup
@@ -1955,17 +1951,10 @@
 	. = ..()
 	if(!user)
 		return
-	speed_slowdown = 0
-	if(current_holder) //This check wouldn't need to exist but P Corp items call dropped() when we remove an item from them, and it will runtime if we don't check here
-		UnregisterSignal(current_holder, COMSIG_MOVABLE_MOVED)
 	if(!thrown)
 		PowerReset(user)
 	current_holder = null
-	user.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/anchor, multiplicative_slowdown = 0)
-
-/obj/item/ego_weapon/blind_obsession/proc/UserMoved(mob/user)
-	SIGNAL_HANDLER
-	user.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/anchor, multiplicative_slowdown = speed_slowdown)
+	user.remove_movespeed_modifier(/datum/movespeed_modifier/anchor)
 
 /obj/item/ego_weapon/blind_obsession/CanUseEgo(mob/living/user)
 	. = ..()
@@ -1982,7 +1971,7 @@
 		return
 	if(do_after(user, 12, src))
 		charged = TRUE
-		speed_slowdown = 1
+		user.add_movespeed_modifier(/datum/movespeed_modifier/anchor)
 		throwforce = 80
 		to_chat(user,span_warning("You put your strength behind this attack."))
 		power_timer = addtimer(CALLBACK(src, PROC_REF(PowerReset)), 3 SECONDS, TIMER_STOPPABLE)//prevents storing 3 powered up anchors and unloading all of them at once
@@ -1990,7 +1979,6 @@
 /obj/item/ego_weapon/blind_obsession/proc/PowerReset(mob/user)
 	to_chat(user, span_warning("You lose your balance while holding [src]."))
 	charged = FALSE
-	speed_slowdown = 0
 	throwforce = 60
 	deltimer(power_timer)
 	thrown = FALSE
@@ -2023,7 +2011,7 @@
 			PowerReset(thrownby)
 
 /datum/movespeed_modifier/anchor
-	multiplicative_slowdown = 0
+	multiplicative_slowdown = 1.5
 	variable = TRUE
 
 /obj/item/ego_weapon/abyssal_route

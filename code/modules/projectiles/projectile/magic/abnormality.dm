@@ -141,7 +141,8 @@
 
 /datum/movespeed_modifier/clowned
 	variable = TRUE
-	multiplicative_slowdown = 1.5
+	multiplicative_slowdown = 1.75
+	flags = IS_ACTUALLY_MULTIPLICATIVE
 
 /obj/projectile/clown_throw_rcorp
 	name = "blade"

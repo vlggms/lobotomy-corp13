@@ -1181,5 +1181,6 @@
 	return is_reloading
 
 /datum/movespeed_modifier/reloading
-	multiplicative_slowdown = 1
+	multiplicative_slowdown = 1.5
+	flags = IS_ACTUALLY_MULTIPLICATIVE
 	variable = TRUE

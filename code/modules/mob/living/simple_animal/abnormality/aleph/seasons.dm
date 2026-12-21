@@ -1130,7 +1130,7 @@
 		return
 	if(L.has_status_effect(STATUS_EFFECT_FREEZING))
 		return
-	var/randomslowdown = rand(0.5,1)
+	var/randomslowdown = rand(1.25,1.5)
 	L.apply_status_effect(STATUS_EFFECT_FREEZING)
 	L.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/freezing, multiplicative_slowdown = randomslowdown)
 	to_chat(L, span_warning("The freezing wind chills your bones!"))

@@ -1350,7 +1350,8 @@
 //Slowdown on stack, prepares tremor burst
 /datum/status_effect/stacking/lc_tremor/on_apply()
 	. = ..()
-	owner.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/tremor, multiplicative_slowdown = stacks * 0.4)
+	var/slowdown = 1 + (stacks * 0.15)
+	owner.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/tremor, multiplicative_slowdown = slowdown)
 
 /datum/status_effect/stacking/lc_tremor/on_remove()
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/tremor)
@@ -1358,7 +1359,8 @@
 
 /datum/status_effect/stacking/lc_tremor/add_stacks(stacks)
 	. = ..()
-	owner.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/tremor, multiplicative_slowdown = stacks * 0.4)
+	var/slowdown = 1 + (stacks * 0.15)
+	owner.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/tremor, multiplicative_slowdown = slowdown)
 
 /datum/status_effect/stacking/lc_tremor/can_have_status()
 	return (owner.stat != DEAD || !(owner.status_flags & GODMODE))
@@ -1377,7 +1379,7 @@
 		owner.Knockdown(stacks)
 		qdel(src)
 		return
-	owner.adjustBruteLoss(5 * stacks)
+	owner.adjustBruteLoss(2 * stacks)
 	qdel(src)
 
 //Mob Proc
@@ -1398,6 +1400,7 @@
 
 /datum/movespeed_modifier/tremor
 	multiplicative_slowdown = 0
+	flags = IS_ACTUALLY_MULTIPLICATIVE
 	variable = TRUE
 
 /* TL;DR its LC_BURN but looks at black armor */

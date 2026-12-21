@@ -409,7 +409,8 @@
 		M.vomit(20, TRUE, TRUE, 1, FALSE, FALSE, FALSE, TRUE) //copied from vomitting extra organs
 
 /datum/movespeed_modifier/reagent/ichor_boost
-	multiplicative_slowdown = -0.25
+	flags = IS_ACTUALLY_MULTIPLICATIVE
+	multiplicative_slowdown = 0.8
 
 /datum/reagent/medicine/theonic_gold //from needle
 	name = "Theonic gold"
@@ -447,6 +448,7 @@
 
 /datum/movespeed_modifier/petrify_partial
 	variable = TRUE
+	flags = IS_ACTUALLY_MULTIPLICATIVE
 	multiplicative_slowdown = 2
 
 	//Effects

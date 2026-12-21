@@ -340,3 +340,4 @@
 /datum/movespeed_modifier/unrequited_slowdown
 	variable = TRUE
 	multiplicative_slowdown = 2
+	flags = IS_ACTUALLY_MULTIPLICATIVE
