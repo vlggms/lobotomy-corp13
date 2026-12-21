@@ -53,8 +53,6 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 	work_start_lines = list("The ribbons dangle down from %ABNO splendidly whilst the employees previously ensnared dingle like macabre fruits.")
 	late_work_lines = list("Let's all dangle down.", "A prudent mind is a terrible thing indeed.", "Did you really think a strong mentality could keep you safe from every Abnormality?")
 
-	var/list/delirious_people = list()
-	var/list/entangled_people = list()
 	//We want to make sure we don't cause someone to instantly panic after it "breaches"
 	var/safe = FALSE
 
@@ -63,9 +61,11 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 	for(var/turf/open/T in range(1, src)) // fill its cell with roots
 		new/obj/effect/dingle_roots(T)
 
-/mob/living/simple_animal/hostile/abnormality/dingledangle/examine(mob/living/user)
-	if(user.has_status_effect(STATUS_EFFECT_DANGLE))
-		desc = "A cone that goes up to the ceiling with a ribbon tied around it. Bodies are strung up around it, seeming to be tied to the ceiling."
+/mob/living/simple_animal/hostile/abnormality/dingledangle/examine(mob/user)
+	if(isliving(user))
+		var/mob/living/L = user
+		if(L.has_status_effect(STATUS_EFFECT_DANGLE))
+			desc = "A cone that goes up to the ceiling with a ribbon tied around it. Bodies are strung up around it, seeming to be tied to the ceiling."
 	. = ..()
 	desc = initial(desc)
 
@@ -275,7 +275,7 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 	status_holder.physiology.white_mod *= 1.3
 	if(status_holder.sanity_lost)
 		qdel(src)
-		return
+		return FALSE
 	for(var/mob/living/simple_animal/hostile/abnormality/dingledangle/M in GLOB.mob_living_list)
 		var/image/A = image('ModularTegustation/Teguicons/64x96.dmi', M, "dangle_delirious")
 		A.override = 1
