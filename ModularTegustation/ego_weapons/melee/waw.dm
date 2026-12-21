@@ -1981,6 +1981,7 @@
 	charged = FALSE
 	throwforce = 60
 	deltimer(power_timer)
+	user.remove_movespeed_modifier(/datum/movespeed_modifier/anchor)
 	thrown = FALSE
 
 /obj/item/ego_weapon/blind_obsession/on_thrown(mob/living/carbon/user, atom/target)//No, clerks cannot hilariously kill others with this
