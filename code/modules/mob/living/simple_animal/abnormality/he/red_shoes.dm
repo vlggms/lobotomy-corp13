@@ -91,7 +91,6 @@
 	var/finishing = FALSE
 	var/datum/looping_sound/redshoes_ambience/soundloop
 	var/numbermarked = 0//default amount of people that get possessed
-	var/steppy = 0
 	var/say_chance = 7
 
 //*** Simple Mob Procs ***//
@@ -519,7 +518,6 @@
 	move_to_delay = 3
 	threat_level = HE_LEVEL
 	score_divider = 2
-	var/steppy = 0
 	var/core_enabled = FALSE
 
 /mob/living/simple_animal/hostile/aminion/red_shoe/AttackingTarget(atom/attacked_target)
