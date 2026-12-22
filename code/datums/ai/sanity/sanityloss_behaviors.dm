@@ -14,6 +14,8 @@
 /datum/ai_behavior/say_line/insanity_lines/insanity_wander/perform(delta_time, datum/ai_controller/controller)
 	. = ..()
 	var/mob/living/living_pawn = controller.pawn
+	if(HAS_TRAIT(living_pawn, TRAIT_CLERK_PANIC))
+		return
 	var/sanity_damage = get_user_level(living_pawn)//This is how it is calculated in LC
 	for(var/mob/living/carbon/human/H in view(9, living_pawn))
 		if(H == living_pawn)
