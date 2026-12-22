@@ -144,7 +144,6 @@
 		REMOVE_TRAIT(H, TRAIT_INCAPACITATED, type)
 		REMOVE_TRAIT(H, TRAIT_IMMOBILIZED, type)
 		REMOVE_TRAIT(H, TRAIT_HANDS_BLOCKED, type)
-		H.status_flags &= ~GODMODE
 		H.say(pick(death_lines))
 		H.adjustBruteLoss(500)//the host dies
 		var/obj/item/bodypart/l_foot = H.get_bodypart(BODY_ZONE_L_LEG)//Feet are defined as BODY_ZONE_PRECISE_L_FOOT. Does the dismember proc not affect them?
@@ -172,7 +171,6 @@
 		REMOVE_TRAIT(H, TRAIT_INCAPACITATED, type)
 		REMOVE_TRAIT(H, TRAIT_IMMOBILIZED, type)
 		REMOVE_TRAIT(H, TRAIT_HANDS_BLOCKED, type)
-		H.status_flags &= ~GODMODE
 		H.say(pick(death_lines))
 		H.adjustBruteLoss(500)//the host dies
 		var/obj/item/bodypart/l_foot = H.get_bodypart(BODY_ZONE_L_LEG)//Feet are defined as BODY_ZONE_PRECISE_L_FOOT. Does the dismember proc not affect them?
