@@ -272,7 +272,7 @@
 	set waitfor = FALSE
 	var/turf/target_turf = get_turf(target)
 	var/damage_dealt = ranged_damage * force_multiplier * get_attack_multiplier(user)
-	playsound(target_turf, 'sound/abnormalities/nihil/attack.ogg', 20, FALSE)
+	playsound(target_turf, 'sound/abnormalities/nihil/attack.ogg', 35, FALSE)
 	new /obj/effect/temp_visual/guardian/phase(target_turf)
 	sleep(4)
 	new /obj/effect/temp_visual/guardian/phase/out(target_turf)
@@ -308,6 +308,23 @@
 			if(V.stacks < stack_cap)
 				V.add_stacks(debuff_stacks)
 				L.OtherDamageEffect(debuff_stacks, "void")
+
+/obj/item/ego_weapon/ranged/nihil/PassiveReload(mob/user)
+	if(show_passive_message)
+		show_passive_message = FALSE
+		playsound(src, reload_start_sound, 25, TRUE)
+
+	deltimer(passive_reload_timer)
+	OnReload(user)
+	if(ammo_on_reload)
+		shotsleft = min(shotsleft + ammo_on_reload, max_shots)
+	else
+		shotsleft = max_shots
+	UpdateAmmoCounter()
+	if(shotsleft < max_shots)
+		passive_reload_timer = addtimer(CALLBACK(src, PROC_REF(PassiveReload), user), reloadtime, TIMER_STOPPABLE)
+	else
+		passive_reload_timer = null
 
 //A fake version of Void Status
 //Decrease damage
