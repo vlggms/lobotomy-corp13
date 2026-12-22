@@ -1167,7 +1167,8 @@
 
 /obj/item/ego_weapon/shield/despair_nihil/EnableBlock(mob/living/carbon/human/user)
 	block_duration = initial(block_duration)
-	reductions = initial(reductions)
+	for(var/i = 1 to 3)
+		reductions[i] = initial(reductions[i])
 	var/obj/item/clothing/suit/armor/ego_gear/despair_nihil/Z = user.get_item_by_slot(ITEM_SLOT_OCLOTHING)
 	if(!istype(Z) || user.has_status_effect(/datum/status_effect/despair_nihil))
 		calculate_resistances_list()
@@ -1187,7 +1188,8 @@
 			if(friend_count >= 3)
 				break
 	user.apply_status_effect(/datum/status_effect/despair_nihil)
-	reductions = list(armor_boost, armor_boost, armor_boost, 60)
+	for(var/i = 1 to 3)
+		reductions[i] = armor_boost
 	if(friend_count > 0)
 		user.playsound_local(get_turf(user), 'sound/abnormalities/despairknight/gift.ogg', 50, 0)
 	calculate_resistances_list()
