@@ -272,7 +272,7 @@
 	set waitfor = FALSE
 	var/turf/target_turf = get_turf(target)
 	var/damage_dealt = ranged_damage * force_multiplier * get_attack_multiplier(user)
-	playsound(target_turf, 'sound/abnormalities/nihil/attack.ogg', 35, FALSE)
+	playsound(target_turf, 'sound/abnormalities/nihil/attack.ogg', 20, FALSE)
 	new /obj/effect/temp_visual/guardian/phase(target_turf)
 	sleep(4)
 	new /obj/effect/temp_visual/guardian/phase/out(target_turf)
@@ -288,7 +288,7 @@
 		if(user.faction_check_mob(L))
 			if(powers[1] == "hearts")
 				continue
-			mult = 0.3
+			mult = 0.2
 		if(L.stat == DEAD)
 			continue
 		L.deal_split_damage(damage_dealt * mult, ranged_damage_type, user, attack_type = (ATTACK_TYPE_RANGED), flags = (DAMAGE_WHITE_HEALABLE))
