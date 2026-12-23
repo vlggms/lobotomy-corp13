@@ -24,10 +24,9 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 		ABNORMALITY_WORK_ATTACHMENT = 50,
 		ABNORMALITY_WORK_REPRESSION = 40,
 	)
-	start_qliphoth = 3
 	pixel_x = -16
 	base_pixel_x = -16
-	work_damage_upper = 3
+	work_damage_upper = 4
 	work_damage_lower = 2
 	work_damage_type = WHITE_DAMAGE
 	chem_type = /datum/reagent/abnormality/sin/envy
@@ -53,6 +52,8 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 	work_start_lines = list("The ribbons dangle down from %ABNO splendidly whilst the employees previously ensnared dingle like macabre fruits.")
 	late_work_lines = list("Let's all dangle down.", "A prudent mind is a terrible thing indeed.", "Did you really think a strong mentality could keep you safe from every Abnormality?")
 
+	var/delirium_cooldown
+	var/delirium_cooldown_time = 5 MINUTES
 	//We want to make sure we don't cause someone to instantly panic after it "breaches"
 	var/safe = FALSE
 
@@ -69,29 +70,25 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 	. = ..()
 	desc = initial(desc)
 
-/mob/living/simple_animal/hostile/abnormality/dingledangle/Initialize()
+/mob/living/simple_animal/hostile/abnormality/dingledangle/ObservationResult(mob/living/carbon/human/user, success, reply)
 	. = ..()
-	RegisterSignal(SSdcs, COMSIG_GLOB_ABNORMALITY_BREACH, PROC_REF(OnAbnoBreach))
-
-/mob/living/simple_animal/hostile/abnormality/dingledangle/proc/OnAbnoBreach(datum/source, mob/living/simple_animal/hostile/abnormality/abno)
-	SIGNAL_HANDLER
-	if(!IsContained())
-		return
-	if(istype(abno, /mob/living/simple_animal/hostile/abnormality/punishing_bird))
-		return
-	if(istype(abno, /mob/living/simple_animal/hostile/abnormality/training_rabbit))
-		return
-	datum_reference.qliphoth_change(-1)
+	var/static/gave_armor = FALSE
+	if(success)
+		if(!gave_armor)
+			gave_armor = TRUE
+			new /obj/item/clothing/suit/armor/ego_gear/he/lutemis(get_turf(user))
 
 /mob/living/simple_animal/hostile/abnormality/dingledangle/PostWorkEffect(mob/living/carbon/human/user, work_type, pe, work_time, canceled)
 	if(get_attribute_level(user, PRUDENCE_ATTRIBUTE) >= 60 && work_type != ABNORMALITY_WORK_INSIGHT)
 		user.adjustSanityLoss(user.maxSanity)
 	if(user.sanity_lost)
-		user.apply_status_effect(STATUS_EFFECT_DANGLE)
+		QDEL_NULL(user.ai_controller)
+		user.ai_controller = /datum/ai_controller/insane/dingle_possess
+		user.InitializeAIController()
+		user.apply_status_effect(/datum/status_effect/panicked_type/dingle)
 	return ..()
 
-/mob/living/simple_animal/hostile/abnormality/dingledangle/ZeroQliphoth(mob/living/carbon/human/user)
-	datum_reference.qliphoth_change(3)
+/mob/living/simple_animal/hostile/abnormality/dingledangle/proc/InflictDelirium()
 	safe = TRUE
 	var/list/targets = list()
 	var/turf/self_turf = get_turf(src)
@@ -125,23 +122,20 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 				continue
 			targets += H
 	if(LAZYLEN(targets))
-		var/mob/living/target = pick(targets)
+		var/mob/living/carbon/human/target = pick(targets)
 		target.apply_status_effect(STATUS_EFFECT_DANGLE)
-
-/mob/living/simple_animal/hostile/abnormality/dingledangle/NeutralEffect(mob/living/carbon/human/user, work_type, pe)
-	. = ..()
-	if(prob(30))
-		datum_reference.qliphoth_change(-1)
-	return
-
-/mob/living/simple_animal/hostile/abnormality/dingledangle/FailureEffect(mob/living/carbon/human/user, work_type, pe)
-	. = ..()
-	datum_reference.qliphoth_change(-1)
+		if(target in view(5, src))
+			target.apply_status_effect(/datum/status_effect/panicked_lvl_2)
+			to_chat(target, span_danger("Is it... breaching?"))
 
 /mob/living/simple_animal/hostile/abnormality/dingledangle/Life()
 	. = ..()
 	if(IsContained())
 		CheckView()
+		if(delirium_cooldown > world.time)
+			return
+		delirium_cooldown = world.time + delirium_cooldown_time
+		InflictDelirium()
 
 /mob/living/simple_animal/hostile/abnormality/dingledangle/proc/CheckView()
 	var/list/humans = list()
@@ -156,7 +150,12 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 			return
 		for(var/mob/living/carbon/human/H in humans)
 			H.adjustSanityLoss(H.maxSanity)
-		safe = TRUE // Set safe again to prevent something from going wrong.
+			if(H.sanity_lost)
+				QDEL_NULL(H.ai_controller)
+				H.ai_controller = /datum/ai_controller/insane/dingle_possess
+				H.InitializeAIController()
+				H.apply_status_effect(/datum/status_effect/panicked_type/dingle)
+			safe = TRUE // Set safe again to prevent something from going wrong.
 		return
 	safe = FALSE
 
@@ -255,7 +254,7 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 
 /atom/movable/screen/alert/status_effect/dangle
 	name = "Delirious"
-	desc = "Your weakened mental state is causing you to see, hear things, and take extra WHITE damage!"
+	desc = "You feel like something is breaching..."
 	icon = 'ModularTegustation/Teguicons/status_sprites.dmi'
 	icon_state = "delirious"
 
@@ -264,7 +263,6 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 	status_type = STATUS_EFFECT_UNIQUE
 	duration = 2 MINUTES
 	alert_type = /atom/movable/screen/alert/status_effect/dangle
-	var/tries = 0
 	var/list/dingles = list()
 
 /datum/status_effect/dangle/on_apply()
@@ -272,10 +270,10 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 	if(!ishuman(owner))
 		return
 	var/mob/living/carbon/human/status_holder = owner
-	status_holder.physiology.white_mod *= 1.3
 	if(status_holder.sanity_lost)
 		qdel(src)
 		return FALSE
+	RegisterSignal(owner, COMSIG_HUMAN_INSANE, PROC_REF(Remove))
 	for(var/mob/living/simple_animal/hostile/abnormality/dingledangle/M in GLOB.mob_living_list)
 		var/image/A = image('ModularTegustation/Teguicons/64x96.dmi', M, "dangle_delirious")
 		A.override = 1
@@ -283,35 +281,19 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 			dingles |= A
 			status_holder.client.images |= A
 
-/datum/status_effect/dangle/tick()
-	. = ..()
-	if(!ishuman(owner))
-		return
-	//It should cause a hallucination eventually without spamming it.
-	if(tries >= 5 && (prob(3) || tries >= 30))
-		tries = 0
-		var/halpick = pickweight(GLOB.dingle_hallucination_list)
-		new halpick(owner, FALSE)
-	else
-		tries ++
-	var/mob/living/carbon/human/status_holder = owner
-	if(status_holder.sanity_lost)
-		qdel(src)
+/datum/status_effect/dangle/proc/Remove()
+	SIGNAL_HANDLER
+	qdel(src)
 
 /datum/status_effect/dangle/on_remove()
 	. = ..()
 	if(!ishuman(owner))
 		return
+	UnregisterSignal(owner, COMSIG_HUMAN_INSANE)
 	var/mob/living/carbon/human/status_holder = owner
 	for(var/image/I in dingles)
 		if(status_holder.client)
 			status_holder.client.images.Remove(I)
-	status_holder.physiology.white_mod /= 1.3
-	if(status_holder.sanity_lost)
-		QDEL_NULL(owner.ai_controller)
-		status_holder.ai_controller = /datum/ai_controller/insane/dingle_possess
-		status_holder.InitializeAIController()
-		owner.apply_status_effect(/datum/status_effect/panicked_type/dingle)
 
 //***Custom Panic Definiton***
 /datum/status_effect/panicked_type/dingle
