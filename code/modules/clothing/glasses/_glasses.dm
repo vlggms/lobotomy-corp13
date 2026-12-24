@@ -97,6 +97,7 @@
 	vision_flags = SEE_TURFS
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	glass_colour_type = /datum/client_colour/glass_colour/lightgreen
+	custom_price = 500
 
 /obj/item/clothing/glasses/meson/equipped(mob/user, slot)
 	. = ..()
@@ -133,6 +134,7 @@
 	attack_verb_simple = list("slice")
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	sharpness = SHARP_EDGED
+	custom_price = 600
 
 /obj/item/clothing/glasses/science
 	name = "science goggles"

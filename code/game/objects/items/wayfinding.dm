@@ -250,6 +250,7 @@
 	var/owner = null
 	var/list/beacons = list()
 	var/roundstart = FALSE
+	custom_price = 1
 
 /obj/item/pinpointer/wayfinding/attack_self(mob/living/user)
 	if(active)

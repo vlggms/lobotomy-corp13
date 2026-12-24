@@ -299,8 +299,9 @@
 
 			//Give some lob
 			var/mult = 1
-			if (GetFacilityUpgradeValue(UPGRADE_RECORDS_2))
-				mult = 1.5
+			if(GetFacilityUpgradeValue(UPGRADE_LOB_POINT))
+				var/modifier = (GetFacilityUpgradeValue(UPGRADE_LOB_POINT) * 0.1)
+				mult = (1 + modifier)
 			if(SSabnormality_queue.rooms_start)//Fixes an Enkephalin Rush runtime
 				SSlobotomy_corp.AddLobPoints(MAX_ABNO_LOB_POINTS / SSabnormality_queue.rooms_start * mult, "Abnormality Understanding")
 			else

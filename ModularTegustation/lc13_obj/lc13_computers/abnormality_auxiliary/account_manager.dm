@@ -1,37 +1,28 @@
 // The console "pages" available
 #define CORE_SUPPRESSIONS "Core Suppression"
-#define FACILITY_UPGRADES "Facility Upgrades"
 
 // Console for all the random managerial stuff like calling rabbits or starting core suppressions
-/obj/machinery/computer/abnormality_auxiliary
-	name = "auxiliary managerial console"
+/obj/machinery/computer/abnormality_auxiliary/manager
+	name = "architecture team console"
 	desc = "Used for various optional actions available to manager."
 	resistance_flags = INDESTRUCTIBLE
 	icon_screen = "aux"
 	/// Currently selected console page
-	var/page = CORE_SUPPRESSIONS
+	page = CORE_SUPPRESSIONS
 	/// All possible pages
-	var/list/all_pages = list(
+	all_pages = list(
 		CORE_SUPPRESSIONS,
 		FACILITY_UPGRADES,
 	)
 	var/datum/suppression/selected_core_type = null
+	tgui_interface = "CargoConsoleManager"
 
-/obj/machinery/computer/abnormality_auxiliary/Initialize()
-	. = ..()
-	GLOB.lobotomy_devices += src
-	flags_1 |= NODECONSTRUCT_1
-
-/obj/machinery/computer/abnormality_auxiliary/Destroy()
-	GLOB.lobotomy_devices -= src
-	return ..()
-
-/obj/machinery/computer/abnormality_auxiliary/ui_interact(mob/user, datum/tgui/ui)
+/obj/machinery/computer/abnormality_auxiliary/manager/ui_interact(mob/user, datum/tgui/ui)
 	. = ..()
 	if(user?.client?.prefs.auxiliary_console_tgui == TRUE)
 		ui = SStgui.try_update_ui(user, src, ui)
 		if(!ui)
-			ui = new(user, src, "AuxiliaryManagerConsole")
+			ui = new(user, src, tgui_interface)
 			ui.open()
 			ui.set_autoupdate(TRUE)
 		return
@@ -63,16 +54,14 @@
 			var/list/upgrades_per_category = list(
 				"Bullets" = list(),
 				"Bullet Upgrades" = list(),
-				"Facility" = list(),
-				"Higher-Up Specialization Tier 1" = list(),
-				"Higher-Up Specialization Tier 2" = list(),
-				"Unsorted" = list(),
+				"Manager Specialization Tier 1" = list(),
+				"Manager Specialization Tier 2" = list(),
 			)
 			for(var/datum/facility_upgrade/F in SSlobotomy_corp.upgrades)
 				if(!F.CanShowUpgrade())
 					continue
 				if(!(F.category in upgrades_per_category))
-					upgrades_per_category[F.category] = list()
+					continue
 				upgrades_per_category[F.category] |= F
 			for(var/i = 1 to length(upgrades_per_category))
 				var/cat = upgrades_per_category[i]
@@ -88,12 +77,12 @@
 						dat += "<br>"
 				if(i != length(upgrades_per_category))
 					dat += "<hr>"
-	var/datum/browser/popup = new(user, "abno_auxiliary", "Auxiliary Managerial Console", 480, 640)
+	var/datum/browser/popup = new(user, "abno_auxiliary", "Architecture Team Console", 480, 640)
 	popup.set_content(dat)
 	popup.open()
 	return
 
-/obj/machinery/computer/abnormality_auxiliary/proc/CheckForManager()
+/obj/machinery/computer/abnormality_auxiliary/manager/proc/CheckForManager()
 	for(var/mob/living/carbon/human/H in GLOB.human_list)
 		if(!H.ckey)
 			continue
@@ -101,20 +90,8 @@
 			return TRUE
 	return FALSE
 
-/obj/machinery/computer/abnormality_auxiliary/Topic(href, href_list)
+/obj/machinery/computer/abnormality_auxiliary/manager/Topic(href, href_list)
 	. = ..()
-	if(href_list["switch_style"])
-		if(!usr.client.prefs)
-			return FALSE
-
-		usr.client.prefs.auxiliary_console_tgui = TRUE
-		usr.client.prefs.save_preferences()
-		ui_interact(usr)
-		return TRUE
-
-	if(.)
-		return .
-
 	if(ishuman(usr))
 		usr.set_machine(src)
 		add_fingerprint(usr)
@@ -182,46 +159,8 @@
 			popup.set_content(dat)
 			popup.open()
 			return
-#undef CORE_SUPPRESSIONS
-#undef FACILITY_UPGRADES
 
-// TGUI stuff onwards, all beware ye who enter
-
-// gather all the assets needed for optional decorative stuff
-/datum/asset/simple/sephirah
-	assets = list(
-		// upper layer
-
-		"SEPHIRAH.yellow.png" = icon('icons/obj/plushes.dmi', "malkuth"),
-		"SEPHIRAH.purple.png" = icon('icons/obj/plushes.dmi', "yesod"),
-		"SEPHIRAH.green.png" = icon('icons/obj/plushes.dmi', "netzach"),
-		"SEPHIRAH.orange.png" = icon('icons/obj/plushes.dmi', "hod"),
-
-		// middle layer
-
-		// command overriden
-		"SEPHIRAH.blue.png" = icon('icons/obj/plushes.dmi', "chesed"),
-		"SEPHIRAH.red.png" = icon('icons/obj/plushes.dmi', "gebura"),
-
-		// lower layer
-
-		// extraction overriden
-		"SEPHIRAH.white.png" = icon('icons/obj/plushes.dmi', "hokma"),
-
-		// icon overrides
-
-		"SEPHIRAH.AYIN.png" = icon('icons/obj/plushes.dmi', "ayin"), // fuck you *turns ayin into a sephirah*
-		"SEPHIRAH.TWINS.png" = icon('icons/obj/plushes.dmi', "lisa"),
-		"SEPHIRAH.BINAH.png" = icon('icons/obj/plushes.dmi', "binah"),
-
-	)
-
-/obj/machinery/computer/abnormality_auxiliary/ui_assets(mob/user)
-	return list(
-		get_asset_datum(/datum/asset/simple/sephirah),
-	)
-
-/obj/machinery/computer/abnormality_auxiliary/ui_data(mob/user)
+/obj/machinery/computer/abnormality_auxiliary/manager/ui_data(mob/user)
 	. = ..()
 	var/list/data = list()
 
@@ -232,11 +171,9 @@
 
 	var/list/bullet_upgrades = list()
 	var/list/real_bullet_upgrades = list()
-	var/list/agent_upgrades = list()
 	var/list/abnormality_upgrades = list()
 	var/list/lvl_1_special_upgrades = list()
 	var/list/lvl_2_special_upgrades = list()
-	var/list/you_didnt_give_it_a_proper_category_dammit_upgrades = list()
 
 	for(var/thing in SSlobotomy_corp.upgrades)
 		var/datum/facility_upgrade/upgrade = thing
@@ -266,35 +203,24 @@
 		switch(upgrade_category) // sort them into different lists depending on what category they fit in
 			if("Bullets")
 				bullet_upgrades += upgrade_data
-
 			if("Bullet Upgrades")
 				real_bullet_upgrades += upgrade_data
-
-			if("Agent")
-				agent_upgrades += upgrade_data
-
-			if("Facility")
-				abnormality_upgrades += upgrade_data
-			if("Higher-Up Specialization Tier 1")
+			if("Manager Specialization Tier 1")
 				lvl_1_special_upgrades += upgrade_data
-			if("Higher-Up Specialization Tier 2")
+			if("Manager Specialization Tier 2")
 				lvl_2_special_upgrades += upgrade_data
-			else
-				you_didnt_give_it_a_proper_category_dammit_upgrades += upgrade_data
 
 	data["bullet_upgrades"] = bullet_upgrades
 	data["real_bullet_upgrades"] = real_bullet_upgrades
-	data["agent_upgrades"] = agent_upgrades
 	data["abnormality_upgrades"] = abnormality_upgrades
 	data["lvl1_upgrades"] = lvl_1_special_upgrades
 	data["lvl2_upgrades"] = lvl_2_special_upgrades
-	data["misc_upgrades"] = you_didnt_give_it_a_proper_category_dammit_upgrades
 	// end facility upgrade info
 
 	return data
 
 
-/obj/machinery/computer/abnormality_auxiliary/ui_static_data(mob/user)
+/obj/machinery/computer/abnormality_auxiliary/manager/ui_static_data(mob/user)
 	. = ..()
 	var/list/data = list()
 
@@ -395,11 +321,8 @@
 	return data
 
 
-/obj/machinery/computer/abnormality_auxiliary/ui_act(action, list/params)
+/obj/machinery/computer/abnormality_auxiliary/manager/ui_act(action, list/params)
 	. = ..()
-	if(. && !usr.client.holder) // the usr.client.holder check allows admins to bypass the typical TGUI proximity checks
-		return
-
 	switch(action)
 		if("Switch Style")
 			if(!usr.client.prefs)
@@ -524,36 +447,4 @@
 		else // something bad happened, refresh the data and it hopefully fixes itself
 			update_static_data_for_all_viewers()
 
-/**
- * Logs interactions with the console
- *
- * arguments:
- * (required) console_user = the user that is using the console (usr)
- * (optional) admin_action = if the current action should be restricted for only admins
- * (optional/required) message_override = if set on any value other than FALSE, the logging message will be replaced by it
- */
-/obj/machinery/computer/abnormality_auxiliary/proc/log_action(mob/console_user, admin_action = FALSE, message_override = FALSE)
-	if(!console_user)
-		CRASH("user not provided in (/obj/machinery/computer/abnormality_auxiliary/proc/log_action)")
-
-	if(!admin_action)
-		if(message_override)
-			log_game(message_override)
-			message_admins(message_override)
-			return TRUE
-		else // if you are going to use it on non-admin actions, you need a message because we have actually no clue whats happening
-			CRASH("message_override not set up on a non-admin action within the TGUI auxiliary console whilst its mandatory!")
-
-	var/is_admin = console_user.client.holder
-	if(!is_admin)
-		message_admins("[usr] has used an admin-only option in the auxiliary console TGUI whilst not an admin!")
-		return FALSE
-
-	if(message_override)
-		log_game(message_override)
-		message_admins(message_override)
-		return TRUE
-
-	log_game("[usr] has used admin powers to trigger an admin-only action in the auxiliary console")
-	message_admins("[usr] has used admin powers to trigger an admin-only action in the auxiliary console")
-	return TRUE
+#undef CORE_SUPPRESSIONS

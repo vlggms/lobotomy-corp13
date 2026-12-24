@@ -54,4 +54,4 @@
 	name = "Capacity upgrade"
 	desc = "Increase injector capacity"
 	upgrade_datum = new /datum/hypo_upgrade/cap_increase
-
+	custom_price = 200
