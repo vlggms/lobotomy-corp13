@@ -11,7 +11,7 @@
 
 /obj/machinery/hatchery
 	name = "prototype hatchery"
-	desc = "A high-tech machine that can bring dead agents back to life."
+	desc = "A high-tech machine that can bring dead agents back to life. Interact with this to see some more info."
 	icon = 'icons/obj/machines/body_preservation.dmi'
 	icon_state = "bpu"
 	var/icon_state_animation = "bpu_animation"
@@ -22,6 +22,7 @@
 	use_power = NO_POWER_USE
 	var/revival_attribute_penalty = -6
 	var/static/list/stored_bodies = list() // Static vars are the same across all objects. This saves on performance vs making a datum or global
+	var/static/list/player_lives = list()
 	var/signal_registered = FALSE // Allows a new hatchery to recieve a signal if one is somehow deleted.
 	var/flick_cooldown_time = 2 SECONDS
 	var/flick_cooldown
@@ -32,6 +33,7 @@
 	. = ..()
 	if(!length(GLOB.hatcheries))
 		RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, PROC_REF(TryPreserveBody)) // only the first hatchery starts storing information on bodies
+		RegisterSignal(SSdcs, COMSIG_GLOB_ORDEAL_END, PROC_REF(RestoreLives)) // only the first hatchery restores lives
 		signal_registered = TRUE
 	GLOB.hatcheries += src
 
@@ -51,33 +53,59 @@
 			return
 		newmob.brainmob.notify_ghost_cloning("Your head is being placed in the hatchery!")
 		newmob.brainmob.grab_ghost()
-		RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client)
-	if(istype(I, /obj/item/organ/brain))
+		if(RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client))
+			to_chat(user, span_warning("You start placing [I] into the hatchery."))
+			if(!do_after(user, 2 SECONDS, target = I))
+				return
+			newmob.brainmob.grab_ghost()
+			if(!RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client))
+				return
+			if(revive_body(newmob.brainmob.real_name, newmob.brainmob.ckey, TRUE))
+				qdel(I)
+	else if(istype(I, /obj/item/organ/brain))
 		var/obj/item/organ/brain/newmob = I
 		if(!newmob.brainmob)
 			FailureResponse("ERROR: No signs of life.")
 			return
 		newmob.brainmob.notify_ghost_cloning("Your brain is being placed in the hatchery!")
 		newmob.brainmob.grab_ghost()
-		RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client)
+		if(RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client))
+			to_chat(user, span_warning("You start placing [I] into the hatchery."))
+			if(!do_after(user, 2 SECONDS, target = I))
+				return
+			newmob.brainmob.grab_ghost()
+			if(!RevivePreCheck(newmob, null, newmob.brainmob.real_name, newmob.brainmob.ckey, newmob.brainmob.mind, newmob.brainmob.client))
+				return
+			if(revive_body(newmob.brainmob.real_name, newmob.brainmob.ckey, TRUE))
+				qdel(I)
+	else
+		FailureResponse("ERROR: Unknown error. Contact an administrator.")
 
 /obj/machinery/hatchery/proc/RevivePreCheck(obj/item/I, mob/living/carbon/human/H, realname, ckey, mind, client)
 	if(!stored_bodies[realname])
 		FailureResponse("ERROR: No stored data for [realname].")
-		return
+		return FALSE
 	if(!ckey || !mind)
 		FailureResponse("ERROR: [realname] is totally unresponsive.")
-		return
+		return FALSE
+	if(GetCoreSuppression(/datum/suppression/safety))
+		FailureResponse("ERROR: Machinery is stalled due to anomalous readings.")
+		return FALSE
 	if(!client)
 		FailureResponse("ERROR: [realname] is currently unresponsive, but may return.")
-		return
-	if(revive_body(realname, ckey, TRUE, H))
-		if(I)
-			qdel(I)
-		if(H)
-			H.gib(TRUE, TRUE, TRUE)
-	else
-		FailureResponse("ERROR: Unknown error. Contact an administrator.")
+		return FALSE
+
+	if(player_lives[ckey] != null)
+		if(player_lives[ckey] <= 0)
+			FailureResponse("ERROR : [realname] has been manually revived too many times! Please wait till an ordeal is over to try again!")
+			return FALSE
+	return TRUE
+
+
+/obj/machinery/hatchery/proc/RestoreLives()
+	for(var/ckey in player_lives)
+		player_lives[ckey] = 3
+	say("Agent lives have been restored.")
 
 /obj/machinery/hatchery/ui_interact(mob/user)
 	. = ..()
@@ -93,13 +121,14 @@
 		if(stored_data)
 			if(stored_data["assigned_role"] in list("Agent", "Agent Intern", "Agent Captain"))
 				dat += "<span>Warning: To revive in this manner without a body incurs a [revival_attribute_penalty] attribute penalty to all attributes.<br>"
-				dat += "<span>Additionally EGO gifts will NOT be preserved unless a body or at least a severed head is used.<br>"
+				dat += "<span>Additionally EGO gifts will NOT be preserved unless a body, severed head, or brain is used.<br>"
+				dat += "<span>Respawning this way doesn't cost you a life.<br>"
 			var/tod = stored_data["time_of_death"]
 			var/sec_since_death = (world.time - tod)/10
 			if(sec_since_death < clone_delay_seconds)
 				var/display_time = ceil(clone_delay_seconds - sec_since_death) // whole numbers only for display time
 				dat += "<span>Seconds to cloning remaining: [display_time]<br>"
-				dat += "<span>Revival using a body wih an intact brain has no delay.<br>"
+				dat += "<span>Revival using a body wih an intact brain has a short delay.<br>"
 			else if(LAZYLEN(SSlobotomy_corp.current_ordeals))
 				dat += "<span>You cannot revive this way until the ongoing ordeal has ended!<br>"
 			else
@@ -108,9 +137,11 @@
 			dat += "No data found.<br>"
 	else
 		dat += "<hr>"
-		dat += "Insert subject head or body to initiate incubation sequence.<br>"
+		dat += "Insert subject head, brain, or body to initiate incubation sequence.<br>"
+		dat += "Reviving someone will have a short delay and will <b>subract a life if they are an Agent</b>.<br>"
+		dat += "Once their number of lives reaches 0, <b>they are no longer able to be revived this way</b> until an ordeal is completed.<br>"
 
-	var/datum/browser/popup = new(user, "body_preservation", "Hatchery Interface", 300, 300)
+	var/datum/browser/popup = new(user, "body_preservation", "Hatchery Interface", 300, 400)
 	popup.set_content(dat)
 	popup.open()
 
@@ -120,7 +151,7 @@
 
 	if(href_list["revive"])
 		if(flick_cooldown >= world.time)
-			to_chat(usr, "<span class='notice'>BPU busy.</span>")
+			to_chat(usr, "<span class='notice'>Hatchery busy.</span>")
 			return
 
 		var/mob_name = href_list["revive"]
@@ -179,7 +210,7 @@
 	if(!stored_bodies[real_name])
 		return FALSE
 
-	if(LAZYLEN(SSlobotomy_corp.current_ordeals) && !nopenalty)
+	if(LAZYLEN(SSlobotomy_corp.current_ordeals))
 		FailureResponse("ERROR : An ordeal is currently in progress.")
 		return FALSE
 
@@ -230,32 +261,63 @@
 	new_body.updateappearance()
 
 	new_body.ckey = ckey
-	if(job)
-		new_body.mind.assigned_role = job
-	var/has_id
-	if(old_body)
-		var/obj/item/storage/box/hatchery/ourbox = new(get_turf(new_body))
-		var/obj/item/card/id/C = old_body.get_idcard(TRUE)
-		if(C)
-			has_id = TRUE
-		var/list/old_items = list()
-		for(var/obj/item/sloties in old_body.get_all_slots())
-			if(istype(sloties, /obj/item/storage/box/hatchery))
-				continue
-			old_items += sloties
-		for(var/obj/item/slotitem in old_items)
-			old_body.dropItemToGround(slotitem, force = TRUE)
-			slotitem.forceMove(ourbox)
-		new_body.put_in_hands(ourbox)
-	new_body.equipOutfit(/datum/outfit/job/patient)
-
 	if(!new_body.ckey)
 		log_game("Hatchery: Created a new body for [real_name] without a ckey.")
 		FailureResponse("ERROR: No prior brain activity detected.", real_name)
 		qdel(new_body)
 		return FALSE
-	var/obj/item/card/id/I = new_body.get_idcard()
-	if(!has_id)
+
+	if(job)
+		new_body.mind.assigned_role = job
+	if(old_body)
+		var/old_clothes = old_body.get_item_by_slot(ITEM_SLOT_ICLOTHING) // we need to equip a uniform first for everything else to properly equip
+		var/old_armor = old_body.get_item_by_slot(ITEM_SLOT_OCLOTHING)
+		if(old_clothes)
+			var/obj/item/the_belt = old_body.get_item_by_slot(ITEM_SLOT_BELT)
+			var/obj/item/left_pocket = old_body.get_item_by_slot(ITEM_SLOT_LPOCKET)
+			var/obj/item/right_pocket = old_body.get_item_by_slot(ITEM_SLOT_RPOCKET)
+			var/obj/item/id = old_body.get_item_by_slot(ITEM_SLOT_ID)
+
+			old_body.dropItemToGround(old_clothes, silent = TRUE)
+			new_body.equip_to_appropriate_slot(old_clothes, FALSE, TRUE) // If we can grab clothes, then we can also grab belts, pockets, and id
+
+			//Lets place their stuff back in their inventory
+			if(the_belt)
+				new_body.equip_to_slot_if_possible(the_belt, ITEM_SLOT_BELT, bypass_equip_delay_self = TRUE)
+			if(left_pocket)
+				new_body.equip_to_slot_if_possible(left_pocket, ITEM_SLOT_LPOCKET, bypass_equip_delay_self = TRUE)
+			if(right_pocket)
+				new_body.equip_to_slot_if_possible(right_pocket, ITEM_SLOT_RPOCKET, bypass_equip_delay_self = TRUE)
+			if(id)
+				new_body.equip_to_slot_if_possible(id, ITEM_SLOT_ID, bypass_equip_delay_self = TRUE)
+		if(old_armor)
+			if(istype(old_armor, /obj/item/clothing/suit/armor/ego_gear))
+				var/obj/item/s_store = old_body.s_store
+				old_body.dropItemToGround(old_armor, silent = TRUE)
+				new_body.equip_to_appropriate_slot(old_armor, FALSE, TRUE)
+				if(s_store)
+					new_body.equip_to_slot_if_possible(s_store, ITEM_SLOT_SUITSTORE, bypass_equip_delay_self = TRUE)
+
+		// Do not use this to grab belts, pockets, id, equip_to_appropriate_slot does not properly handle that.
+		for(var/obj/item/slot_item in old_body.get_all_slots() - list(old_body.w_uniform, old_body.wear_suit, old_body.l_store, old_body.r_store, old_body.s_store, old_body.belt, old_body.wear_id))
+			if(slot_item)
+				old_body.dropItemToGround(slot_item, silent = TRUE)
+				new_body.equip_to_appropriate_slot(slot_item, FALSE, TRUE)
+		//A fail safe in case our agent can't equip something they were holding somehow
+		var/list/old_items = list()
+		for(var/obj/item/I in old_body)
+			if(istype(I, /obj/item/storage/box/hatchery))
+				continue
+			old_items += I
+		if(LAZYLEN(old_items))
+			var/obj/item/storage/box/hatchery/ourbox = new(get_turf(new_body))
+			for(var/obj/item/I in old_items)
+				old_body.dropItemToGround(I, force = TRUE)
+				I.forceMove(ourbox)
+			new_body.put_in_hands(ourbox)
+	else
+		new_body.equipOutfit(/datum/outfit/job/patient)
+		var/obj/item/card/id/I = new_body.get_idcard()
 		I.assignment = job
 		I.update_label()
 		I.update_overlays() // Makes ID card reflect current job.
@@ -267,8 +329,6 @@
 			B.bank_cards += I
 		else
 			to_chat(new_body, "<span class='warning'>ERROR - Could not find account information for ID preservation.</span>")
-	else
-		qdel(I)
 
 	var/list/ego_gift_list = list()
 	ego_gift_list = stored_data["ego_gifts"]
@@ -285,6 +345,12 @@
 		var/minimum = thejob.RespawnStats()
 		if(!(stored_data["assigned_role"] in list("Agent", "Agent Intern", "Agent Captain")))
 			nopenalty = TRUE // non-agents never lose attributes
+		else
+			if(nopenalty) // Agents will lose a life if manually revived
+				if(!(ckey in player_lives))
+					player_lives[ckey] = 3
+				player_lives[ckey]--
+				say("Remaining lives: [player_lives[ckey]]")
 		// Manually add penalty, in respect to minimum attribute levels.
 		if(!nopenalty)
 			new_body.adjust_all_attribute_levels(revival_attribute_penalty)
@@ -340,16 +406,20 @@
 		to_chat(user, span_warning("[M] is still alive!"))
 		return
 
-	to_chat(user, span_warning("You start pulling [M] into the hatchery."))
+	var/mob/living/carbon/human/H = M
 
-	if(do_after(user, 2 SECONDS, target = M)) //If you're going to throw someone else, they have to be dead first.
-		if(M.stat != DEAD)
-			FailureResponse("ERROR: Subject not dead.")
-			return
-		var/mob/living/carbon/human/H = M
+	H.grab_ghost()
+	if(RevivePreCheck(null, H, H.real_name, H.ckey, H.mind, H.client))
+		to_chat(user, span_warning("You start pulling [H] into the hatchery."))
 		H.notify_ghost_cloning("Your body is being placed in the hatchery!")
+		if(!do_after(user, 4 SECONDS, target = H))
+			return
 		H.grab_ghost()
-		RevivePreCheck(null, H, H.real_name, H.ckey, H.mind, H.client)
+		if(!RevivePreCheck(null, H, H.real_name, H.ckey, H.mind, H.client)) // Just to make sure
+			return
+		if(revive_body(H.real_name, H.ckey, TRUE, H))
+			playsound(src, 'sound/effects/blobattack.ogg', 60, TRUE)
+			qdel(H)
 
 /obj/machinery/hatchery/proc/FailureResponse(reason)
 	if(flick_cooldown >= world.time)
@@ -361,7 +431,7 @@
 
 /obj/item/storage/box/hatchery
 	name = "hatchery gear recovery box"
-	desc = "A large, bulky box full of goodies."
+	desc = "Keeps your stuff when you die."
 	icon = 'ModularTegustation/Teguicons/refiner.dmi'
 	icon_state = "randomcrate"
 	illustration = null
