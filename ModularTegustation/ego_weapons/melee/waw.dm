@@ -2191,30 +2191,6 @@
 		return
 	playsound(src.loc, 'sound/abnormalities/clock/turn_on.ogg', 75, TRUE)
 
-/obj/item/ego_weapon/holiday
-	name = "holiday"
-	desc = "This bag is heavy, like the burden of bringing joy to the world every night on Christmas Eve."
-	icon_state = "ultimate_christmas"
-	icon = 'ModularTegustation/Teguicons/joke_abnos/joke_weapons.dmi'
-	lefthand_file = 'icons/mob/inhands/64x64_lefthand.dmi'
-	righthand_file = 'icons/mob/inhands/64x64_righthand.dmi'
-	inhand_x_dimension = 64
-	inhand_y_dimension = 64
-	force = 40
-	attack_speed = 1.6
-	swingstyle = WEAPONSWING_LARGESWEEP
-	damtype = RED_DAMAGE
-	knockback = KNOCKBACK_MEDIUM
-	attack_verb_continuous = list("bashes", "clubs")
-	attack_verb_simple = list("bashes", "clubs")
-	hitsound = 'sound/abnormalities/rudolta_buff/onrush1.ogg'
-	attribute_requirements = list(
-							FORTITUDE_ATTRIBUTE = 80
-							)
-
-/obj/item/ego_weapon/holiday/get_clamped_volume()
-	return 30
-
 /obj/item/ego_weapon/sunyata
 	name = "ya sunyata tad rupam"
 	desc = "One. Two. The weight of your Karma returns with each rumbling of the earth."

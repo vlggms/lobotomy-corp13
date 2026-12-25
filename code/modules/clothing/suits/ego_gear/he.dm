@@ -550,3 +550,38 @@
 	attribute_requirements = list(
 							JUSTICE_ATTRIBUTE = 40
 							)
+
+/obj/item/clothing/suit/armor/ego_gear/he/holiday
+	name = "holiday"
+	desc = "A snazzy outfit for bringing Christmas cheer to all the boys and girls."
+	icon = 'ModularTegustation/Teguicons/joke_abnos/joke_armor.dmi'
+	worn_icon = 'ModularTegustation/Teguicons/joke_abnos/joke_worn.dmi'
+	icon_state = "ultimate_christmas"
+	armor = list(RED_DAMAGE = 40, WHITE_DAMAGE = -10, BLACK_DAMAGE = 20, PALE_DAMAGE = 20, FIRE = -20) // 70
+	attribute_requirements = list(
+							FORTITUDE_ATTRIBUTE = 40
+							)
+
+/obj/item/clothing/suit/armor/ego_gear/he/christmasnightmare
+	name = "christmas nightmare"
+	desc = "Cozy pajamas for keeping warm during a cold christmas night."
+	special = "While worn, this armor allows you to see in the dark."
+	icon_state = "christmas_nightmare"
+	armor = list(RED_DAMAGE = 20, WHITE_DAMAGE = -20, BLACK_DAMAGE = 40, PALE_DAMAGE = 10, FIRE = -20) // 70
+	attribute_requirements = list(
+							TEMPERANCE_ATTRIBUTE = 40
+							)
+
+/obj/item/clothing/suit/armor/ego_gear/he/christmasnightmare/equipped(mob/M, slot)
+	. = ..()
+	if(slot == ITEM_SLOT_OCLOTHING)
+		ADD_TRAIT(M, TRAIT_TRUE_NIGHT_VISION, "EGO")
+		M.update_sight() //Adding nightvision wont matter without it
+	else
+		REMOVE_TRAIT(M, TRAIT_TRUE_NIGHT_VISION, "EGO")
+		M.update_sight() //Removing nightvision wont matter without it
+
+/obj/item/clothing/suit/armor/ego_gear/he/christmasnightmare/dropped(mob/M)
+	. = ..()
+	REMOVE_TRAIT(M, TRAIT_TRUE_NIGHT_VISION, "EGO")
+	M.update_sight() //Removing nightvision wont matter without it
