@@ -2,7 +2,7 @@
 
 //Dingle Dangle
 /obj/item/clothing/suit/armor/ego_gear/he/lutemis
-	name = "dear lutemis"
+	name = "hangman"
 	desc = "Let's all dangle down."
 	icon_state = "lutemis"
 	//White armor, weak to red. Red is pretty valuable.
