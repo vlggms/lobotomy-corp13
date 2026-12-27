@@ -132,7 +132,7 @@
 
 /mob/living/simple_animal/hostile/abnormality/dingledangle/proc/CheckView()
 	var/list/humans = list()
-	for(var/mob/living/carbon/human/H in view(6, src))
+	for(var/mob/living/carbon/human/H in ohearers(7, src))
 		if(!H.has_status_effect(STATUS_EFFECT_DANGLE))
 			continue
 		if(H.stat == DEAD || H.sanity_lost)
