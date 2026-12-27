@@ -55,8 +55,8 @@
 	abno_info = list(
 		"Occasionally, Dinge-Dangle attempted to lure a nearby employee with Prudence Level 3 or higher into its containment unit.",
 		"When the lured employee entered Dingle-Dangle's containment, they panicked, thinking the abnormality was breaching.",
-		"The same outcome would occure when an employee panicked during work or when any work type apart from Insight was finished by an employee with Prudence Level 3 or higher.",
-		"When a panicking employee approached Dingle-Dangle, they were slowly consumed by the abnormality's roots."
+		"The same outcome would occur when an employee panicked during work or when any work type apart from Insight was finished by an employee with Prudence Level 3 or higher.",
+		"When the panicking employee approached Dingle-Dangle, they were slowly consumed by the abnormality's roots."
 		)
 
 //Beauty and the Beast

@@ -1,13 +1,4 @@
 #define STATUS_EFFECT_DANGLE /datum/status_effect/dangle
-GLOBAL_LIST_INIT(dingle_hallucination_list, list(
-	/datum/hallucination/chat = 30,
-	/datum/hallucination/fake_meltdown/dingle = 17,
-	/datum/hallucination/hudscrew = 12,
-	/datum/hallucination/fake_alert = 12,
-	/datum/hallucination/delusion = 7,
-	/datum/hallucination/stationmessage = 4,
-	/datum/hallucination/self_delusion = 2
-	))
 
 /mob/living/simple_animal/hostile/abnormality/dingledangle
 	name = "Dingle-Dangle"
@@ -106,6 +97,8 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 				continue
 			if(H.has_status_effect(STATUS_EFFECT_DANGLE))
 				continue
+			if(H.is_working)
+				continue
 			targets += H
 	if(outside)
 		var/area/place = get_area(outside)
@@ -139,7 +132,7 @@ GLOBAL_LIST_INIT(dingle_hallucination_list, list(
 
 /mob/living/simple_animal/hostile/abnormality/dingledangle/proc/CheckView()
 	var/list/humans = list()
-	for(var/mob/living/carbon/human/H in view(5, src))
+	for(var/mob/living/carbon/human/H in view(6, src))
 		if(!H.has_status_effect(STATUS_EFFECT_DANGLE))
 			continue
 		if(H.stat == DEAD || H.sanity_lost)
