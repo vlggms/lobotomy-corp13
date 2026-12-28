@@ -880,7 +880,7 @@
 	name = "worthless greed"
 	desc = "The magical girl, who was no longer a magical girl, ate many things. \
 	Authority, money, fame, and many other forms of pleasure. She ended up eating away anything in her sight."
-	special = "This weapon dashes to the target and deals its damage after a short windup. This weapon can prepare an attack from upto 3 tiles from the target.<br>\
+	special = "This weapon dashes to the target and deals its damage after a short windup. This weapon can prepare an attack from up to 3 tiles from the target.<br>\
 	Use in hand to preform a charge attack."
 	hitsound = 'sound/abnormalities/kog/GreedHit2.ogg'
 	icon_state = "greed"

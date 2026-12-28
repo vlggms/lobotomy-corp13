@@ -111,7 +111,7 @@
 	name = "nihil"
 	desc = "Having decided to trust its own intuition, the jester spake the names of everyone it had met on that path with each step it took."
 	special = "This weapon does damage in an area after a delay that inflicts a stacking damage down debuff.<br>\
-	This weapon can become stronger by consuming upto 4 special items."
+	This weapon can become stronger by consuming 4 special items."
 	icon_state = "nihil"
 	inhand_icon_state = "nihil"
 	force = 15
@@ -137,6 +137,7 @@
 	var/aoe_range = 1
 	var/ranged_damage = 120
 	var/ranged_damage_increase = 20
+	var/force_increase = 3
 
 	var/list/ranged_damage_type = list(BLACK_DAMAGE)
 	var/debuff_stacks = 1
@@ -217,6 +218,7 @@
 			to_chat(user,"<span class='nicegreen'>The ace of [current_suit] granted [src] the capability of dealing white damage and slowing targets!</span>")
 	BuildDamageList()
 	ranged_damage += ranged_damage_increase
+	force += force_increase
 	to_chat(user,"<span class='nicegreen'>The ace of [current_suit] fades away as it makes [src] become even more powerful!</span>")
 	return
 
