@@ -21,6 +21,7 @@ SUBSYSTEM_DEF(title)
 	var/list/provisional_title_screens = flist("[global.config.directory]/title_screens/images/")
 	var/list/title_screens = list()
 	var/list/exclusive_title_screens = list()
+	var/list/holiday_title_screens = list()
 	var/use_rare_screens = prob(1)
 
 	SSmapping.HACK_LoadMapConfig()
@@ -30,13 +31,19 @@ SUBSYSTEM_DEF(title)
 			title_screens += S
 		if((lowertext(L[1]) == lowertext(SSmapping.config.map_name)) || (L.len > 1 && ((use_rare_screens && lowertext(L[1]) == "rare"))))
 			exclusive_title_screens += S
+		if(SSevents.holidays)
+			if((lowertext(L[1]) == lowertext("xmas")) && SSevents.holidays[CHRISTMAS])
+				holiday_title_screens += S
 
 	if(length(title_screens))
 		file_path = "[global.config.directory]/title_screens/images/[pick(title_screens)]"
 
 	if(length(exclusive_title_screens))
 		file_path = "[global.config.directory]/title_screens/images/[pick(exclusive_title_screens)]"
-	
+
+	if(length(holiday_title_screens))
+		file_path = "[global.config.directory]/title_screens/images/[pick(holiday_title_screens)]"
+
 	if(!file_path)
 		file_path = "icons/runtime/default_title.dmi"
 

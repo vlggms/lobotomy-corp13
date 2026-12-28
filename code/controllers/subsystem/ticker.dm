@@ -92,6 +92,7 @@ SUBSYSTEM_DEF(ticker)
 	var/list/provisional_title_music = flist("[global.config.directory]/title_music/sounds/")
 	var/list/music = list() //Normal music files
 	var/list/exclusivemusic = list() //Rare music, map-exclusives go in a separate list
+	var/list/holidaymusic = list()
 	var/use_rare_music = prob(1)
 	var/map_name = lowertext(SSmapping.config.map_name)
 
@@ -108,6 +109,9 @@ SUBSYSTEM_DEF(ticker)
 			if(2) //rare+sound.ogg or MAP+sound.ogg -- Rare sounds or Map-specific sounds
 				if((use_rare_music && L[1] == "rare") || (L[1] == map_name))
 					exclusivemusic += S
+				if(SSevents.holidays)
+					if((lowertext(L[1]) == lowertext("xmas")) && SSevents.holidays[CHRISTMAS])
+						holidaymusic += S
 			if(1) //sound.ogg -- common sound
 				if(L[1] == "exclude")
 					continue
@@ -124,6 +128,9 @@ SUBSYSTEM_DEF(ticker)
 
 	if(length(exclusivemusic)) //If we have a map exclusive or whatnot
 		login_music = "[global.config.directory]/title_music/sounds/[pick(exclusivemusic)]"
+
+	if(length(holidaymusic)) //We have holiday music
+		login_music = "[global.config.directory]/title_music/sounds/[pick(holidaymusic)]"
 
 	if(!login_music) // if we use common music instead...
 		var/old_login_music = trim(file2text("data/last_round_lobby_music.txt"))
