@@ -114,7 +114,7 @@
 	This weapon can become stronger by consuming 4 special items."
 	icon_state = "nihil"
 	inhand_icon_state = "nihil"
-	force = 15
+	force = 18
 	attack_speed = 0.5
 	damtype = BLACK_DAMAGE
 	projectile_path = /obj/projectile/ego_bullet/nihil
