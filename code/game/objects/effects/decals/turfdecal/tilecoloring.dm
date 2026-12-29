@@ -51,6 +51,39 @@
 	color = "#[random_short_color()]"
 	. = ..()
 
+//Versions for the spaces between each tile
+/obj/effect/turf_decal/tile/blue/inner
+	icon_state = "tile_corner_inner"
+
+/obj/effect/turf_decal/tile/green/inner
+	icon_state = "tile_corner_inner"
+
+
+/obj/effect/turf_decal/tile/yellow/inner
+	icon_state = "tile_corner_inner"
+
+
+/obj/effect/turf_decal/tile/red/inner
+	icon_state = "tile_corner_inner"
+
+
+/obj/effect/turf_decal/tile/bar/inner
+	icon_state = "tile_corner_inner"
+
+
+/obj/effect/turf_decal/tile/purple/inner
+	icon_state = "tile_corner_inner"
+
+
+/obj/effect/turf_decal/tile/brown/inner
+	icon_state = "tile_corner_inner"
+
+
+/obj/effect/turf_decal/tile/neutral/inner
+	icon_state = "tile_corner_inner"
+
+/obj/effect/turf_decal/tile/random/inner
+	icon_state = "tile_corner_inner"
 
 /obj/effect/turf_decal/trimline
 	layer = TURF_PLATING_DECAL_LAYER

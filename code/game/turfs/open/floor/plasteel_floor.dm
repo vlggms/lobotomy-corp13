@@ -231,6 +231,26 @@
 	icon_state = "bluespace"
 	base_icon_state = "bluespace"
 
+/turf/open/floor/plasteel/bluespace/off
+	icon_state = "bluespace_off"
+	base_icon_state = "bluespace_off"
+
 /turf/open/floor/plasteel/sepia
 	icon_state = "sepia"
 	base_icon_state = "sepia"
+
+/turf/open/floor/plasteel/sepia/dark
+	icon_state = "sepia_darkfull"
+	base_icon_state = "sepia_darkfull"
+
+/turf/open/floor/plasteel/sepia/dark/side
+	icon_state = "sepia_dark"
+	base_icon_state = "sepia_dark"
+
+/turf/open/floor/plasteel/sepia/dark/corner
+	icon_state = "sepia_darkcorner"
+	base_icon_state = "sepia_darkcorner"
+
+/turf/open/floor/plasteel/sepia/checker
+	icon_state = "sepia_checker"
+	base_icon_state = "sepia_checker"
