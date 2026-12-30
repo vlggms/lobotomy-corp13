@@ -157,6 +157,9 @@
 /obj/effect/turf_decal/trimline/white/filled/shrink_ccw
 	icon_state = "trimline_shrink_ccw"
 
+/obj/effect/turf_decal/trimline/white/filled/inner
+	icon_state = "trimline_fill_inner"
+
 /obj/effect/turf_decal/trimline/red
 	color = "#DE3A3A"
 
@@ -204,6 +207,9 @@
 
 /obj/effect/turf_decal/trimline/red/filled/shrink_ccw
 	icon_state = "trimline_shrink_ccw"
+
+/obj/effect/turf_decal/trimline/red/filled/inner
+	icon_state = "trimline_fill_inner"
 
 /obj/effect/turf_decal/trimline/green
 	color = "#9FED58"
@@ -253,6 +259,9 @@
 /obj/effect/turf_decal/trimline/green/filled/shrink_ccw
 	icon_state = "trimline_shrink_ccw"
 
+/obj/effect/turf_decal/trimline/green/filled/inner
+	icon_state = "trimline_fill_inner"
+
 /obj/effect/turf_decal/trimline/blue
 	color = "#52B4E9"
 
@@ -300,6 +309,9 @@
 
 /obj/effect/turf_decal/trimline/blue/filled/shrink_ccw
 	icon_state = "trimline_shrink_ccw"
+
+/obj/effect/turf_decal/trimline/blue/filled/inner
+	icon_state = "trimline_fill_inner"
 
 /obj/effect/turf_decal/trimline/yellow
 	color = "#EFB341"
@@ -349,6 +361,9 @@
 /obj/effect/turf_decal/trimline/yellow/filled/shrink_ccw
 	icon_state = "trimline_shrink_ccw"
 
+/obj/effect/turf_decal/trimline/yellow/filled/inner
+	icon_state = "trimline_fill_inner"
+
 /obj/effect/turf_decal/trimline/purple
 	color = "#D381C9"
 
@@ -396,6 +411,9 @@
 
 /obj/effect/turf_decal/trimline/purple/filled/shrink_ccw
 	icon_state = "trimline_shrink_ccw"
+
+/obj/effect/turf_decal/trimline/purple/filled/inner
+	icon_state = "trimline_fill_inner"
 
 /obj/effect/turf_decal/trimline/brown
 	color = "#A46106"
@@ -445,6 +463,9 @@
 /obj/effect/turf_decal/trimline/brown/filled/shrink_ccw
 	icon_state = "trimline_shrink_ccw"
 
+/obj/effect/turf_decal/trimline/brown/filled/inner
+	icon_state = "trimline_fill_inner"
+
 /obj/effect/turf_decal/trimline/neutral
 	color = "#D4D4D4"
 	alpha = 50
@@ -493,3 +514,6 @@
 
 /obj/effect/turf_decal/trimline/neutral/filled/shrink_ccw
 	icon_state = "trimline_shrink_ccw"
+
+/obj/effect/turf_decal/trimline/neutral/filled/inner
+	icon_state = "trimline_fill_inner"
