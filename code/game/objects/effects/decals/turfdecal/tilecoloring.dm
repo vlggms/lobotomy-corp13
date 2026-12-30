@@ -51,38 +51,51 @@
 	color = "#[random_short_color()]"
 	. = ..()
 
-//Versions for the spaces between each tile
+//Versions for the spaces between each mini tile
+/obj/effect/turf_decal/tile/inner
+	name = "inner tile decal"
+	icon_state = "tile_corner_inner"
+
 /obj/effect/turf_decal/tile/blue/inner
+	name = "blue inner corner"
 	icon_state = "tile_corner_inner"
 
 /obj/effect/turf_decal/tile/green/inner
+	name = "green inner corner"
 	icon_state = "tile_corner_inner"
 
 
 /obj/effect/turf_decal/tile/yellow/inner
+	name = "yellow inner corner"
 	icon_state = "tile_corner_inner"
 
 
 /obj/effect/turf_decal/tile/red/inner
+	name = "red inner corner"
 	icon_state = "tile_corner_inner"
 
 
 /obj/effect/turf_decal/tile/bar/inner
+	name = "bar inner corner"
 	icon_state = "tile_corner_inner"
 
 
 /obj/effect/turf_decal/tile/purple/inner
+	name = "purple inner corner"
 	icon_state = "tile_corner_inner"
 
 
 /obj/effect/turf_decal/tile/brown/inner
+	name = "brown inner corner"
 	icon_state = "tile_corner_inner"
 
 
 /obj/effect/turf_decal/tile/neutral/inner
+	name = "neutral inner corner"
 	icon_state = "tile_corner_inner"
 
 /obj/effect/turf_decal/tile/random/inner
+	name = "colorful inner corner"
 	icon_state = "tile_corner_inner"
 
 /obj/effect/turf_decal/trimline
