@@ -47,7 +47,7 @@
 	var/overload_chance_limit = 100
 	/// Simulated Observation Bonuses
 	var/understanding = 0
-	var/max_understanding = 0
+	var/max_understanding = 1
 	/// Percentage progress to reveal a new work type's chances. Relative to max_understanding
 	var/next_reveal = 0
 	var/reveal_interval = 0
