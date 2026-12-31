@@ -359,7 +359,7 @@
 /obj/effect/golden_road
 	name = "Golden Road"
 	icon = 'icons/turf/floors.dmi'
-	icon_state = "gold" //note : find a proper brick road sprite later
+	icon_state = "yellow_brick"
 	alpha = 0
 	anchored = TRUE
 	var/brick_number //The index of this brick in the brick list

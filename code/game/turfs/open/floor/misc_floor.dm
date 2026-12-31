@@ -114,6 +114,15 @@
 	icon_state = "podfloor_dark"
 	floor_tile = /obj/item/stack/tile/pod/dark
 
+/turf/open/floor/pod/full
+	name = "pod floor"
+	icon_state = "fullpodfloor"
+
+/turf/open/floor/pod/light/full
+	icon_state = "fullpodfloor_light"
+
+/turf/open/floor/pod/dark/full
+	icon_state = "fullpodfloor_dark"
 
 /turf/open/floor/noslip
 	name = "high-traction floor"

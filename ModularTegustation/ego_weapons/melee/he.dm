@@ -1736,16 +1736,16 @@
 	M.TemporarySpeedChange(1.25, 3 SECONDS, TRUE)
 
 /atom/movable/screen/alert/status_effect/brown_bricks
-	name = "Yello Bricks"
-	desc = "These DAMN bricks are slowing you down by 25%!"
+	name = "Yellow Bricks"
+	desc = "These bricks are slowing you down."
 	icon = 'icons/turf/floors.dmi'
-	icon_state = "gold" //note : find a proper brick road sprite later
+	icon_state = "yellow_brick"
 
 //Not an actual floor, but an effect you put on top of it.
 /obj/effect/golden_road2
 	name = "Golden Road"
 	icon = 'icons/turf/floors.dmi'
-	icon_state = "gold" //note : find a proper brick road sprite later
+	icon_state = "yellow_brick"
 	alpha = 0
 	anchored = TRUE
 	var/list/faction = list("neutral")

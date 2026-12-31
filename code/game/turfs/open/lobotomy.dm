@@ -24,3 +24,11 @@
 		lighting_build_overlay()
 	else
 		lighting_clear_overlay()
+
+/turf/open/floor/facility/sepia
+	icon_state = "sepiatile"
+	floor_tile = /obj/item/stack/tile/plasteel
+
+/turf/open/floor/facility/darksepia
+	icon_state = "darksepiatile"
+	floor_tile = /obj/item/stack/tile/plasteel
