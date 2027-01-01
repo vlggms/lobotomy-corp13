@@ -110,22 +110,22 @@
 	var/minimenu_mode = 0
 	var/list/exchange_shop_list = list(
 		/*		All Toys. Will add them back later in their own mini tab
-		new /datum/data/extraction_cargo("SNAP POP",	/obj/item/toy/snappop,				10) = 1,
-		new /datum/data/extraction_cargo("WATER BALLOON",	/obj/item/toy/waterballoon,		10) = 1,
-		new /datum/data/extraction_cargo("TOY SWORD",	/obj/item/toy/waterballoon,			10) = 1,
-		new /datum/data/extraction_cargo("CAT TOY",	/obj/item/toy/cattoy,					15) = 1,
-		new /datum/data/extraction_cargo("PLUSH OF A FRIEND",/obj/item/toy/plush/binah,		15) = 1,
-		new /datum/data/extraction_cargo("HOURGLASS",	/obj/item/hourglass,				25) = 1,
-		new /datum/data/extraction_cargo("CAT",	/mob/living/simple_animal/pet/cat,			50) = 1,
-		new /datum/data/extraction_cargo("CAK",	/mob/living/simple_animal/pet/cat/cak,		100) = 1,
-		new /datum/data/extraction_cargo("SNAKE", /mob/living/simple_animal/hostile/retaliate/poison/snake,	100) = 1,*/
+		new /datum/data/purchase_data("SNAP POP",	/obj/item/toy/snappop,				10) = 1,
+		new /datum/data/purchase_data("WATER BALLOON",	/obj/item/toy/waterballoon,		10) = 1,
+		new /datum/data/purchase_data("TOY SWORD",	/obj/item/toy/waterballoon,			10) = 1,
+		new /datum/data/purchase_data("CAT TOY",	/obj/item/toy/cattoy,					15) = 1,
+		new /datum/data/purchase_data("PLUSH OF A FRIEND",/obj/item/toy/plush/binah,		15) = 1,
+		new /datum/data/purchase_data("HOURGLASS",	/obj/item/hourglass,				25) = 1,
+		new /datum/data/purchase_data("CAT",	/mob/living/simple_animal/pet/cat,			50) = 1,
+		new /datum/data/purchase_data("CAK",	/mob/living/simple_animal/pet/cat/cak,		100) = 1,
+		new /datum/data/purchase_data("SNAKE", /mob/living/simple_animal/hostile/retaliate/poison/snake,	100) = 1,*/
 
 		//Actual Shit
-		new /datum/data/extraction_cargo("SUSPICIOUS CRATE",		/obj/structure/lootcrate/money,			2) = 1,
-		new /datum/data/extraction_cargo("A GRENADE",				/obj/effect/spawner/lootdrop/grenade,	3) = 1,
-		new /datum/data/extraction_cargo("SOME AHN",				/obj/item/stack/spacecash/c500,			5) = 1,
-		new /datum/data/extraction_cargo("POSITIVE ENKEPHALIN",		/obj/item/rawpe,						10) = 1,
-		new /datum/data/extraction_cargo("UNMARKED CRATE",			/obj/structure/lootcrate,				15) = 1,
+		new /datum/data/purchase_data("SUSPICIOUS CRATE",		/obj/structure/lootcrate/money,			2) = 1,
+		new /datum/data/purchase_data("A GRENADE",				/obj/effect/spawner/lootdrop/grenade,	3) = 1,
+		new /datum/data/purchase_data("SOME AHN",				/obj/item/stack/spacecash/c500,			5) = 1,
+		new /datum/data/purchase_data("POSITIVE ENKEPHALIN",		/obj/item/rawpe,						10) = 1,
+		new /datum/data/purchase_data("UNMARKED CRATE",			/obj/structure/lootcrate,				15) = 1,
 	)
 
 	var/list/exchange_upgrade_list = list(
@@ -373,7 +373,7 @@
 		<tt>--------------------| </tt><br>\
 		PHYSICAL_MERCHANDISE<br>"
 	//Code taken from fish_market.dm
-	for(var/datum/data/extraction_cargo/A in exchange_shop_list)
+	for(var/datum/data/purchase_data/A in exchange_shop_list)
 		. += " <A href='byond://?src=[REF(interfacer)];purchase=[REF(A)]'>[A.equipment_name] ([A.cost] Coins)</A><br>"
 	. += "<tt>--------------------| </tt><br> \
 		SYSTEM UPGRADES<br>"

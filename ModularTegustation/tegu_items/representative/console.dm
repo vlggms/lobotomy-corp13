@@ -84,7 +84,7 @@
 	dat += " :[our_corporation] PRODUCTS:<br>"
 	dat += " <A href='byond://?src=[REF(src)];reclaimAhn=[REF(src)]'>-[monies] AHN-</A><br>"
 	dat += " ----------------------------<br>"
-	for(var/datum/data/extraction_cargo/A in order_list)
+	for(var/datum/data/purchase_data/A in order_list)
 		if((A.catagory == our_corporation || A.catagory == ALL_REP_RESEARCH))
 			dat += " <A href='byond://?src=[REF(src)];purchase=[REF(A)]'>[A.equipment_name] ([A.cost] AHN)</A><br>"
 
@@ -128,7 +128,7 @@
 		//PRODUCTS
 		if(href_list["purchase"])
 			//The href_list returns the individual number code and only works if we have it in the first column. -IP
-			var/datum/data/extraction_cargo/product_datum = locate(href_list["purchase"]) in order_list
+			var/datum/data/purchase_data/product_datum = locate(href_list["purchase"]) in order_list
 			if(!product_datum)
 				to_chat(usr, span_warning("ERROR."))
 				return FALSE
@@ -169,67 +169,67 @@
 		if("K Corp Representative")
 			//our corp determines what research and products we get.
 			our_corporation = K_CORP_REP
-			CustomizeOffice(/obj/structure/sign/departments/k_corp, /obj/structure/pe_sales/k_corp)
+			CustomizeOffice(/obj/structure/sign/departments/k_corp, null)
 			//add preloaded items to this list.
 			order_list = list(
-				new /datum/data/extraction_cargo("K Corp Intern Outfit", /obj/item/clothing/under/rank/k_corporation/intern, 100, K_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("K Corp Baton", /obj/item/ego_weapon/city/kcorp, 400, K_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("K Corp Axe", /obj/item/ego_weapon/city/kcorp/axe, 400, K_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("K Corp Shield", /obj/item/ego_weapon/shield/kcorp, 400, K_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("K Corp Pistol", /obj/item/ego_weapon/ranged/pistol/kcorp, 400, K_CORP_REP) = 1,
+				new /datum/data/purchase_data("K Corp Intern Outfit", /obj/item/clothing/under/rank/k_corporation/intern, 100, K_CORP_REP) = 1,
+				new /datum/data/purchase_data("K Corp Baton", /obj/item/ego_weapon/city/kcorp, 400, K_CORP_REP) = 1,
+				new /datum/data/purchase_data("K Corp Axe", /obj/item/ego_weapon/city/kcorp/axe, 400, K_CORP_REP) = 1,
+				new /datum/data/purchase_data("K Corp Shield", /obj/item/ego_weapon/shield/kcorp, 400, K_CORP_REP) = 1,
+				new /datum/data/purchase_data("K Corp Pistol", /obj/item/ego_weapon/ranged/pistol/kcorp, 400, K_CORP_REP) = 1,
 			)
 
 		if("Main Office Representative")
 			our_corporation = L_CORP_REP
-			CustomizeOffice(/obj/structure/sign/departments/l_corp, /obj/structure/pe_sales/l_corp)
+			CustomizeOffice(/obj/structure/sign/departments/l_corp, null)
 			order_list = list(
-				new /datum/data/extraction_cargo("L Corp Regeneration Augmentation Kit", /obj/item/safety_kit, 400, L_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("L Corp Slowing Trap Generator", /obj/item/powered_gadget/slowingtrapmk1, 400, L_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("L Corp Vitals Projector", /obj/item/powered_gadget/vitals_projector, 400, L_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("L Corp Clerkbot Kit", /obj/item/clerkbot_gadget, 400, L_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("L Corp Taser", /obj/item/powered_gadget/handheld_taser, 700, L_CORP_REP) = 1,
+				new /datum/data/purchase_data("L Corp Regeneration Augmentation Kit", /obj/item/safety_kit, 400, L_CORP_REP) = 1,
+				new /datum/data/purchase_data("L Corp Slowing Trap Generator", /obj/item/powered_gadget/slowingtrapmk1, 400, L_CORP_REP) = 1,
+				new /datum/data/purchase_data("L Corp Vitals Projector", /obj/item/powered_gadget/vitals_projector, 400, L_CORP_REP) = 1,
+				new /datum/data/purchase_data("L Corp Clerkbot Kit", /obj/item/clerkbot_gadget, 400, L_CORP_REP) = 1,
+				new /datum/data/purchase_data("L Corp Taser", /obj/item/powered_gadget/handheld_taser, 700, L_CORP_REP) = 1,
 			)
 
 		if("R Corp Representative")
 			our_corporation = R_CORP_REP
-			CustomizeOffice(/obj/structure/sign/departments/r_corp, /obj/structure/pe_sales/r_corp)
+			CustomizeOffice(/obj/structure/sign/departments/r_corp, null)
 			order_list = list(
-				new /datum/data/extraction_cargo("R Corp Mercenary Outfit", /obj/item/clothing/under/suit/lobotomy/rabbit, 100, R_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("R Corp Ordeal Detector", /obj/item/powered_gadget/detector_gadget/ordeal, 400, R_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("R Corp Lawnmower 2000", /obj/item/gun/energy/e_gun/rabbitdash, 500, R_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("R Corp Officer Outfit", /obj/item/clothing/under/suit/lobotomy/rabbit, 100, R_CORP_REP) = 1,
+				new /datum/data/purchase_data("R Corp Mercenary Outfit", /obj/item/clothing/under/suit/lobotomy/rabbit, 100, R_CORP_REP) = 1,
+				new /datum/data/purchase_data("R Corp Ordeal Detector", /obj/item/powered_gadget/detector_gadget/ordeal, 400, R_CORP_REP) = 1,
+				new /datum/data/purchase_data("R Corp Lawnmower 2000", /obj/item/gun/energy/e_gun/rabbitdash, 500, R_CORP_REP) = 1,
+				new /datum/data/purchase_data("R Corp Officer Outfit", /obj/item/clothing/under/suit/lobotomy/rabbit, 100, R_CORP_REP) = 1,
 			)
 
 		if("W Corp Representative")
 			our_corporation = W_CORP_REP
-			CustomizeOffice(/obj/structure/sign/departments/w_corp, /obj/structure/pe_sales/w_corp)
+			CustomizeOffice(/obj/structure/sign/departments/w_corp, null)
 			order_list = list(
-				new /datum/data/extraction_cargo("W Corp Cleanup Outfit", /obj/item/clothing/under/suit/lobotomy/wcorp, 100, W_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("W Corp Hat", /obj/item/clothing/head/ego_hat/wcorp, 100, W_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("W Corp Cleanup Baton", /obj/item/ego_weapon/city/wcorp, 500, W_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("W Corp Armor Vest", /obj/item/clothing/suit/armor/ego_gear/wcorp, 700, W_CORP_REP) = 1,
+				new /datum/data/purchase_data("W Corp Cleanup Outfit", /obj/item/clothing/under/suit/lobotomy/wcorp, 100, W_CORP_REP) = 1,
+				new /datum/data/purchase_data("W Corp Hat", /obj/item/clothing/head/ego_hat/wcorp, 100, W_CORP_REP) = 1,
+				new /datum/data/purchase_data("W Corp Cleanup Baton", /obj/item/ego_weapon/city/wcorp, 500, W_CORP_REP) = 1,
+				new /datum/data/purchase_data("W Corp Armor Vest", /obj/item/clothing/suit/armor/ego_gear/wcorp, 700, W_CORP_REP) = 1,
 			)
 
 		if("N Corp Representative")
 			our_corporation = N_CORP_REP
-			CustomizeOffice(null, /obj/structure/pe_sales/n_corp)
+			CustomizeOffice(null, null)
 			order_list = list()
 
 		if("P Corp Representative")
 			our_corporation = P_CORP_REP
 			CustomizeOffice(null, null)
 			order_list = list(
-				new /datum/data/extraction_cargo("P Corp Canned Bread", /obj/item/food/canned/pcorp, 10, P_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("P Corp Canned Burger", /obj/item/food/canned/pcorp_burger, 10, P_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("P Corp Canned Ice Cream", /obj/item/food/canned/pcorp_icecream, 50, P_CORP_REP) = 1,	//More expensive cuz it heals you
+				new /datum/data/purchase_data("P Corp Canned Bread", /obj/item/food/canned/pcorp, 10, P_CORP_REP) = 1,
+				new /datum/data/purchase_data("P Corp Canned Burger", /obj/item/food/canned/pcorp_burger, 10, P_CORP_REP) = 1,
+				new /datum/data/purchase_data("P Corp Canned Ice Cream", /obj/item/food/canned/pcorp_icecream, 50, P_CORP_REP) = 1,	//More expensive cuz it heals you
 			)
 
 		if("J Corp Representative")
 			our_corporation = J_CORP_REP
-			CustomizeOffice(null, /obj/structure/pe_sales/jcorp)
+			CustomizeOffice(null, null)
 			order_list = list(
-				new /datum/data/extraction_cargo("Wooden J Corp Casino Token", /obj/item/coin/casino_token/wood, 25, J_CORP_REP) = 1,
-				new /datum/data/extraction_cargo("Iron J Corp Casino Token", /obj/item/coin/casino_token/iron, 200, J_CORP_REP) = 1,
+				new /datum/data/purchase_data("Wooden J Corp Casino Token", /obj/item/coin/casino_token/wood, 25, J_CORP_REP) = 1,
+				new /datum/data/purchase_data("Iron J Corp Casino Token", /obj/item/coin/casino_token/iron, 200, J_CORP_REP) = 1,
 			)
 
 
@@ -287,8 +287,7 @@
 	name = "L-Corp care package"
 
 /obj/item/storage/box/corporation/lcorp/PopulateContents()
-	new /obj/item/ego_gift_extractor(src)
-	new /obj/item/trait_injector/clerk_fear_immunity_injector(src)
+	new /obj/item/safety_kit(src)
 
 /obj/item/storage/box/corporation/rcorp
 	name = "R-Corp care package"

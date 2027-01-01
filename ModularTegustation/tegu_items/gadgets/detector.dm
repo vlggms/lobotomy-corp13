@@ -98,6 +98,7 @@
 	icon_state = "gadget2"
 	default_icon = "gadget2"
 	detectable_entity = /mob/living/simple_animal/hostile/abnormality
+	custom_price = 200
 
 //Finding an abnormalities corpse may be important.
 /obj/item/powered_gadget/detector_gadget/abnormality/DetectConditions(mob/living/T)
@@ -123,6 +124,7 @@
 	//roundabout way of making update item easily changed. Used in updateicon proc.
 	default_icon = "gadget2r"
 	detectable_entity = /mob/living/simple_animal/hostile/ordeal
+	custom_price = 200
 
 /obj/item/powered_gadget/detector_gadget/ordeal/Initialize()
 	..()

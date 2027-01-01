@@ -136,6 +136,16 @@
 			set_attribute += 10
 		if (GetFacilityUpgradeValue(UPGRADE_RECORDS_2))
 			set_attribute += 10
+	if(user?.mind?.assigned_role == "Extraction Officer")
+		if (GetFacilityUpgradeValue(UPGRADE_EXTRACTION_1))
+			set_attribute += 10
+		if (GetFacilityUpgradeValue(UPGRADE_EXTRACTION_2))
+			set_attribute += 10
+	if(user?.mind?.assigned_role == "Disciplinary Officer")
+		if (GetFacilityUpgradeValue(UPGRADE_DISCIPLINARY_1))
+			set_attribute += 10
+		if (GetFacilityUpgradeValue(UPGRADE_DISCIPLINARY_2))
+			set_attribute += 10
 	for(var/A in attribute_list)
 		var/processing = get_raw_level(user, A)
 		if(processing <= set_attribute)//sets each attribute below set_attribute to 0, then raises them by that amount.

@@ -53,6 +53,7 @@
 	flags_1 = CONDUCT_1
 	slot_flags = ITEM_SLOT_BELT
 	force = 2
+	custom_price = 5
 
 	var/max_uses = 200
 	var/uses = 100
